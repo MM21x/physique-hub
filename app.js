@@ -29,55 +29,169 @@
         badgeClass: '',
         title: 'Monday — Strength A',
         subtitle: 'V-Taper, Upper Chest, Shoulders & Single-Leg Power (45–50 min)',
-        timerLink: null,
+        coachLink: false,
         exercises: [
           {
             id: 'mon-pullups',
+            kind: 'core',
             name: 'Pull-Ups (Overhand)',
-            load: 'Bodyweight (Backpack +' + w + 'kg later)',
             sets: 4,
-            target: '6–12 strict reps • Rest 90–120s',
-            tip: 'Chest toward bar, full dead hang at bottom, zero kipping. Once you hit 4×12 clean, drop a plate or 10 kg DB in a sturdy backpack.'
-          },
-          {
-            id: 'mon-pushups',
-            name: 'Feet-Elevated Push-Ups',
-            load: 'Bodyweight (Feet on bed/chair)',
-            sets: 4,
-            target: '10–15 reps • Rest 90s',
-            tip: 'Hits upper chest and front delts for that athletic silhouette. Lower for 2–3 seconds, push up explosively.'
+            load: `Bodyweight (+${w}kg backpack @ 12+)`,
+            reps: '6–12 strict reps',
+            rest: '90–120s',
+            note: 'Undroppable V-taper builder. Full dead hang, chest toward bar, zero kipping.'
           },
           {
             id: 'mon-bss',
+            kind: 'core',
             name: 'Bulgarian Split Squats',
+            sets: 3,
             load: `1×${w}kg chest → 2×${w}kg (${w2}kg)`,
-            sets: 3,
-            target: '8–12 reps / leg • Rest 90s',
-            tip: 'Zero plate swaps: start holding 1 dumbbell goblet-style at your chest, then progress to holding both at your sides.'
+            reps: '8–12 reps / leg',
+            rest: '90s',
+            note: 'Undroppable leg power for punching snap & athletic legs. Start with 1 DB goblet-style, progress to 2 DBs.'
           },
           {
-            id: 'mon-ohp',
-            name: 'Dumbbell Overhead Press',
-            load: `2 × ${w}kg (${w2}kg total)`,
-            sets: 3,
-            target: '8–12 strict reps • Rest 90s',
-            tip: 'Keep ribs tucked, no lower-back arch. When standing feels easy at 12 reps, switch to seated on the floor (Z-press).'
+            id: 'mon-push-slot',
+            kind: 'choice',
+            slotName: 'Upper Chest & Push',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Feet-Elevated Push-Ups',
+                short: 'Upper chest focus',
+                sets: 4,
+                load: 'Bodyweight (feet on chair/bed)',
+                reps: '10–15 reps',
+                rest: '90s',
+                note: 'Targets upper chest & front delts for the crisp Tom Holland / Jungkook torso.'
+              },
+              {
+                key: 'B',
+                name: 'Weighted Push-Ups',
+                short: 'Backpack load',
+                sets: 4,
+                load: `+${w}kg in backpack`,
+                reps: '8–12 reps',
+                rest: '90s',
+                note: 'Best when bodyweight push-ups pass 20 clean reps.'
+              },
+              {
+                key: 'C',
+                name: 'Slow-Tempo / Archer Push-Ups',
+                short: 'No gear progression',
+                sets: 4,
+                load: 'Bodyweight (3s down, 1s pause)',
+                reps: '8–12 reps',
+                rest: '90s',
+                note: 'Harder unilateral leverage without needing a backpack.'
+              }
+            ]
           },
           {
-            id: 'mon-hammer',
-            name: 'Hammer Curls',
-            load: `2 × ${w}kg`,
-            sets: 3,
-            target: '10–12 strict reps • Rest 60s',
-            tip: 'Great for forearms and elbow durability on the heavy bag. Use a controlled 3-second lowering phase—no body swing.'
+            id: 'mon-shoulder-slot',
+            kind: 'choice',
+            slotName: 'Vertical Shoulder Push',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Standing DB Overhead Press',
+                short: `2 × ${w}kg strict`,
+                sets: 3,
+                load: `2 × ${w}kg (${w2}kg total)`,
+                reps: '8–12 reps',
+                rest: '90s',
+                note: 'Ribs tucked, squeeze glutes, zero lower-back arch.'
+              },
+              {
+                key: 'B',
+                name: 'Floor Seated Z-Press',
+                short: 'Harder + core',
+                sets: 3,
+                load: `2 × ${w}kg (${w2}kg total)`,
+                reps: '6–10 reps',
+                rest: '90s',
+                note: 'Seated on the floor with legs straight — removes all momentum and torches core.'
+              },
+              {
+                key: 'C',
+                name: 'Pike Push-Ups',
+                short: 'Bodyweight option',
+                sets: 3,
+                load: 'Bodyweight (feet flat or elevated)',
+                reps: '8–12 reps',
+                rest: '90s',
+                note: 'Great vertical press option if you want a pure calisthenics day.'
+              }
+            ]
           },
           {
-            id: 'mon-abs',
-            name: 'Hanging Leg / Knee Raises',
-            load: 'Pull-up bar',
-            sets: 3,
-            target: '8–15 reps • Rest 60s',
-            tip: 'Curl your pelvis slightly up at the top rather than just swinging legs. Progress from bent knees to straight legs.'
+            id: 'mon-arm-slot',
+            kind: 'choice',
+            slotName: 'Biceps & Forearms',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Hammer Curls',
+                short: 'Best for heavy bag elbows',
+                sets: 3,
+                load: `2 × ${w}kg (${w}kg/arm)`,
+                reps: '10–12 reps',
+                rest: '60s',
+                note: '3-second controlled lowering phase, no back swing. Bulletproofs forearms/elbows.'
+              },
+              {
+                key: 'B',
+                name: 'Alternating Supinated DB Curls',
+                short: 'Bicep peak focus',
+                sets: 3,
+                load: `2 × ${w}kg (${w}kg/arm)`,
+                reps: '8–12 reps / arm',
+                rest: '60s',
+                note: 'Palms up with full squeeze at the top for arm definition.'
+              }
+            ]
+          },
+          {
+            id: 'mon-abs-slot',
+            kind: 'choice',
+            slotName: 'Abs & Core',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Hanging Leg / Knee Raises',
+                short: 'Pull-up bar',
+                sets: 3,
+                load: 'Bodyweight',
+                reps: '8–15 reps',
+                rest: '60s',
+                note: 'Curl pelvis slightly at the top instead of swinging.'
+              },
+              {
+                key: 'B',
+                name: 'Hollow Body Holds',
+                short: 'Saves grip/elbows',
+                sets: 3,
+                load: 'Bodyweight',
+                reps: '45–60 sec hold',
+                rest: '45s',
+                note: 'Pick this if your grip is cooked from pull-ups and hammer curls.'
+              },
+              {
+                key: 'C',
+                name: 'Weighted Dead Bugs',
+                short: `1 × ${w}kg overhead`,
+                sets: 3,
+                load: `1 × ${w}kg (held overhead)`,
+                reps: '10–12 / side',
+                rest: '60s',
+                note: 'Great anti-extension core strength for boxing.'
+              }
+            ]
           }
         ]
       },
@@ -88,40 +202,76 @@
         type: 'BOXING',
         badgeClass: 'badge-red',
         title: 'Tuesday — Boxing + Easy Cardio',
-        subtitle: 'Always do Double-End Bag BEFORE Heavy Bag while arms & timing are fresh',
-        timerLink: 'boxing',
+        subtitle: 'Double-End Bag BEFORE Heavy Bag while timing is fresh • Use Video Coach for hands-free rounds',
+        coachLink: true,
         exercises: [
           {
             id: 'tue-shadow',
+            kind: 'core',
             name: 'Shadowboxing Warm-Up',
-            load: '2 Rounds',
             sets: 2,
-            target: '3:00 work / 1:00 rest',
-            tip: 'Loosen shoulders, drill footwork, head movement, and crisp jab-cross mechanics.'
+            load: 'Bodyweight / Hands up',
+            reps: '3:00 work',
+            rest: '1:00',
+            note: 'Loosen shoulders, drill crisp jab-cross footwork and head movement.'
           },
           {
             id: 'tue-deb',
+            kind: 'core',
             name: 'Double-End Bag (Timing & Rhythm)',
-            load: '4 Rounds',
             sets: 4,
-            target: '3:00 work / 1:00 rest',
-            tip: 'Do this fresh! Focus on snap, rhythm, slipping after punches, and relaxed shoulders.'
+            load: 'Fresh arms first',
+            reps: '3:00 work',
+            rest: '1:00',
+            note: 'Always before heavy bag! Focus on rhythm, snap, and slipping after combinations.'
           },
           {
             id: 'tue-heavy',
+            kind: 'core',
             name: 'Heavy Bag (Combos & Power)',
-            load: '5 Rounds',
             sets: 5,
-            target: '3:00 work / 1:00 rest',
-            tip: 'Rotate hips and pivot back foot. Mix 2–4 punch combinations with stepping off the centerline.'
+            load: 'Gloves on',
+            reps: '3:00 work',
+            rest: '1:00',
+            note: 'Pivot back foot, snap hips, step off centerline after every 2–4 punch combo. Use Video Coach tab for hands-free callouts!'
           },
           {
-            id: 'tue-z2',
-            name: 'Zone 2 Treadmill Cooldown',
-            load: '15–20 min easy',
-            sets: 1,
-            target: 'Conversational pace / incline walk',
-            tip: 'Keep heart rate steady and easy—builds aerobic base and helps flush soreness.'
+            id: 'tue-cardio-slot',
+            kind: 'choice',
+            slotName: 'Post-Boxing Cardio Cooldown',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Easy Zone 2 Treadmill Jog',
+                short: 'Aerobic base',
+                sets: 1,
+                load: 'Conversational pace',
+                reps: '15–20 min',
+                rest: 'None',
+                note: 'Flushes fatigue and builds the fight-round aerobic engine.'
+              },
+              {
+                key: 'B',
+                name: 'Brisk Incline Treadmill Walk',
+                short: 'Zero knee impact',
+                sets: 1,
+                load: '8–12% incline',
+                reps: '20 min',
+                rest: 'None',
+                note: 'Same Zone 2 heart rate & calorie burn with zero joint pounding.'
+              },
+              {
+                key: 'C',
+                name: 'Skip Cooldown Today',
+                short: 'Short on time',
+                sets: 1,
+                load: 'Stretch 5 min',
+                reps: '5 min cooldown',
+                rest: 'None',
+                note: 'Completely fine if the 11 boxing rounds already smoked you.'
+              }
+            ]
           }
         ]
       },
@@ -133,63 +283,169 @@
         badgeClass: '',
         title: 'Wednesday — Strength B',
         subtitle: 'Capped Shoulders, Triceps, Rear Delts & Posterior Chain (45–50 min)',
-        timerLink: null,
+        coachLink: false,
         exercises: [
           {
             id: 'wed-chinups',
+            kind: 'core',
             name: 'Chin-Ups (Palms Facing You)',
-            load: 'Bodyweight',
             sets: 4,
-            target: '6–12 strict reps • Rest 90–120s',
-            tip: 'Hammers biceps and lower lats. Full stretch at the bottom, chin cleanly over the bar.'
-          },
-          {
-            id: 'wed-diamond',
-            name: 'Diamond Push-Ups',
             load: 'Bodyweight',
-            sets: 3,
-            target: '8–15 reps • Rest 90s',
-            tip: 'Triceps make up ~2/3 of your arm size. Keep elbows tracking back ~45°, not flared wide.'
+            reps: '6–12 strict reps',
+            rest: '90–120s',
+            note: 'Undroppable biceps + lower-lat builder. Full stretch at the bottom, chin cleanly over bar.'
           },
           {
             id: 'wed-rdl',
+            kind: 'core',
             name: 'Single-Leg DB RDLs',
+            sets: 3,
             load: `1×${w}kg → 2×${w}kg (${w2}kg)`,
-            sets: 3,
-            target: '10–12 reps / leg • Rest 90s',
-            tip: 'Builds glutes, hamstrings, and hip snap for punching power without adding bulky quad mass.'
+            reps: '10–12 reps / leg',
+            rest: '90s',
+            note: 'Undroppable posterior chain (glutes & hamstrings) for punching power and treadmill injury prevention.'
           },
           {
-            id: 'wed-upright',
-            name: 'Wide-Grip DB Upright Rows (Side Delts)',
-            load: `2 × ${w}kg (${w2}kg total)`,
-            sets: 3,
-            target: '10–15 reps • Rest 60–75s',
-            tip: 'Your 10 kg side-delt builder (since 10 kg is heavy for strict lateral raises). Pull elbows up and out wide to shoulder height, pause briefly.'
+            id: 'wed-tricep-slot',
+            kind: 'choice',
+            slotName: 'Triceps & Arm Definition',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Diamond Push-Ups',
+                short: 'Compound + triceps',
+                sets: 3,
+                load: 'Bodyweight',
+                reps: '8–15 reps',
+                rest: '90s',
+                note: 'Triceps are ~2/3 of your arm size. Keep elbows tucked ~45°.'
+              },
+              {
+                key: 'B',
+                name: 'Two-Handed Overhead DB Tricep Extension',
+                short: `1 × ${w}kg stretch`,
+                sets: 3,
+                load: `1 × ${w}kg (both hands)`,
+                reps: '12–15 reps',
+                rest: '60s',
+                note: 'Huge stretch on the long head of the tricep; zero wrist strain.'
+              },
+              {
+                key: 'C',
+                name: 'Diamond Push-Ups + 1 Extension Drop Set',
+                short: 'Max arm pump',
+                sets: 3,
+                load: `Bodyweight + 1×${w}kg`,
+                reps: '10–12 + burnout',
+                rest: '90s',
+                note: 'Do 3 sets of diamonds, then 1 slow burnout set of overhead extensions.'
+              }
+            ]
           },
           {
-            id: 'wed-flaredrow',
-            name: 'Elbows-Flared Bent-Over DB Rows (Rear Delts)',
-            load: `2 × ${w}kg (${w2}kg total)`,
-            sets: 3,
-            target: '10–15 reps • Rest 60–75s',
-            tip: 'Keeps shoulders balanced against boxing & push-ups. Hinge forward, pull elbows out ~60° toward chest, pause 1s at top.'
+            id: 'wed-sidedelt-slot',
+            kind: 'choice',
+            slotName: 'Side Delts (V-Taper Width)',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Wide-Grip DB Upright Rows',
+                short: `Best at 2 × ${w}kg`,
+                sets: 3,
+                load: `2 × ${w}kg (${w2}kg total)`,
+                reps: '10–15 reps',
+                rest: '60s',
+                note: 'Pull elbows out wide to shoulder height, pause 1s. Solves 10 kg being too heavy for strict lateral raises.'
+              },
+              {
+                key: 'B',
+                name: 'Light Band / 2L Bottle Lateral Raises',
+                short: 'Strict isolation',
+                sets: 3,
+                load: 'Light band or 2L bottles',
+                reps: '15–20 reps',
+                rest: '45s',
+                note: 'Pure side-delt burn with zero trap takeover.'
+              },
+              {
+                key: 'C',
+                name: 'Single-Arm Leaning Bent-Arm Lateral Raise',
+                short: `1 × ${w}kg`,
+                sets: 3,
+                load: `1 × ${w}kg (90° bent elbow)`,
+                reps: '10–12 / arm',
+                rest: '60s',
+                note: 'Bending the elbow shortens the lever so 10 kg hits side delts cleanly.'
+              }
+            ]
           },
           {
-            id: 'wed-tricep',
-            name: 'Two-Handed Overhead Tricep Extension',
-            load: `1 × ${w}kg (both hands)`,
-            sets: 3,
-            target: '12–15 reps • Rest 60s',
-            tip: 'Hold one dumbbell by the top plate behind your head for a deep long-head tricep stretch.'
+            id: 'wed-reardelt-slot',
+            kind: 'choice',
+            slotName: 'Rear Delts & Shoulder Health',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Elbows-Flared Bent-Over DB Rows',
+                short: `2 × ${w}kg`,
+                sets: 3,
+                load: `2 × ${w}kg (${w2}kg total)`,
+                reps: '10–15 reps',
+                rest: '60s',
+                note: 'Hinge forward, pull elbows out ~60° toward chest, pause 1s at top. Balances boxing/push-ups.'
+              },
+              {
+                key: 'B',
+                name: 'Single-Arm Supported High DB Rows',
+                short: `1 × ${w}kg strict`,
+                sets: 3,
+                load: `1 × ${w}kg (hand on bed/bench)`,
+                reps: '12–15 / arm',
+                rest: '60s',
+                note: 'Takes lower-back fatigue out so you isolate rear delts and mid-back cleanly.'
+              },
+              {
+                key: 'C',
+                name: 'Band Pull-Aparts / Bottle Rear Flyes',
+                short: 'High-rep posture',
+                sets: 3,
+                load: 'Light band or water bottles',
+                reps: '18–25 reps',
+                rest: '45s',
+                note: 'Zero joint stress, awesome shoulder prehab.'
+              }
+            ]
           },
           {
-            id: 'wed-core',
-            name: 'Hollow Body Hold / Plank',
-            load: 'Bodyweight',
-            sets: 3,
-            target: '45–60s • Rest 45s',
-            tip: 'Press lower back flat into the floor on hollow holds—great for core bracing when throwing punches.'
+            id: 'wed-core-slot',
+            kind: 'choice',
+            slotName: 'Core Bracing',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Hollow Body Hold',
+                short: 'Boxing trunk brace',
+                sets: 3,
+                load: 'Bodyweight',
+                reps: '45–60 sec',
+                rest: '45s',
+                note: 'Press lower back flat into the floor.'
+              },
+              {
+                key: 'B',
+                name: 'Weighted Plank',
+                short: `+${w}kg backpack`,
+                sets: 3,
+                load: `Bodyweight or +${w}kg`,
+                reps: '45–60 sec',
+                rest: '45s',
+                note: 'Squeeze glutes & abs hard — don’t let hips sag.'
+              }
+            ]
           }
         ]
       },
@@ -200,32 +456,56 @@
         type: 'BOXING',
         badgeClass: 'badge-red',
         title: 'Thursday — Boxing Speed & Conditioning',
-        subtitle: 'Sharp technical hands + high-output bag rounds (35–40 min)',
-        timerLink: 'boxing',
+        subtitle: 'Sharp technical hands + high-output heavy bag rounds • Follow along in Video Coach',
+        coachLink: true,
         exercises: [
           {
             id: 'thu-shadow',
+            kind: 'core',
             name: 'Shadowboxing (Defense & Angles)',
-            load: '2 Rounds',
             sets: 2,
-            target: '3:00 work / 1:00 rest',
-            tip: 'Practice slip-counter, roll-under, and pivoting out after every 3-punch combo.'
+            load: 'Bodyweight',
+            reps: '3:00 work',
+            rest: '1:00',
+            note: 'Slip-counter, roll-under, pivot out after every 3-punch combo.'
           },
           {
             id: 'thu-deb',
+            kind: 'core',
             name: 'Double-End Bag (Speed & Counters)',
-            load: '4 Rounds',
             sets: 4,
-            target: '3:00 work / 1:00 rest',
-            tip: 'Stay light on the balls of your feet. Keep your chin tucked and non-punching hand glued to your cheek.'
+            load: 'Fresh arms',
+            reps: '3:00 work',
+            rest: '1:00',
+            note: 'Stay light on the balls of your feet, chin tucked, non-punching hand glued to cheek.'
           },
           {
-            id: 'thu-heavy',
-            name: 'Heavy Bag (Conditioning Finishers)',
-            load: '5 Rounds',
-            sets: 5,
-            target: '3:00 work / 1:00 rest',
-            tip: 'Final 30 seconds of each round: nonstop crisp 1–2s at high tempo while keeping guard up.'
+            id: 'thu-heavy-slot',
+            kind: 'choice',
+            slotName: 'Heavy Bag Main Block',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Video Coach Callout Rounds',
+                short: 'Hands-free drill',
+                sets: 5,
+                load: 'Gloves on (Video Coach tab)',
+                reps: '3:00 work',
+                rest: '1:00',
+                note: 'Play a callout boxing video with auto-pause rest so you never touch the screen.'
+              },
+              {
+                key: 'B',
+                name: 'Freestyle Power + 30s Burnout Finisher',
+                short: 'Self-paced',
+                sets: 5,
+                load: 'Heavy bag',
+                reps: '3:00 work (final 30s nonstop 1–2s)',
+                rest: '1:00',
+                note: 'Crisp combos for 2:30, then high-tempo straight punches for the final 30s.'
+              }
+            ]
           }
         ]
       },
@@ -235,25 +515,75 @@
         tag: 'Cindy AMRAP',
         type: 'AMRAP BENCHMARK',
         badgeClass: 'badge-amber',
-        title: 'Friday — 20-Min "Cindy" AMRAP',
-        subtitle: 'Tom Holland conditioning benchmark • 48h clear of Mon & Wed pull-ups',
-        timerLink: 'cindy',
+        title: 'Friday — "Cindy" Conditioning Benchmark',
+        subtitle: 'Tom Holland circuit • 48h clear of Mon & Wed pull-ups',
+        coachLink: true,
         exercises: [
           {
-            id: 'fri-cindy',
-            name: '20-Minute AMRAP Circuit',
-            load: '5 Pull-ups / 10 Push-ups / 15 Squats',
-            sets: 1,
-            target: 'As many strict rounds as possible (Target: 10–12+ rds)',
-            tip: 'Pace the first 5 minutes slower than you think! Strict pull-ups only (no kipping). Scale to 3/6/9 if pull-ups stall mid-workout. Open the Cindy Timer tab to count rounds & track PB.'
+            id: 'fri-cindy-slot',
+            kind: 'choice',
+            slotName: 'Cindy AMRAP Circuit',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Full 20-Min "Cindy" AMRAP',
+                short: '5 Pull / 10 Push / 15 Squat',
+                sets: 1,
+                load: 'Strict bodyweight (no kipping)',
+                reps: '20 min (Goal: 10–12+ rds)',
+                rest: 'Pace steady',
+                note: 'Start slower than you think for the first 5 mins! Use the Cindy counter drawer in the Video Coach tab.'
+              },
+              {
+                key: 'B',
+                name: 'Scaled 20-Min "Cindy"',
+                short: '3 Pull / 6 Push / 9 Squat',
+                sets: 1,
+                load: 'Strict bodyweight',
+                reps: '20 min continuous',
+                rest: 'Pace steady',
+                note: 'Same ratio — keeps every pull-up and push-up crisp if 5s stall mid-workout.'
+              },
+              {
+                key: 'C',
+                name: 'Short 12–15 Min "Cindy"',
+                short: 'Busy-day version',
+                sets: 1,
+                load: 'Strict bodyweight',
+                reps: '12–15 min (5 / 10 / 15)',
+                rest: 'Pace steady',
+                note: 'Great option when energy is lower or you are short on time.'
+              }
+            ]
           },
           {
-            id: 'fri-optional',
-            name: 'Optional 5-Min Finisher (After Catching Breath)',
-            load: `2 × ${w}kg or Bands`,
-            sets: 2,
-            target: 'Hammer curls or Hanging leg raises (12–15 reps)',
-            tip: 'Only if you feel fresh—skip this if your arms are smoked from Cindy.'
+            id: 'fri-finisher-slot',
+            kind: 'choice',
+            slotName: 'Optional 5-Min Finisher',
+            defaultChoice: 'B',
+            options: [
+              {
+                key: 'A',
+                name: 'Hammer Curls or Hanging Leg Raises',
+                short: 'Only if fresh',
+                sets: 2,
+                load: `2 × ${w}kg or bar`,
+                reps: '12–15 reps',
+                rest: '60s',
+                note: 'Catch your breath 3 mins after Cindy first.'
+              },
+              {
+                key: 'B',
+                name: 'Skip Finisher (Recommended)',
+                short: 'Protect recovery',
+                sets: 1,
+                load: 'Cool down + Whey 360',
+                reps: '5 min stretch',
+                rest: 'None',
+                note: 'Cindy already gives huge upper-body volume — save your elbows.'
+              }
+            ]
           }
         ]
       },
@@ -263,25 +593,47 @@
         tag: 'Cardio / Z2',
         type: 'ENDURANCE',
         badgeClass: 'badge-emerald',
-        title: 'Saturday — Zone 2 Run or Intervals',
-        subtitle: 'Pick Zone 2 if legs/body feel tired, or Intervals if you feel springy',
-        timerLink: 'boxing',
+        title: 'Saturday — Aerobic Engine',
+        subtitle: 'Pick whichever option matches how your legs feel today',
+        coachLink: false,
         exercises: [
           {
-            id: 'sat-cardio',
-            name: 'Option A: Zone 2 Treadmill Run (Recommended)',
-            load: '30–40 min steady',
-            sets: 1,
-            target: 'Easy conversational pace',
-            tip: 'Builds the aerobic engine that makes boxing rounds feel effortless while burning fat without spiking fatigue.'
-          },
-          {
-            id: 'sat-intervals',
-            name: 'Option B: Fight-Pace Treadmill Intervals',
-            load: '6–8 Rounds',
-            sets: 1,
-            target: '1:00 hard run / 1:00 brisk walk',
-            tip: 'Use the Treadmill preset in the Timers tab. Great VO2 max stimulus—only do this once per week max.'
+            id: 'sat-cardio-slot',
+            kind: 'choice',
+            slotName: 'Saturday Conditioning Choice',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Zone 2 Treadmill Run',
+                short: 'Best all-rounder',
+                sets: 1,
+                load: 'Conversational pace',
+                reps: '30–40 min steady',
+                rest: 'None',
+                note: 'Builds deep cardio endurance and burns fat without spiking fatigue.'
+              },
+              {
+                key: 'B',
+                name: 'Fight-Pace Treadmill Intervals',
+                short: 'High intensity (1×/wk max)',
+                sets: 8,
+                load: 'Hard run / brisk walk',
+                reps: '1:00 hard',
+                rest: '1:00 walk',
+                note: 'Pick this only if legs feel springy and rested.'
+              },
+              {
+                key: 'C',
+                name: 'Light Double-End Bag + Incline Walk',
+                short: 'Skill + low impact',
+                sets: 4,
+                load: '4 light rds + 20m walk',
+                reps: '3:00 light rds',
+                rest: '1:00',
+                note: 'Great active-recovery boxing touch without heavy bag wear.'
+              }
+            ]
           }
         ]
       },
@@ -291,33 +643,37 @@
         tag: 'Reset / Z2',
         type: 'RECOVERY',
         badgeClass: 'badge-emerald',
-        title: 'Sunday — Upper-Body Reset & Light Cardio',
-        subtitle: 'Zero pull-ups, push-ups, curls, or bag work today — recover fresh for Monday Strength A',
-        timerLink: null,
+        title: 'Sunday — Upper-Body Reset & Recovery',
+        subtitle: 'Zero pull-ups, push-ups, curls, or heavy bag — recharge fresh for Monday Strength A',
+        coachLink: false,
         exercises: [
           {
-            id: 'sun-z2',
-            name: 'Easy Zone 2 Treadmill Walk / Light Jog (Optional)',
-            load: '25–30 min easy',
-            sets: 1,
-            target: 'Conversational pace • Keep heart rate relaxed',
-            tip: 'Flushes fatigue after back-to-back upper-body & bag days without stressing your elbows, shoulders, or legs before Monday.'
-          },
-          {
-            id: 'sun-core',
-            name: 'Floor Core (Zero Grip / Elbow Stress)',
-            load: 'Bodyweight',
-            sets: 3,
-            target: '45s Hollow Body Hold or Plank • Rest 45s',
-            tip: 'Skip hanging leg raises today to give your forearms and elbows a full 48h reset.'
-          },
-          {
-            id: 'sun-rest',
-            name: 'Shoulder, Elbow & Hip Mobility',
-            load: '8–10 min',
-            sets: 1,
-            target: 'Shoulder circles, thoracic rotations, hip openers',
-            tip: 'Keep protein ~145g and water at 2.5L today so Monday Strength A feels crisp and strong.'
+            id: 'sun-reset-slot',
+            kind: 'choice',
+            slotName: 'Sunday Reset Choice',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Easy Zone 2 Walk/Jog + Floor Core + Mobility',
+                short: 'Active recovery',
+                sets: 1,
+                load: '25–30m easy + 3×45s plank',
+                reps: 'Light flush',
+                rest: 'Relaxed',
+                note: 'Floor core only (no hanging bar) so forearms/elbows get a full 48h reset.'
+              },
+              {
+                key: 'B',
+                name: 'Full Rest Day',
+                short: '100% off training',
+                sets: 1,
+                load: 'Sleep, 145g protein, 2.5L water',
+                reps: 'Full recovery',
+                rest: 'All day',
+                note: 'Muscle grows when you rest. Come into Monday Strength A 100% fresh.'
+              }
+            ]
           }
         ]
       }
@@ -338,7 +694,7 @@
     ];
   }
 
-  // ==================== STATE ====================
+  // ==================== STATE & CLOUD SYNC ====================
   function todayISO() {
     const d = new Date();
     const y = d.getFullYear();
@@ -367,9 +723,10 @@
         d3Start: 180
       },
       activeDay: todayDayId(),
-      workoutProgress: {}, // { mon: { sets: { 'mon-pullups-0': true }, reps: { 'mon-pullups': '10,10,9,8' }, notes: '' } }
-      workoutHistory: [], // [{ id, date, dayTitle, type, summary }]
-      fuelByDate: {}, // { '2026-12-12': { items: [{id, name, grams}], sweetKcal: 0, sweetTimed: false, cokeCount: 0, enamel: {} } }
+      workoutProgress: {}, // { mon: { sets: {}, reps: {}, choices: {}, notes: '' } }
+      workoutHistory: [],
+      fuelByDate: {},
+      savedVideos: [], // [{ id, title, ytId, url }]
       checkins: [
         { id: 'init-1', date: todayISO(), weight: 68.5, waist: null, pullups: null, pushups: null, dbWeight: 10 }
       ],
@@ -378,17 +735,21 @@
     };
   }
 
+  function mergeImportedState(rawObj) {
+    return {
+      ...defaultState(),
+      ...rawObj,
+      settings: { ...defaultState().settings, ...(rawObj.settings || {}) },
+      order: { ...defaultState().order, ...(rawObj.order || {}) },
+      savedVideos: Array.isArray(rawObj.savedVideos) ? rawObj.savedVideos : []
+    };
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return {
-        ...defaultState(),
-        ...parsed,
-        settings: { ...defaultState().settings, ...(parsed.settings || {}) },
-        order: { ...defaultState().order, ...(parsed.order || {}) }
-      };
+      return mergeImportedState(JSON.parse(raw));
     } catch {
       return defaultState();
     }
@@ -416,7 +777,7 @@
       if (pin) localStorage.setItem(SYNC_PIN_KEY, pin.trim());
       else localStorage.removeItem(SYNC_PIN_KEY);
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }
 
@@ -427,24 +788,11 @@
       btn.textContent = label;
     }
     const detail = document.getElementById('sync-status-detail');
-    if (detail && detailText) {
-      detail.textContent = detailText;
-    }
-  }
-
-  function mergeImportedState(rawObj) {
-    return {
-      ...defaultState(),
-      ...rawObj,
-      settings: { ...defaultState().settings, ...(rawObj.settings || {}) },
-      order: { ...defaultState().order, ...(rawObj.order || {}) }
-    };
+    if (detail && detailText) detail.textContent = detailText;
   }
 
   function saveState(skipRemote = false) {
-    if (!skipRemote) {
-      state.updatedAt = Date.now();
-    }
+    if (!skipRemote) state.updatedAt = Date.now();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -453,9 +801,7 @@
     if (!skipRemote && canUseCloudSync() && getSyncPin()) {
       clearTimeout(syncDebounce);
       setSyncBadge('syncing', 'Syncing…');
-      syncDebounce = setTimeout(() => {
-        pushToCloud(true);
-      }, 700);
+      syncDebounce = setTimeout(() => pushToCloud(true), 700);
     }
   }
 
@@ -472,10 +818,7 @@
       if (!state.updatedAt) state.updatedAt = Date.now();
       const res = await fetch(SYNC_ENDPOINT, {
         method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Sync-Pin': pin
-        },
+        headers: { 'Content-Type': 'application/json', 'X-Sync-Pin': pin },
         body: JSON.stringify({ updatedAt: state.updatedAt, state })
       });
       if (res.status === 401) {
@@ -581,7 +924,27 @@
     return day;
   }
 
-  // ==================== WEB AUDIO (BELL & CLAPPER) ====================
+  function computeStashRemaining() {
+    let wheyUsed = 0;
+    let creatineUsed = 0;
+    let d3Used = 0;
+    const startDate = state.order?.deliveredDate || '';
+    Object.entries(state.fuelByDate).forEach(([dt, dObj]) => {
+      if (startDate && dt < startDate) return;
+      if (dObj.items) {
+        wheyUsed += dObj.items.filter((x) => x.usesWhey || /Whey 360/i.test(x.name || '')).length;
+      }
+      if (dObj.supps?.creatine) creatineUsed++;
+      if (dObj.supps?.d3k2) d3Used++;
+    });
+    return {
+      whey: Math.max(0, (state.order?.wheyStart || 80) - wheyUsed),
+      creatine: Math.max(0, (state.order?.creatineStart || 200) - creatineUsed),
+      d3: Math.max(0, (state.order?.d3Start || 180) - d3Used)
+    };
+  }
+
+  // ==================== WEB AUDIO (BELL, CLAPPER, CHIME) ====================
   let audioCtx = null;
 
   function ensureAudio() {
@@ -589,22 +952,18 @@
       const Ctx = window.AudioContext || window.webkitAudioContext;
       if (Ctx) audioCtx = new Ctx();
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
 
   function playBoxingBell(strikes = 3) {
-    const soundOn = document.getElementById('boxing-sound-toggle')?.checked ?? true;
+    const soundOn = document.getElementById('coach-sound-toggle')?.checked ?? true;
     if (!soundOn) return;
     const ctx = ensureAudio();
     if (!ctx) return;
-
     for (let i = 0; i < strikes; i++) {
       const start = ctx.currentTime + i * 0.22;
-      const freqs = [880, 1318, 1760, 2489];
-      freqs.forEach((f, idx) => {
+      [880, 1318, 1760, 2489].forEach((f, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
@@ -620,11 +979,10 @@
   }
 
   function playClapper() {
-    const soundOn = document.getElementById('boxing-sound-toggle')?.checked ?? true;
+    const soundOn = document.getElementById('coach-sound-toggle')?.checked ?? true;
     if (!soundOn) return;
     const ctx = ensureAudio();
     if (!ctx) return;
-
     [0, 0.14, 0.28].forEach((offset) => {
       const start = ctx.currentTime + offset;
       const osc = ctx.createOscillator();
@@ -641,25 +999,25 @@
     });
   }
 
-  function playSoftChime() {
+  function playSoftChime(freq = 659.25) {
     const ctx = ensureAudio();
     if (!ctx) return;
     const start = ctx.currentTime;
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
+    [freq * 0.8, freq].forEach((f, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, start + i * 0.09);
-      gain.gain.setValueAtTime(0.12, start + i * 0.09);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + i * 0.09 + 0.45);
+      osc.frequency.setValueAtTime(f, start + i * 0.08);
+      gain.gain.setValueAtTime(0.11, start + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + i * 0.08 + 0.35);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(start + i * 0.09);
-      osc.stop(start + i * 0.09 + 0.5);
+      osc.start(start + i * 0.08);
+      osc.stop(start + i * 0.08 + 0.4);
     });
   }
 
-  // ==================== TOAST ====================
+  // ==================== TOAST & NAV ====================
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -669,7 +1027,6 @@
     toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  // ==================== NAVIGATION ====================
   function switchTab(tabName) {
     document.querySelectorAll('.tab-panel').forEach((p) => {
       p.classList.toggle('active', p.id === `tab-${tabName}`);
@@ -683,47 +1040,230 @@
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  // ==================== SNAPSHOT BAR ====================
-  function renderSnapshot() {
+  // ==================== FRONT & CENTRE DAILY COMMAND CENTER ====================
+  function renderCommandCenter() {
+    const today = todayISO();
+    const todayFuel = getFuelDay(today);
+
+    // Header DB badge
+    document.getElementById('header-db-badge').textContent = `DB: ${state.settings.dbWeight} kg`;
+
+    // 1. Protein Card
+    const pGoal = state.settings.proteinGoal || 145;
+    const pTotal = todayFuel.items.reduce((sum, x) => sum + Number(x.grams || 0), 0);
+    const pLeft = Math.max(0, pGoal - pTotal);
+    const pPct = Math.min(100, Math.round((pTotal / pGoal) * 100));
+
+    document.getElementById('snap-protein').textContent = String(pTotal);
+    document.getElementById('snap-protein-goal').textContent = `/ ${pGoal} g`;
+    document.getElementById('snap-protein-left').textContent = pLeft === 0 ? 'Goal hit!' : `${pLeft}g left`;
+    document.getElementById('snap-protein-bar').style.width = `${pPct}%`;
+
+    // 2. Water Card
+    const wGoalL = state.settings.waterGoalL || 2.5;
+    const wGoalMl = Math.round(wGoalL * 1000);
+    const wMl = todayFuel.waterMl || 0;
+    const wLeftMl = Math.max(0, wGoalMl - wMl);
+    const wPct = Math.min(100, Math.round((wMl / wGoalMl) * 100));
+
+    document.getElementById('snap-water').textContent = (wMl / 1000).toFixed(2);
+    document.getElementById('snap-water-goal').textContent = `/ ${wGoalL.toFixed(1)} L`;
+    document.getElementById('snap-water-left').textContent = wLeftMl === 0 ? 'Hydrated!' : `${(wLeftMl / 1000).toFixed(2)}L left`;
+    document.getElementById('snap-water-bar').style.width = `${wPct}%`;
+
+    const cmdSliderMax = Math.max(3500, wGoalMl + 1000, Math.ceil(wMl / 250) * 250);
+    const cmdSlider = document.getElementById('snap-water-slider');
+    cmdSlider.max = String(cmdSliderMax);
+    cmdSlider.value = String(Math.min(cmdSliderMax, wMl));
+
+    // 3. Daily Stack & Coke Card
+    const delivered = !!(state.order && state.order.delivered);
+    document.getElementById('cmd-stack-pending').classList.toggle('hidden', delivered);
+    document.getElementById('cmd-stack-active').classList.toggle('hidden', !delivered);
+    const cmdPill = document.getElementById('cmd-stack-pill');
+    const cmdTitle = document.getElementById('cmd-stack-title');
+
+    if (!delivered) {
+      cmdTitle.textContent = 'Protein Works Order';
+      cmdPill.textContent = 'In Transit';
+      cmdPill.className = 'pill pill-amber';
+    } else {
+      const done = (todayFuel.supps.creatine ? 1 : 0) + (todayFuel.supps.d3k2 ? 1 : 0);
+      cmdTitle.textContent = 'Daily Supplements';
+      cmdPill.textContent = done === 2 ? 'Done 2/2' : `${done}/2 Today`;
+      cmdPill.className = `pill ${done === 2 ? 'pill-emerald' : 'pill-amber'}`;
+
+      const stash = computeStashRemaining();
+      const cBtn = document.getElementById('cmd-toggle-creatine');
+      const dBtn = document.getElementById('cmd-toggle-d3');
+      cBtn.classList.toggle('checked', !!todayFuel.supps.creatine);
+      dBtn.classList.toggle('checked', !!todayFuel.supps.d3k2);
+      document.getElementById('cmd-check-creatine').innerHTML = todayFuel.supps.creatine ? '&#9745;' : '&#9744;';
+      document.getElementById('cmd-check-d3').innerHTML = todayFuel.supps.d3k2 ? '&#9745;' : '&#9744;';
+      document.getElementById('cmd-rem-creatine').textContent = `${stash.creatine} scoops left`;
+      document.getElementById('cmd-rem-d3').textContent = `${stash.d3} caps left`;
+    }
+    document.getElementById('cmd-coke-count').textContent = String(todayFuel.cokeCount || 0);
+
+    // 4. Bodyweight & Today's Focus
+    const latestCheckin = state.checkins[state.checkins.length - 1];
+    const weightVal = latestCheckin ? Number(latestCheckin.weight) : 68.5;
+    document.getElementById('snap-weight').textContent = weightVal.toFixed(1);
+    const wInput = document.getElementById('snap-weight-input');
+    if (document.activeElement !== wInput) {
+      wInput.value = weightVal.toFixed(1);
+    }
+
     const plan = getWeeklyPlan(state.settings.dbWeight);
     const todayPlan = plan.find((d) => d.id === todayDayId()) || plan[0];
     document.getElementById('snap-today-focus').textContent = todayPlan.tag;
-    document.getElementById('snap-today-meta').textContent = todayPlan.type;
-
-    const latestCheckin = state.checkins[state.checkins.length - 1];
-    const weightVal = latestCheckin ? latestCheckin.weight : 68.5;
-    document.getElementById('snap-weight').textContent = `${weightVal} kg`;
-
-    const todayFuel = getFuelDay(todayISO());
-    const pTotal = todayFuel.items.reduce((sum, x) => sum + Number(x.grams || 0), 0);
-    const pGoal = state.settings.proteinGoal || 145;
-    const pct = Math.min(100, Math.round((pTotal / pGoal) * 100));
-
-    document.getElementById('snap-protein').textContent = `${pTotal} / ${pGoal} g`;
-    document.getElementById('snap-protein-bar').style.width = `${pct}%`;
-    document.getElementById('header-protein-badge').textContent = `${pTotal} / ${pGoal}g`;
-    document.getElementById('header-db-badge').textContent = `DB: ${state.settings.dbWeight} kg`;
-
-    const wGoalL = state.settings.waterGoalL || 2.5;
-    const wMl = todayFuel.waterMl || 0;
-    const wL = (wMl / 1000).toFixed(1);
-    const wPct = Math.min(100, Math.round((wMl / (wGoalL * 1000)) * 100));
-    document.getElementById('snap-water').textContent = `${wL} / ${wGoalL.toFixed(1)} L`;
-    document.getElementById('snap-water-bar').style.width = `${wPct}%`;
-    document.getElementById('header-water-badge').textContent = `${wL} / ${wGoalL.toFixed(1)}L`;
-
-    document.getElementById('snap-sessions').textContent = String(state.workoutHistory.length);
-    document.getElementById('snap-cindy-pb').textContent =
-      state.cindyPB > 0 ? `Cindy PB: ${state.cindyPB} rds` : 'Cindy PB: —';
+    const cindyTxt = state.cindyPB > 0 ? `Cindy PB: ${state.cindyPB} rds` : 'Cindy PB: —';
+    document.getElementById('snap-sessions-meta').textContent = `${state.workoutHistory.length} logged • ${cindyTxt}`;
     document.getElementById('cindy-pb-pill').textContent = `PB: ${state.cindyPB} rds`;
   }
 
-  // ==================== TAB 1: TRAIN ====================
+  // Front Protein Quick-Adds & Undo
+  document.querySelectorAll('[data-quick-protein]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const grams = Number(btn.dataset.quickProtein);
+      const name = btn.dataset.quickName || 'Protein';
+      const usesWhey = btn.dataset.quickWhey === 'true';
+      const day = getFuelDay(todayISO());
+      day.items.unshift({ id: `f-${Date.now()}-${Math.random()}`, name, grams, usesWhey });
+      saveState();
+      renderCommandCenter();
+      if (fuelDate === todayISO()) renderFuelTab();
+      showToast(`+${grams}g ${name}`);
+    });
+  });
+
+  document.getElementById('snap-protein-undo').addEventListener('click', () => {
+    const day = getFuelDay(todayISO());
+    if (day.items.length === 0) {
+      showToast('Nothing to undo today');
+      return;
+    }
+    const removed = day.items.shift();
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+    showToast(`Removed ${removed.name} (-${removed.grams}g)`);
+  });
+
+  // Front Water Controls + Slider
+  function adjustTodayWater(deltaMl) {
+    const day = getFuelDay(todayISO());
+    day.waterMl = Math.max(0, (day.waterMl || 0) + deltaMl);
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+    showToast(`${deltaMl > 0 ? '+' : ''}${deltaMl}ml (${(day.waterMl / 1000).toFixed(2)} L)`);
+  }
+
+  document.getElementById('snap-water-quick').addEventListener('click', () => adjustTodayWater(250));
+  document.getElementById('snap-water-500').addEventListener('click', () => adjustTodayWater(500));
+  document.getElementById('snap-water-minus').addEventListener('click', () => adjustTodayWater(-250));
+
+  document.getElementById('snap-water-slider').addEventListener('input', (e) => {
+    const day = getFuelDay(todayISO());
+    day.waterMl = Number(e.target.value) || 0;
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+  });
+
+  // Front Stack & Coke Controls
+  document.getElementById('cmd-stack-activate').addEventListener('click', () => {
+    state.order.delivered = true;
+    state.order.deliveredDate = todayISO();
+    saveState();
+    renderCommandCenter();
+    renderFuelTab();
+    showToast('Stack activated! Tick Creatine + D3 daily.');
+  });
+
+  document.querySelectorAll('[data-cmd-supp]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.cmdSupp;
+      const day = getFuelDay(todayISO());
+      day.supps[key] = !day.supps[key];
+      saveState();
+      renderCommandCenter();
+      if (fuelDate === todayISO()) renderFuelTab();
+      if (day.supps.creatine && day.supps.d3k2) showToast('Daily supplement stack complete!');
+    });
+  });
+
+  document.getElementById('cmd-coke-plus').addEventListener('click', () => {
+    const day = getFuelDay(todayISO());
+    day.cokeCount = (day.cokeCount || 0) + 1;
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+    if (day.cokeCount > 1) showToast('Tip: swap extra cans to cold sparkling water');
+  });
+
+  document.getElementById('cmd-coke-minus').addEventListener('click', () => {
+    const day = getFuelDay(todayISO());
+    day.cokeCount = Math.max(0, (day.cokeCount || 0) - 1);
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+  });
+
+  // Front Bodyweight Quick Controls
+  document.getElementById('snap-weight-minus').addEventListener('click', () => {
+    const inp = document.getElementById('snap-weight-input');
+    inp.value = Math.max(40, +(Number(inp.value || 68.5) - 0.1).toFixed(1)).toFixed(1);
+  });
+
+  document.getElementById('snap-weight-plus').addEventListener('click', () => {
+    const inp = document.getElementById('snap-weight-input');
+    inp.value = Math.min(150, +(Number(inp.value || 68.5) + 0.1).toFixed(1)).toFixed(1);
+  });
+
+  document.getElementById('snap-weight-save').addEventListener('click', () => {
+    const val = +(Number(document.getElementById('snap-weight-input').value) || 0).toFixed(1);
+    if (!val || val < 40 || val > 150) return;
+    const today = todayISO();
+    const existing = state.checkins.find((c) => c.date === today);
+    if (existing) {
+      existing.weight = val;
+    } else {
+      state.checkins.push({
+        id: `ci-${Date.now()}`,
+        date: today,
+        weight: val,
+        waist: null,
+        pullups: null,
+        pushups: null,
+        dbWeight: state.settings.dbWeight
+      });
+    }
+    saveState();
+    renderCommandCenter();
+    renderProgressTab();
+    showToast(`Logged bodyweight: ${val.toFixed(1)} kg`);
+  });
+
+  // ==================== TAB 1: TRAIN (CORE + A/B/C CHOICE CARDS) ====================
   function ensureDayProgress(dayId) {
     if (!state.workoutProgress[dayId]) {
-      state.workoutProgress[dayId] = { sets: {}, reps: {}, notes: '' };
+      state.workoutProgress[dayId] = { sets: {}, reps: {}, choices: {}, notes: '' };
+    }
+    if (!state.workoutProgress[dayId].choices) {
+      state.workoutProgress[dayId].choices = {};
     }
     return state.workoutProgress[dayId];
+  }
+
+  function resolveExerciseSpec(ex, progress) {
+    if (ex.kind === 'choice') {
+      const chosenKey = progress.choices[ex.id] || ex.defaultChoice || 'A';
+      const opt = ex.options.find((o) => o.key === chosenKey) || ex.options[0];
+      return { ...opt, chosenKey };
+    }
+    return ex;
   }
 
   function renderTrainTab() {
@@ -755,38 +1295,58 @@
     document.getElementById('day-title').textContent = active.title;
     document.getElementById('day-subtitle').textContent = active.subtitle;
 
-    const timerBtn = document.getElementById('open-timer-from-day');
-    if (active.timerLink) {
-      timerBtn.classList.remove('hidden');
-      timerBtn.textContent = active.timerLink === 'cindy' ? 'Open Cindy Timer' : 'Open Round Timer';
-      timerBtn.onclick = () => {
-        switchTab('timers');
-        if (active.id === 'sat') selectBoxingPreset('intervals');
-        else if (active.timerLink === 'boxing') selectBoxingPreset('full');
+    const coachBtn = document.getElementById('open-coach-from-day');
+    if (active.coachLink) {
+      coachBtn.classList.remove('hidden');
+      coachBtn.textContent = active.id === 'fri' ? 'Open Cindy Counter' : 'Open Video Coach';
+      coachBtn.onclick = () => {
+        switchTab('coach');
+        if (active.id === 'fri') {
+          const drawer = document.querySelector('.cindy-drawer');
+          if (drawer) drawer.open = true;
+        }
       };
     } else {
-      timerBtn.classList.add('hidden');
+      coachBtn.classList.add('hidden');
     }
 
     const listEl = document.getElementById('workout-list');
     listEl.innerHTML = '';
 
     active.exercises.forEach((ex) => {
+      const spec = resolveExerciseSpec(ex, progress);
+      const isChoice = ex.kind === 'choice';
+
       let doneCount = 0;
-      for (let i = 0; i < ex.sets; i++) {
+      for (let i = 0; i < spec.sets; i++) {
         if (progress.sets[`${ex.id}-${i}`]) doneCount++;
       }
-      const allDone = doneCount === ex.sets;
+      const allDone = doneCount === spec.sets;
 
       const card = document.createElement('div');
       card.className = `exercise-card ${allDone ? 'all-done' : ''}`;
 
-      const setsHtml = Array.from({ length: ex.sets }, (_, idx) => {
+      const setsHtml = Array.from({ length: spec.sets }, (_, idx) => {
         const key = `${ex.id}-${idx}`;
         const isDone = !!progress.sets[key];
         const label = active.type === 'BOXING' ? `Rd ${idx + 1}` : `Set ${idx + 1}`;
         return `<button type="button" class="set-pill ${isDone ? 'done' : ''}" data-set-key="${key}">${isDone ? '&#10003; ' : ''}${label}</button>`;
       }).join('');
+
+      const choiceHtml = isChoice
+        ? `<div class="choice-bar">
+            ${ex.options
+              .map(
+                (o) => `
+                <button type="button" class="choice-pill ${o.key === spec.chosenKey ? 'active' : ''}" data-choice-key="${o.key}">
+                  <span class="choice-letter">OPTION ${o.key}</span>
+                  <span class="choice-title">${o.name}</span>
+                  <span class="choice-sub">${o.short}</span>
+                </button>`
+              )
+              .join('')}
+          </div>`
+        : '';
 
       const savedReps = progress.reps[ex.id] || '';
       const showRepsInput = active.type === 'STRENGTH' || active.id === 'fri';
@@ -795,20 +1355,36 @@
         <div class="exercise-top">
           <div>
             <div class="exercise-title-row">
-              <span class="exercise-name">${ex.name}</span>
-              <span class="exercise-load">${ex.load}</span>
+              <span class="slot-badge ${isChoice ? 'slot-choice' : 'slot-core'}">${isChoice ? 'CHOOSE ' + ex.options.map((o) => o.key).join('/') : 'CORE'}</span>
+              <span class="exercise-name">${isChoice ? `${ex.slotName}: ${spec.name}` : spec.name}</span>
             </div>
-            <div class="exercise-target">${ex.target}</div>
+            <div class="spec-strip">
+              <span class="spec-chip"><strong>${spec.sets}</strong> ${active.type === 'BOXING' ? 'rds' : 'sets'}</span>
+              <span class="spec-chip"><strong>${spec.reps}</strong></span>
+              <span class="spec-chip">${spec.load}</span>
+              <span class="spec-chip">Rest: ${spec.rest}</span>
+            </div>
           </div>
-          <button type="button" class="chip-btn chip-ghost tip-toggle-btn">Form &amp; Tip</button>
+          <button type="button" class="chip-btn chip-ghost tip-toggle-btn">Note</button>
         </div>
+        ${choiceHtml}
         <div class="sets-row">
           ${setsHtml}
           ${showRepsInput ? `<input type="text" class="rep-input" data-rep-id="${ex.id}" value="${escapeHtml(savedReps)}" placeholder="Reps" title="Log reps (e.g. 10,10,9)" />` : ''}
         </div>
-        <div class="exercise-tip hidden">${ex.tip}</div>
+        <div class="exercise-tip hidden">${spec.note}</div>
       `;
 
+      // Choice selection
+      card.querySelectorAll('.choice-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          progress.choices[ex.id] = btn.dataset.choiceKey;
+          saveState();
+          renderTrainTab();
+        });
+      });
+
+      // Set completion
       card.querySelectorAll('.set-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           const k = btn.dataset.setKey;
@@ -831,20 +1407,16 @@
 
       const tipBtn = card.querySelector('.tip-toggle-btn');
       const tipBox = card.querySelector('.exercise-tip');
-      tipBtn.addEventListener('click', () => {
-        tipBox.classList.toggle('hidden');
-      });
+      tipBtn.addEventListener('click', () => tipBox.classList.toggle('hidden'));
 
       listEl.appendChild(card);
     });
 
-    const notesEl = document.getElementById('day-notes');
-    notesEl.value = progress.notes || '';
+    document.getElementById('day-notes').value = progress.notes || '';
   }
 
   document.getElementById('day-notes').addEventListener('input', (e) => {
-    const p = ensureDayProgress(state.activeDay);
-    p.notes = e.target.value;
+    ensureDayProgress(state.activeDay).notes = e.target.value;
     saveState();
   });
 
@@ -853,7 +1425,7 @@
     const active = plan.find((d) => d.id === state.activeDay) || plan[0];
     const progress = ensureDayProgress(active.id);
     const doneSets = Object.values(progress.sets).filter(Boolean).length;
-    const totalSets = active.exercises.reduce((sum, ex) => sum + ex.sets, 0);
+    const totalSets = active.exercises.reduce((sum, ex) => sum + resolveExerciseSpec(ex, progress).sets, 0);
 
     state.workoutHistory.unshift({
       id: `wk-${Date.now()}`,
@@ -863,11 +1435,10 @@
       summary: `${doneSets}/${totalSets} sets checked${progress.notes ? ' • ' + progress.notes.slice(0, 60) : ''}`
     });
 
-    // Clear checkmarks for next week while keeping reps & notes as reference
     progress.sets = {};
     saveState();
     renderTrainTab();
-    renderSnapshot();
+    renderCommandCenter();
     renderProgressTab();
     showToast(`Logged: ${active.tag}!`);
   });
@@ -915,172 +1486,408 @@
     document.getElementById('rest-stop-btn').classList.add('hidden');
   });
 
-  // ==================== TAB 2: BOXING ROUND TIMER ====================
-  const boxingState = {
-    preset: 'full',
-    sequence: [], // [{ label, work, rest }]
-    roundIdx: 0,
-    inRest: false,
+  // ==================== TAB 2: HANDS-FREE BOXING VIDEO COACH ====================
+  function formatMMSS(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function extractYouTubeId(url) {
+    const clean = String(url || '').trim();
+    const patterns = [
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+      /^([A-Za-z0-9_-]{11})$/
+    ];
+    for (const re of patterns) {
+      const m = clean.match(re);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  let ytApiLoaded = false;
+  let ytApiReadyCallbacks = [];
+  let ytPlayer = null;
+  let localObjectUrl = null;
+
+  function ensureYouTubeAPI(cb) {
+    if (window.YT && window.YT.Player) {
+      cb();
+      return;
+    }
+    ytApiReadyCallbacks.push(cb);
+    if (!ytApiLoaded) {
+      ytApiLoaded = true;
+      window.onYouTubeIframeAPIReady = () => {
+        ytApiReadyCallbacks.forEach((fn) => fn());
+        ytApiReadyCallbacks = [];
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(tag);
+    }
+  }
+
+  const coach = {
+    sourceType: 'none', // 'none' | 'local' | 'youtube'
+    rounds: 6,
+    workSec: 180,
+    restSec: 60,
+    currentRound: 1,
+    phase: 'idle', // 'idle' | 'leadin' | 'work' | 'rest'
     remaining: 180,
     totalPhase: 180,
     running: false,
     interval: null
   };
 
-  function buildBoxingSequence(preset) {
-    if (preset === 'full') {
-      const seq = [];
-      for (let i = 1; i <= 2; i++) seq.push({ label: `Shadowboxing ${i}/2`, work: 180, rest: 60 });
-      for (let i = 1; i <= 4; i++) seq.push({ label: `Double-End Bag ${i}/4`, work: 180, rest: 60 });
-      for (let i = 1; i <= 5; i++) seq.push({ label: `Heavy Bag ${i}/5`, work: 180, rest: 60 });
-      return seq;
-    }
-    if (preset === 'double-end') {
-      return Array.from({ length: 4 }, (_, i) => ({ label: `Double-End Bag ${i + 1}/4`, work: 180, rest: 60 }));
-    }
-    if (preset === 'heavy') {
-      return Array.from({ length: 5 }, (_, i) => ({ label: `Heavy Bag ${i + 1}/5`, work: 180, rest: 60 }));
-    }
-    if (preset === 'intervals') {
-      return Array.from({ length: 8 }, (_, i) => ({ label: `Hard Run ${i + 1}/8`, work: 60, rest: 60 }));
-    }
-    const r = Math.max(1, Math.min(30, Number(document.getElementById('custom-rounds').value) || 6));
-    const w = Math.max(15, Math.min(600, Number(document.getElementById('custom-work').value) || 180));
-    const rest = Math.max(10, Math.min(300, Number(document.getElementById('custom-rest').value) || 60));
-    return Array.from({ length: r }, (_, i) => ({ label: `Round ${i + 1}/${r}`, work: w, rest }));
-  }
-
-  function formatMMSS(sec) {
-    const s = Math.max(0, sec);
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-  }
-
-  function selectBoxingPreset(preset) {
-    stopBoxingTimer();
-    boxingState.preset = preset;
-    document.querySelectorAll('#boxing-presets .chip-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.preset === preset);
-    });
-    document.getElementById('boxing-custom-row').classList.toggle('hidden', preset !== 'custom');
-    boxingState.sequence = buildBoxingSequence(preset);
-    boxingState.roundIdx = 0;
-    boxingState.inRest = false;
-    boxingState.remaining = boxingState.sequence[0].work;
-    boxingState.totalPhase = boxingState.sequence[0].work;
-    renderBoxingTimer();
-  }
-
-  function renderBoxingTimer() {
-    const cur = boxingState.sequence[boxingState.roundIdx] || { label: 'Done', work: 0, rest: 0 };
-    const face = document.getElementById('boxing-clock-face');
-    const phaseEl = document.getElementById('boxing-phase');
-    const digitsEl = document.getElementById('boxing-digits');
-    const subEl = document.getElementById('boxing-sub');
-    const barEl = document.getElementById('boxing-progress-bar');
-
-    face.classList.remove('state-work', 'state-rest', 'state-warn');
-    if (boxingState.running) {
-      if (boxingState.inRest) face.classList.add('state-rest');
-      else if (boxingState.remaining <= 10) face.classList.add('state-warn');
-      else face.classList.add('state-work');
-    }
-
-    phaseEl.textContent = boxingState.inRest
-      ? `REST — NEXT: ${(boxingState.sequence[boxingState.roundIdx + 1] || {}).label || 'FINISH'}`
-      : (boxingState.running ? `WORK — ${cur.label}` : `READY — ${cur.label}`);
-    digitsEl.textContent = formatMMSS(boxingState.remaining);
-    subEl.textContent = `Round ${boxingState.roundIdx + 1} of ${boxingState.sequence.length} • Rest ${formatMMSS(cur.rest)}`;
-
-    const elapsedPct = boxingState.totalPhase > 0
-      ? Math.min(100, ((boxingState.totalPhase - boxingState.remaining) / boxingState.totalPhase) * 100)
-      : 0;
-    barEl.style.width = `${elapsedPct}%`;
-
-    document.getElementById('boxing-start-btn').textContent = boxingState.running ? 'Pause' : 'Start Bell';
-
-    const seqEl = document.getElementById('boxing-sequence-preview');
-    seqEl.innerHTML = boxingState.sequence
-      .map((item, idx) => `<span class="seq-chip ${idx === boxingState.roundIdx ? 'current' : ''}">${item.label}</span>`)
-      .join('');
-  }
-
-  function advanceBoxingPhase() {
-    const cur = boxingState.sequence[boxingState.roundIdx];
-    if (!boxingState.inRest) {
-      // End of work round
-      if (boxingState.roundIdx >= boxingState.sequence.length - 1) {
-        stopBoxingTimer();
-        playBoxingBell(3);
-        showToast('Session complete! Great rounds.');
-        return;
+  function playActiveVideo() {
+    if (coach.sourceType === 'local') {
+      const vid = document.getElementById('coach-local-video');
+      vid.muted = false;
+      vid.play().catch(() => {});
+    } else if (coach.sourceType === 'youtube' && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      try {
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+      } catch {
+        // ignore if player still initializing
       }
-      boxingState.inRest = true;
-      boxingState.remaining = cur.rest;
-      boxingState.totalPhase = cur.rest;
-      playBoxingBell(2);
+    }
+  }
+
+  function pauseActiveVideo() {
+    if (coach.sourceType === 'local') {
+      const vid = document.getElementById('coach-local-video');
+      vid.pause();
+    } else if (coach.sourceType === 'youtube' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+      try {
+        ytPlayer.pauseVideo();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  function primeVideoForMobileAutoplay() {
+    // Unlock iOS Safari programmatic play/pause inside the user's initial Start tap
+    if (coach.sourceType === 'local') {
+      const vid = document.getElementById('coach-local-video');
+      vid.muted = true;
+      vid.play().then(() => {
+        vid.pause();
+        vid.muted = false;
+      }).catch(() => {});
+    } else if (coach.sourceType === 'youtube' && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+      try {
+        ytPlayer.mute();
+        ytPlayer.playVideo();
+        setTimeout(() => {
+          if (coach.phase === 'leadin') {
+            ytPlayer.pauseVideo();
+            ytPlayer.unMute();
+          }
+        }, 250);
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  function syncCoachSettingsFromInputs() {
+    coach.rounds = Math.max(1, Math.min(20, Number(document.getElementById('coach-rounds').value) || 6));
+    coach.workSec = Math.max(30, Math.min(600, Math.round((Number(document.getElementById('coach-work-min').value) || 3) * 60)));
+    coach.restSec = Math.max(10, Math.min(180, Number(document.getElementById('coach-rest-sec').value) || 60));
+    if (coach.phase === 'idle') {
+      coach.remaining = coach.workSec;
+      coach.totalPhase = coach.workSec;
+      coach.currentRound = 1;
+    }
+    renderCoachUI();
+  }
+
+  function renderCoachUI() {
+    const hud = document.getElementById('coach-hud');
+    const pill = document.getElementById('coach-phase-pill');
+    const roundLbl = document.getElementById('coach-round-label');
+    const digits = document.getElementById('coach-digits');
+    const bar = document.getElementById('coach-progress-bar');
+    const overlay = document.getElementById('video-rest-overlay');
+    const ovTag = document.getElementById('rest-ov-tag');
+    const ovDigits = document.getElementById('rest-ov-digits');
+    const ovSub = document.getElementById('rest-ov-sub');
+
+    hud.classList.remove('state-work', 'state-rest', 'state-leadin', 'state-warn');
+
+    if (coach.phase === 'leadin') {
+      hud.classList.add('state-leadin');
+      pill.textContent = 'GLOVES ON';
+      roundLbl.textContent = `Step back to the bag — Round 1 starts in ${coach.remaining}s`;
+      overlay.classList.remove('hidden');
+      ovTag.textContent = 'GLOVES ON — GET IN STANCE';
+      ovDigits.textContent = `00:${String(coach.remaining).padStart(2, '0')}`;
+      ovSub.textContent = 'Bell & video start automatically at 0';
+    } else if (coach.phase === 'work') {
+      hud.classList.add(coach.remaining <= 10 ? 'state-warn' : 'state-work');
+      pill.textContent = coach.running ? `ROUND ${coach.currentRound} — FIGHT` : `PAUSED (RD ${coach.currentRound})`;
+      roundLbl.textContent = `Round ${coach.currentRound} of ${coach.rounds} • Video playing hands-free`;
+      overlay.classList.add('hidden');
+    } else if (coach.phase === 'rest') {
+      hud.classList.add('state-rest');
+      pill.textContent = `REST — PAUSED`;
+      roundLbl.textContent = `Next: Round ${coach.currentRound + 1} of ${coach.rounds}`;
+      overlay.classList.remove('hidden');
+      ovTag.textContent = 'REST — VIDEO PAUSED';
+      ovDigits.textContent = formatMMSS(coach.remaining);
+      ovSub.textContent = `Breathe & sip water — Round ${coach.currentRound + 1} resumes automatically`;
     } else {
-      // End of rest -> next round
-      boxingState.roundIdx++;
-      boxingState.inRest = false;
-      const next = boxingState.sequence[boxingState.roundIdx];
-      boxingState.remaining = next.work;
-      boxingState.totalPhase = next.work;
-      playBoxingBell(1);
+      pill.textContent = 'READY';
+      roundLbl.textContent = `Round 1 of ${coach.rounds} • ${formatMMSS(coach.workSec)} Work / ${formatMMSS(coach.restSec)} Rest`;
+      overlay.classList.add('hidden');
     }
-    renderBoxingTimer();
+
+    digits.textContent = formatMMSS(coach.remaining);
+    const pct = coach.totalPhase > 0
+      ? Math.min(100, ((coach.totalPhase - coach.remaining) / coach.totalPhase) * 100)
+      : 0;
+    bar.style.width = `${pct}%`;
+
+    const startBtn = document.getElementById('coach-start-btn');
+    if (coach.running) startBtn.textContent = 'Pause Session';
+    else if (coach.phase === 'idle') startBtn.textContent = 'Start Hands-Free Session';
+    else startBtn.textContent = 'Resume Session';
   }
 
-  function stopBoxingTimer() {
-    clearInterval(boxingState.interval);
-    boxingState.running = false;
-    renderBoxingTimer();
+  function advanceCoachPhase() {
+    if (coach.phase === 'leadin') {
+      coach.phase = 'work';
+      coach.currentRound = 1;
+      coach.remaining = coach.workSec;
+      coach.totalPhase = coach.workSec;
+      playBoxingBell(1);
+      playActiveVideo();
+    } else if (coach.phase === 'work') {
+      pauseActiveVideo();
+      if (coach.currentRound >= coach.rounds) {
+        clearInterval(coach.interval);
+        coach.running = false;
+        coach.phase = 'idle';
+        coach.currentRound = 1;
+        coach.remaining = coach.workSec;
+        coach.totalPhase = coach.workSec;
+        playBoxingBell(3);
+        showToast(`Boxing session complete (${coach.rounds} rounds)!`);
+      } else {
+        coach.phase = 'rest';
+        coach.remaining = coach.restSec;
+        coach.totalPhase = coach.restSec;
+        playBoxingBell(2);
+      }
+    } else if (coach.phase === 'rest') {
+      coach.currentRound++;
+      coach.phase = 'work';
+      coach.remaining = coach.workSec;
+      coach.totalPhase = coach.workSec;
+      playBoxingBell(1);
+      playActiveVideo();
+    }
+    renderCoachUI();
   }
 
-  document.getElementById('boxing-start-btn').addEventListener('click', () => {
-    if (boxingState.running) {
-      stopBoxingTimer();
-      return;
-    }
-    ensureAudio();
-    boxingState.running = true;
-    if (boxingState.remaining === boxingState.totalPhase && !boxingState.inRest) {
-      playBoxingBell(1);
-    }
-    renderBoxingTimer();
-    boxingState.interval = setInterval(() => {
-      boxingState.remaining--;
-      if (!boxingState.inRest && boxingState.remaining === 10) {
+  function startCoachTicker() {
+    clearInterval(coach.interval);
+    coach.interval = setInterval(() => {
+      coach.remaining--;
+      if (coach.phase === 'leadin' && coach.remaining > 0 && coach.remaining <= 3) {
+        playSoftChime(520);
+      }
+      if (coach.phase === 'work' && coach.remaining === 10) {
         playClapper();
       }
-      if (boxingState.remaining <= 0) {
-        advanceBoxingPhase();
+      if (coach.remaining <= 0) {
+        advanceCoachPhase();
       } else {
-        renderBoxingTimer();
+        renderCoachUI();
       }
     }, 1000);
+  }
+
+  document.getElementById('coach-start-btn').addEventListener('click', () => {
+    ensureAudio();
+    if (coach.running) {
+      clearInterval(coach.interval);
+      coach.running = false;
+      pauseActiveVideo();
+      renderCoachUI();
+      return;
+    }
+
+    syncCoachSettingsFromInputs();
+    coach.running = true;
+
+    if (coach.phase === 'idle') {
+      const useLeadIn = document.getElementById('coach-leadin-toggle').checked;
+      if (useLeadIn) {
+        coach.phase = 'leadin';
+        coach.remaining = 10;
+        coach.totalPhase = 10;
+        primeVideoForMobileAutoplay();
+      } else {
+        coach.phase = 'work';
+        coach.currentRound = 1;
+        coach.remaining = coach.workSec;
+        coach.totalPhase = coach.workSec;
+        playBoxingBell(1);
+        playActiveVideo();
+      }
+    } else if (coach.phase === 'work') {
+      playActiveVideo();
+    }
+
+    renderCoachUI();
+    startCoachTicker();
   });
 
-  document.getElementById('boxing-skip-btn').addEventListener('click', () => {
-    advanceBoxingPhase();
+  document.getElementById('coach-skip-btn').addEventListener('click', () => {
+    if (coach.phase === 'idle') return;
+    advanceCoachPhase();
   });
 
-  document.getElementById('boxing-reset-btn').addEventListener('click', () => {
-    selectBoxingPreset(boxingState.preset);
+  document.getElementById('coach-reset-btn').addEventListener('click', () => {
+    clearInterval(coach.interval);
+    coach.running = false;
+    coach.phase = 'idle';
+    coach.currentRound = 1;
+    pauseActiveVideo();
+    syncCoachSettingsFromInputs();
   });
 
-  document.querySelectorAll('#boxing-presets .chip-btn').forEach((btn) => {
-    btn.addEventListener('click', () => selectBoxingPreset(btn.dataset.preset));
+  // Load Local Video File
+  document.getElementById('coach-file-input').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+    localObjectUrl = URL.createObjectURL(file);
+
+    pauseActiveVideo();
+    coach.sourceType = 'local';
+    document.getElementById('video-placeholder').classList.add('hidden');
+    document.getElementById('coach-yt-wrap').classList.add('hidden');
+    const vid = document.getElementById('coach-local-video');
+    vid.classList.remove('hidden');
+    vid.src = localObjectUrl;
+    vid.load();
+    document.getElementById('coach-file-name').textContent = `Loaded: ${file.name}`;
+    showToast('Local boxing video ready!');
   });
 
-  ['custom-rounds', 'custom-work', 'custom-rest'].forEach((id) => {
-    document.getElementById(id).addEventListener('change', () => {
-      if (boxingState.preset === 'custom') selectBoxingPreset('custom');
+  // Load YouTube Video
+  function loadYouTubeVideo(ytId, title = 'YouTube Boxing Drill') {
+    pauseActiveVideo();
+    coach.sourceType = 'youtube';
+    document.getElementById('video-placeholder').classList.add('hidden');
+    document.getElementById('coach-local-video').classList.add('hidden');
+    document.getElementById('coach-yt-wrap').classList.remove('hidden');
+
+    ensureYouTubeAPI(() => {
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.cueVideoById(ytId);
+      } else {
+        ytPlayer = new window.YT.Player('coach-yt-player', {
+          videoId: ytId,
+          playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1 }
+        });
+      }
+      showToast(`Loaded: ${title}`);
+    });
+  }
+
+  function renderSavedVideos() {
+    const list = document.getElementById('saved-videos-list');
+    if (!state.savedVideos || state.savedVideos.length === 0) {
+      list.innerHTML = '<p class="muted small">Paste any YouTube boxing callout drill above to save it here (syncs across PC &amp; iPhone).</p>';
+      return;
+    }
+    list.innerHTML = '';
+    state.savedVideos.forEach((v) => {
+      const row = document.createElement('div');
+      row.className = 'saved-video-item';
+      row.innerHTML = `
+        <button type="button" class="saved-video-load">&#9654; ${escapeHtml(v.title)}</button>
+        <button type="button" class="del-btn" aria-label="Delete drill">&times;</button>
+      `;
+      row.querySelector('.saved-video-load').addEventListener('click', () => loadYouTubeVideo(v.ytId, v.title));
+      row.querySelector('.del-btn').addEventListener('click', () => {
+        state.savedVideos = state.savedVideos.filter((x) => x.id !== v.id);
+        saveState();
+        renderSavedVideos();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('coach-yt-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const urlEl = document.getElementById('coach-yt-url');
+    const titleEl = document.getElementById('coach-yt-title');
+    const ytId = extractYouTubeId(urlEl.value);
+    if (!ytId) {
+      showToast('Paste a valid YouTube link (youtube.com or youtu.be)');
+      return;
+    }
+    const title = titleEl.value.trim() || `Boxing Drill (${ytId.slice(0, 5)})`;
+    if (!state.savedVideos.some((v) => v.ytId === ytId)) {
+      state.savedVideos.unshift({ id: `vid-${Date.now()}`, title, ytId, url: urlEl.value.trim() });
+      saveState();
+      renderSavedVideos();
+    }
+    loadYouTubeVideo(ytId, title);
+    urlEl.value = '';
+    titleEl.value = '';
+  });
+
+  // Coach Presets
+  document.querySelectorAll('[data-coach-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-coach-preset]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = btn.dataset.coachPreset;
+      if (p === 'pro') {
+        document.getElementById('coach-rounds').value = '6';
+        document.getElementById('coach-work-min').value = '3';
+        document.getElementById('coach-rest-sec').value = '60';
+      } else if (p === 'double') {
+        document.getElementById('coach-rounds').value = '4';
+        document.getElementById('coach-work-min').value = '3';
+        document.getElementById('coach-rest-sec').value = '60';
+      } else if (p === 'short') {
+        document.getElementById('coach-rounds').value = '6';
+        document.getElementById('coach-work-min').value = '2';
+        document.getElementById('coach-rest-sec').value = '45';
+      } else if (p === 'full') {
+        document.getElementById('coach-rounds').value = '11';
+        document.getElementById('coach-work-min').value = '3';
+        document.getElementById('coach-rest-sec').value = '60';
+      }
+      if (!coach.running) {
+        coach.phase = 'idle';
+        syncCoachSettingsFromInputs();
+      }
     });
   });
 
-  // ==================== TAB 2: CINDY AMRAP TIMER ====================
+  ['coach-rounds', 'coach-work-min', 'coach-rest-sec'].forEach((id) => {
+    document.getElementById(id).addEventListener('change', () => {
+      if (!coach.running) {
+        coach.phase = 'idle';
+        syncCoachSettingsFromInputs();
+      }
+    });
+  });
+
+  // ==================== COLLAPSIBLE CINDY COUNTER ====================
   const cindyState = {
     minutes: 20,
     remaining: 1200,
@@ -1097,9 +1904,7 @@
       ? `IN PROGRESS (${cindyState.minutes}-MIN AMRAP)`
       : `${cindyState.minutes}-MIN AMRAP`;
     document.getElementById('cindy-start-btn').textContent = cindyState.running ? 'Pause' : 'Start AMRAP';
-
-    const face = document.getElementById('cindy-clock-face');
-    face.classList.toggle('state-work', cindyState.running);
+    document.getElementById('cindy-clock-face').classList.toggle('state-work', cindyState.running);
 
     const totalSec = cindyState.minutes * 60;
     const elapsed = totalSec - cindyState.remaining;
@@ -1107,17 +1912,13 @@
     if (cindyState.rounds > 0 && elapsed > 15) {
       const secPerRd = Math.round(elapsed / cindyState.rounds);
       const projected = Math.round((cindyState.rounds / elapsed) * totalSec);
-      paceEl.textContent = `Avg ${formatMMSS(secPerRd)} / rd • Projected: ~${projected} rounds`;
+      paceEl.textContent = `Avg ${formatMMSS(secPerRd)} / rd • Projected: ~${projected} rds`;
     } else {
-      paceEl.textContent = 'Start steady — first 5 mins should feel controlled';
+      paceEl.textContent = cindyState.scaled
+        ? '3 Pull-ups • 6 Push-ups • 9 Squats'
+        : '5 Pull-ups • 10 Push-ups • 15 Squats';
     }
-
-    document.getElementById('cindy-pull').textContent = cindyState.scaled ? '3' : '5';
-    document.getElementById('cindy-push').textContent = cindyState.scaled ? '6' : '10';
-    document.getElementById('cindy-squat').textContent = cindyState.scaled ? '9' : '15';
-    document.getElementById('cindy-scale-btn').textContent = cindyState.scaled
-      ? 'Scale: 3 / 6 / 9'
-      : 'Scale: 5 / 10 / 15';
+    document.getElementById('cindy-scale-btn').textContent = cindyState.scaled ? 'Scale: 3 / 6 / 9' : 'Scale: 5 / 10 / 15';
   }
 
   document.querySelectorAll('[data-cindy-mins]').forEach((btn) => {
@@ -1190,7 +1991,7 @@
       summary: `${cindyState.rounds} rounds (${modeLabel})`
     });
     saveState();
-    renderSnapshot();
+    renderCommandCenter();
     renderProgressTab();
     showToast(`Saved Cindy: ${cindyState.rounds} rounds!`);
   });
@@ -1222,8 +2023,7 @@
     const pct = Math.min(100, Math.round((total / goal) * 100));
 
     document.getElementById('fuel-protein-total').textContent = `${total} g`;
-    document.getElementById('fuel-protein-remaining').textContent =
-      left === 0 ? 'Goal hit! Nice work.' : `${left} g left`;
+    document.getElementById('fuel-protein-remaining').textContent = left === 0 ? 'Goal hit! Nice work.' : `${left} g left`;
     document.getElementById('fuel-protein-bar').style.width = `${pct}%`;
 
     // Quick add buttons
@@ -1236,7 +2036,7 @@
       btn.innerHTML = `<span>${item.name}</span><span class="quick-food-g">+${item.grams}g</span>`;
       btn.addEventListener('click', () => {
         if (item.usesWhey && !state.order.delivered) {
-          showToast('Order still in transit — mark delivered in the Stack card once it arrives!');
+          showToast('Order still in transit — mark delivered once it arrives!');
         }
         day.items.unshift({
           id: `f-${Date.now()}-${Math.random()}`,
@@ -1246,10 +2046,8 @@
         });
         saveState();
         renderFuelTab();
-        renderSnapshot();
-        if (!item.usesWhey || state.order.delivered) {
-          showToast(`+${item.grams}g protein added`);
-        }
+        renderCommandCenter();
+        if (!item.usesWhey || state.order.delivered) showToast(`+${item.grams}g protein added`);
       });
       qaEl.appendChild(btn);
     });
@@ -1274,7 +2072,7 @@
           day.items = day.items.filter((x) => x.id !== item.id);
           saveState();
           renderFuelTab();
-          renderSnapshot();
+          renderCommandCenter();
         });
         logEl.appendChild(row);
       });
@@ -1313,7 +2111,7 @@
         day.waterMl = i === filledGlasses ? (i - 1) * 250 : i * 250;
         saveState();
         renderFuelTab();
-        renderSnapshot();
+        renderCommandCenter();
       });
       glassesEl.appendChild(btn);
     }
@@ -1322,7 +2120,7 @@
       cb.checked = !!(day.waterHabits && day.waterHabits[cb.dataset.waterHabit]);
     });
 
-    // Protein Works Stack (In Transit vs Delivered)
+    // Protein Works Stack
     const delivered = !!(state.order && state.order.delivered);
     document.getElementById('stack-pending-view').classList.toggle('hidden', delivered);
     document.getElementById('stack-active-view').classList.toggle('hidden', !delivered);
@@ -1335,28 +2133,14 @@
       const suppCount = (day.supps.creatine ? 1 : 0) + (day.supps.d3k2 ? 1 : 0);
       stackPill.textContent = suppCount === 2 ? 'Done • 2/2' : `Active • ${suppCount}/2`;
       stackPill.className = `pill ${suppCount === 2 ? 'pill-emerald' : 'pill-amber'}`;
-
       document.querySelectorAll('[data-supp]').forEach((cb) => {
         cb.checked = !!(day.supps && day.supps[cb.dataset.supp]);
       });
-
-      // Compute remaining stash across all logged dates since delivery
-      let wheyUsed = 0;
-      let creatineUsed = 0;
-      let d3Used = 0;
+      const stash = computeStashRemaining();
+      document.getElementById('stash-whey').textContent = String(stash.whey);
+      document.getElementById('stash-creatine').textContent = String(stash.creatine);
+      document.getElementById('stash-d3').textContent = String(stash.d3);
       const startDate = state.order.deliveredDate || '';
-      Object.entries(state.fuelByDate).forEach(([dt, dObj]) => {
-        if (startDate && dt < startDate) return;
-        if (dObj.items) {
-          wheyUsed += dObj.items.filter((x) => x.usesWhey || /Whey 360/i.test(x.name || '')).length;
-        }
-        if (dObj.supps?.creatine) creatineUsed++;
-        if (dObj.supps?.d3k2) d3Used++;
-      });
-
-      document.getElementById('stash-whey').textContent = String(Math.max(0, (state.order.wheyStart || 80) - wheyUsed));
-      document.getElementById('stash-creatine').textContent = String(Math.max(0, (state.order.creatineStart || 200) - creatineUsed));
-      document.getElementById('stash-d3').textContent = String(Math.max(0, (state.order.d3Start || 180) - d3Used));
       document.getElementById('stack-delivered-date').textContent = startDate
         ? `Delivered ${startDate} • +0.5–1 kg early scale bump is normal muscle water`
         : 'Active stack • +0.5–1 kg early scale bump is normal muscle water';
@@ -1386,11 +2170,10 @@
   });
 
   document.getElementById('protein-goal-input').addEventListener('change', (e) => {
-    const val = Math.max(80, Math.min(250, Number(e.target.value) || 145));
-    state.settings.proteinGoal = val;
+    state.settings.proteinGoal = Math.max(80, Math.min(250, Number(e.target.value) || 145));
     saveState();
     renderFuelTab();
-    renderSnapshot();
+    renderCommandCenter();
   });
 
   document.getElementById('custom-protein-form').addEventListener('submit', (e) => {
@@ -1400,48 +2183,27 @@
     const name = nameEl.value.trim();
     const grams = Number(gramsEl.value);
     if (!name || !grams) return;
-    const day = getFuelDay(fuelDate);
-    day.items.unshift({ id: `f-${Date.now()}`, name, grams });
+    getFuelDay(fuelDate).items.unshift({ id: `f-${Date.now()}`, name, grams });
     nameEl.value = '';
     gramsEl.value = '';
     saveState();
     renderFuelTab();
-    renderSnapshot();
+    renderCommandCenter();
     showToast(`Added ${name} (+${grams}g)`);
   });
 
-  document.getElementById('snap-water-quick').addEventListener('click', () => {
-    const day = getFuelDay(todayISO());
-    day.waterMl = (day.waterMl || 0) + 250;
-    saveState();
-    renderSnapshot();
-    if (fuelDate === todayISO()) renderFuelTab();
-    showToast(`+250ml water (${(day.waterMl / 1000).toFixed(2)} L today)`);
-  });
-
-  document.getElementById('snap-water-minus').addEventListener('click', () => {
-    const day = getFuelDay(todayISO());
-    day.waterMl = Math.max(0, (day.waterMl || 0) - 250);
-    saveState();
-    renderSnapshot();
-    if (fuelDate === todayISO()) renderFuelTab();
-    showToast(`-250ml water (${(day.waterMl / 1000).toFixed(2)} L today)`);
-  });
-
   document.getElementById('water-slider').addEventListener('input', (e) => {
-    const day = getFuelDay(fuelDate);
-    day.waterMl = Number(e.target.value) || 0;
+    getFuelDay(fuelDate).waterMl = Number(e.target.value) || 0;
     saveState();
     renderFuelTab();
-    renderSnapshot();
+    renderCommandCenter();
   });
 
   document.getElementById('water-goal-input').addEventListener('change', (e) => {
-    const val = Math.max(1.5, Math.min(6, Number(e.target.value) || 2.5));
-    state.settings.waterGoalL = val;
+    state.settings.waterGoalL = Math.max(1.5, Math.min(6, Number(e.target.value) || 2.5));
     saveState();
     renderFuelTab();
-    renderSnapshot();
+    renderCommandCenter();
   });
 
   document.querySelectorAll('[data-water-add]').forEach((btn) => {
@@ -1451,13 +2213,9 @@
       day.waterMl = (day.waterMl || 0) + add;
       saveState();
       renderFuelTab();
-      renderSnapshot();
+      renderCommandCenter();
       const goalMl = Math.round((state.settings.waterGoalL || 2.5) * 1000);
-      if (day.waterMl >= goalMl && day.waterMl - add < goalMl) {
-        showToast('Daily hydration goal hit!');
-      } else {
-        showToast(`+${add}ml water logged`);
-      }
+      showToast(day.waterMl >= goalMl && day.waterMl - add < goalMl ? 'Daily hydration goal hit!' : `+${add}ml water logged`);
     });
   });
 
@@ -1466,7 +2224,7 @@
     day.waterMl = Math.max(0, (day.waterMl || 0) - 250);
     saveState();
     renderFuelTab();
-    renderSnapshot();
+    renderCommandCenter();
   });
 
   document.getElementById('water-reset-btn').addEventListener('click', () => {
@@ -1475,14 +2233,12 @@
     day.waterHabits = { morning: false, training: false, craving: false };
     saveState();
     renderFuelTab();
-    renderSnapshot();
+    renderCommandCenter();
   });
 
   document.querySelectorAll('[data-water-habit]').forEach((cb) => {
     cb.addEventListener('change', () => {
-      const day = getFuelDay(fuelDate);
-      if (!day.waterHabits) day.waterHabits = {};
-      day.waterHabits[cb.dataset.waterHabit] = cb.checked;
+      getFuelDay(fuelDate).waterHabits[cb.dataset.waterHabit] = cb.checked;
       saveState();
     });
   });
@@ -1492,6 +2248,7 @@
     state.order.deliveredDate = todayISO();
     saveState();
     renderFuelTab();
+    renderCommandCenter();
     showToast('Protein Works stack activated! Take 5g creatine + 1 D3/K2 daily.');
   });
 
@@ -1499,19 +2256,18 @@
     state.order.delivered = false;
     saveState();
     renderFuelTab();
+    renderCommandCenter();
     showToast('Switched back to In Transit');
   });
 
   document.querySelectorAll('[data-supp]').forEach((cb) => {
     cb.addEventListener('change', () => {
       const day = getFuelDay(fuelDate);
-      if (!day.supps) day.supps = { creatine: false, d3k2: false };
       day.supps[cb.dataset.supp] = cb.checked;
       saveState();
       renderFuelTab();
-      if (day.supps.creatine && day.supps.d3k2) {
-        showToast('Daily supplement stack complete!');
-      }
+      renderCommandCenter();
+      if (day.supps.creatine && day.supps.d3k2) showToast('Daily supplement stack complete!');
     });
   });
 
@@ -1533,8 +2289,7 @@
   });
 
   document.getElementById('sweet-timed-check').addEventListener('change', (e) => {
-    const day = getFuelDay(fuelDate);
-    day.sweetTimed = e.target.checked;
+    getFuelDay(fuelDate).sweetTimed = e.target.checked;
     saveState();
   });
 
@@ -1543,7 +2298,8 @@
     day.cokeCount = (day.cokeCount || 0) + 1;
     saveState();
     renderFuelTab();
-    if (day.cokeCount > 1) showToast('Tip: swap extra cans to cold sparkling water or Clear Whey');
+    renderCommandCenter();
+    if (day.cokeCount > 1) showToast('Tip: swap extra cans to cold sparkling water');
   });
 
   document.getElementById('coke-minus').addEventListener('click', () => {
@@ -1551,13 +2307,12 @@
     day.cokeCount = Math.max(0, (day.cokeCount || 0) - 1);
     saveState();
     renderFuelTab();
+    renderCommandCenter();
   });
 
   document.querySelectorAll('[data-enamel]').forEach((cb) => {
     cb.addEventListener('change', () => {
-      const day = getFuelDay(fuelDate);
-      if (!day.enamel) day.enamel = {};
-      day.enamel[cb.dataset.enamel] = cb.checked;
+      getFuelDay(fuelDate).enamel[cb.dataset.enamel] = cb.checked;
       saveState();
     });
   });
@@ -1567,7 +2322,7 @@
     const box = document.getElementById('trend-chart-box');
     const entries = [...state.checkins].sort((a, b) => a.date.localeCompare(b.date));
     if (entries.length < 2) {
-      box.innerHTML = `<p class="muted small" style="text-align:center;padding:24px;">Log at least 2 check-ins (e.g. every 2 weeks) to render your Weight &amp; Waist trend line.</p>`;
+      box.innerHTML = '<p class="muted small" style="text-align:center;padding:24px;">Log at least 2 check-ins (or log your weight from the top card) to see your trend line.</p>';
       return;
     }
 
@@ -1584,7 +2339,6 @@
     const xFor = (i) => padL + (i / (entries.length - 1)) * (W - padL - padR);
     const yFor = (val) => H - padB - ((val - minW) / (maxW - minW)) * (H - padT - padB);
 
-    // Goal band 68 - 72 kg
     const yTopBand = yFor(72);
     const yBotBand = yFor(68);
     const pts = entries.map((e, i) => `${xFor(i).toFixed(1)},${yFor(e.weight).toFixed(1)}`).join(' ');
@@ -1617,7 +2371,6 @@
     const latest = state.checkins[state.checkins.length - 1];
     if (latest) document.getElementById('ci-weight').value = latest.weight;
 
-    // Check-in history
     const ciHist = document.getElementById('checkin-history');
     ciHist.innerHTML = '';
     [...state.checkins].reverse().forEach((c) => {
@@ -1643,12 +2396,11 @@
         state.checkins = state.checkins.filter((x) => x.id !== c.id);
         saveState();
         renderProgressTab();
-        renderSnapshot();
+        renderCommandCenter();
       });
       ciHist.appendChild(div);
     });
 
-    // Workout history
     const wkList = document.getElementById('workout-history-list');
     if (state.workoutHistory.length === 0) {
       wkList.innerHTML = '<p class="muted small">Complete a session in the Train tab or save a Cindy score to see it here.</p>';
@@ -1668,10 +2420,8 @@
       });
     }
 
-    // Dumbbell matrix
     document.getElementById('matrix-weight-pill').textContent = `Locked at ${state.settings.dbWeight} kg / hand`;
-    const tbody = document.getElementById('db-matrix-body');
-    tbody.innerHTML = getMatrixRows(state.settings.dbWeight)
+    document.getElementById('db-matrix-body').innerHTML = getMatrixRows(state.settings.dbWeight)
       .map(
         (r) => `
           <tr>
@@ -1679,8 +2429,7 @@
             <td><span class="exercise-load">${r.mode}</span></td>
             <td>${r.target}</td>
             <td class="muted">${r.rule}</td>
-          </tr>
-        `
+          </tr>`
       )
       .join('');
 
@@ -1698,19 +2447,11 @@
 
     if (!weight) return;
     state.settings.dbWeight = dbWeight;
-    state.checkins.push({
-      id: `ci-${Date.now()}`,
-      date,
-      weight,
-      waist,
-      pullups,
-      pushups,
-      dbWeight
-    });
+    state.checkins.push({ id: `ci-${Date.now()}`, date, weight, waist, pullups, pushups, dbWeight });
     saveState();
     renderProgressTab();
     renderTrainTab();
-    renderSnapshot();
+    renderCommandCenter();
     showToast('Check-in saved!');
   });
 
@@ -1720,11 +2461,10 @@
     state.workoutHistory = [];
     saveState();
     renderProgressTab();
-    renderSnapshot();
+    renderCommandCenter();
     showToast('Workout history cleared');
   });
 
-  // Export & Import JSON Backup
   document.getElementById('export-data-btn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1744,12 +2484,7 @@
       try {
         const imported = JSON.parse(String(reader.result));
         if (!imported || typeof imported !== 'object') throw new Error('Invalid');
-        state = {
-          ...defaultState(),
-          ...imported,
-          settings: { ...defaultState().settings, ...(imported.settings || {}) },
-          order: { ...defaultState().order, ...(imported.order || {}) }
-        };
+        state = mergeImportedState(imported);
         saveState();
         renderAll();
         showToast('Backup restored!');
@@ -1761,30 +2496,13 @@
     e.target.value = '';
   });
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function renderAll() {
-    renderSnapshot();
-    renderTrainTab();
-    renderFuelTab();
-    renderProgressTab();
-    renderCindyTimer();
-  }
-
   // ==================== CLOUD SYNC MODAL ====================
   function openSyncModal() {
-    const modal = document.getElementById('sync-modal');
     document.getElementById('sync-pin-input').value = getSyncPin();
     if (!canUseCloudSync()) {
       setSyncBadge('', 'Sync: Local', 'Opened as a local file. Deploy to Netlify to enable PC ↔ iPhone cloud sync.');
     }
-    modal.classList.remove('hidden');
+    document.getElementById('sync-modal').classList.remove('hidden');
   }
 
   function closeSyncModal() {
@@ -1837,8 +2555,26 @@
     }
   });
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderAll() {
+    renderCommandCenter();
+    renderTrainTab();
+    renderFuelTab();
+    renderProgressTab();
+    renderSavedVideos();
+    renderCindyTimer();
+    renderCoachUI();
+  }
+
   // ==================== INIT ====================
-  selectBoxingPreset('full');
+  syncCoachSettingsFromInputs();
   renderAll();
   if (canUseCloudSync() && getSyncPin()) {
     pullFromCloud(true, false);

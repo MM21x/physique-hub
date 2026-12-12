@@ -32,7 +32,7 @@
 
       <nav class="desktop-nav" aria-label="Main navigation">
         <button class="nav-btn active" data-tab="train">Train</button>
-        <button class="nav-btn" data-tab="timers">Timers</button>
+        <button class="nav-btn" data-tab="coach">Video Coach</button>
         <button class="nav-btn" data-tab="fuel">Fuel</button>
         <button class="nav-btn" data-tab="progress">Progress</button>
       </nav>
@@ -40,43 +40,116 @@
       <div class="header-badges">
         <button type="button" class="pill pill-sync" id="header-sync-btn" title="Configure cross-device cloud sync">Sync: Local</button>
         <span class="pill pill-amber" id="header-db-badge" title="Current dumbbell lock-in weight">DB: 10 kg</span>
-        <span class="pill pill-blue" id="header-water-badge" title="Today's water">0.0 / 2.5L</span>
-        <span class="pill pill-emerald" id="header-protein-badge" title="Today's protein">0 / 145g</span>
       </div>
     </header>
 
-    <!-- Quick Status Bar -->
-    <section class="status-strip" aria-label="Daily snapshot">
-      <div class="stat-card">
-        <span class="stat-label">Today's Focus</span>
-        <strong class="stat-value" id="snap-today-focus">—</strong>
-        <span class="stat-meta" id="snap-today-meta">—</span>
+    <!-- ==================== FRONT & CENTRE: DAILY COMMAND CENTER ==================== -->
+    <section class="command-grid" aria-label="Daily essentials">
+      <!-- 1. Protein Card (Interactive) -->
+      <div class="cmd-card cmd-protein">
+        <div class="cmd-head">
+          <div>
+            <span class="stat-label">Protein Today</span>
+            <div class="cmd-big-row">
+              <strong class="cmd-big" id="snap-protein">0</strong>
+              <span class="cmd-unit" id="snap-protein-goal">/ 145 g</span>
+            </div>
+          </div>
+          <span class="pill pill-emerald" id="snap-protein-left">145g left</span>
+        </div>
+        <div class="cmd-bar"><div class="cmd-bar-fill fill-emerald" id="snap-protein-bar"></div></div>
+        <div class="cmd-actions">
+          <button type="button" class="cmd-btn cmd-btn-emerald" data-quick-protein="22" data-quick-name="Whey 360 Shake" data-quick-whey="true">+22g Whey</button>
+          <button type="button" class="cmd-btn cmd-btn-emerald" data-quick-protein="20" data-quick-name="Protein Snack / Milk">+20g Snack</button>
+          <button type="button" class="cmd-btn cmd-btn-emerald" data-quick-protein="40" data-quick-name="Homemade High-Protein Meal">+40g Meal</button>
+          <button type="button" class="cmd-btn cmd-btn-ghost" id="snap-protein-undo" title="Undo last protein entry">Undo</button>
+        </div>
       </div>
-      <div class="stat-card">
-        <span class="stat-label">Bodyweight</span>
-        <strong class="stat-value" id="snap-weight">68.5 kg</strong>
-        <span class="stat-meta">Target: 68–72 kg lean</span>
+
+      <!-- 2. Water Card (Interactive + Slider) -->
+      <div class="cmd-card cmd-water">
+        <div class="cmd-head">
+          <div>
+            <span class="stat-label">Water Today</span>
+            <div class="cmd-big-row">
+              <strong class="cmd-big text-blue" id="snap-water">0.00</strong>
+              <span class="cmd-unit" id="snap-water-goal">/ 2.5 L</span>
+            </div>
+          </div>
+          <span class="pill pill-blue" id="snap-water-left">2.50L left</span>
+        </div>
+        <div class="cmd-bar"><div class="cmd-bar-fill fill-blue" id="snap-water-bar"></div></div>
+        <input type="range" id="snap-water-slider" class="water-slider cmd-slider" min="0" max="3500" step="50" value="0" aria-label="Adjust today's water intake" />
+        <div class="cmd-actions">
+          <button type="button" class="cmd-btn cmd-btn-blue" id="snap-water-quick">+250ml</button>
+          <button type="button" class="cmd-btn cmd-btn-blue" id="snap-water-500">+500ml</button>
+          <button type="button" class="cmd-btn cmd-btn-red" id="snap-water-minus">-250ml</button>
+        </div>
       </div>
-      <div class="stat-card">
-        <span class="stat-label">Protein Today</span>
-        <strong class="stat-value" id="snap-protein">0 / 145 g</strong>
-        <div class="mini-bar"><div class="mini-bar-fill" id="snap-protein-bar"></div></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-head-row">
-          <span class="stat-label">Water Today</span>
-          <div class="mini-water-actions">
-            <button type="button" class="mini-water-btn mini-water-minus" id="snap-water-minus" title="Remove 250ml">-250</button>
-            <button type="button" class="mini-water-btn" id="snap-water-quick" title="Add 250ml glass">+250</button>
+
+      <!-- 3. Daily Stack Card (Creatine + D3+K2 + Coke Zero — Front & Centre!) -->
+      <div class="cmd-card cmd-stack">
+        <div class="cmd-head">
+          <div>
+            <span class="stat-label">Daily Stack &amp; Habits</span>
+            <strong class="cmd-sub-title" id="cmd-stack-title">Protein Works Order</strong>
+          </div>
+          <span class="pill pill-amber" id="cmd-stack-pill">In Transit</span>
+        </div>
+
+        <div id="cmd-stack-pending">
+          <p class="muted small">Whey 360 (80) + 1 kg Creatine + 180 D3/K2 on the way. Tap once delivered to unlock daily checklist.</p>
+          <button type="button" class="cmd-btn cmd-btn-amber cmd-full-btn" id="cmd-stack-activate">Mark Order Delivered</button>
+        </div>
+
+        <div id="cmd-stack-active" class="hidden">
+          <div class="cmd-supp-row">
+            <button type="button" class="supp-toggle" id="cmd-toggle-creatine" data-cmd-supp="creatine">
+              <span class="supp-check" id="cmd-check-creatine">&#9744;</span>
+              <span><strong>Creatine 5g</strong><small id="cmd-rem-creatine">200 left</small></span>
+            </button>
+            <button type="button" class="supp-toggle" id="cmd-toggle-d3" data-cmd-supp="d3k2">
+              <span class="supp-check" id="cmd-check-d3">&#9744;</span>
+              <span><strong>Vit D3 + K2</strong><small id="cmd-rem-d3">180 left</small></span>
+            </button>
           </div>
         </div>
-        <strong class="stat-value" id="snap-water">0.0 / 2.5 L</strong>
-        <div class="mini-bar"><div class="mini-bar-fill mini-bar-blue" id="snap-water-bar"></div></div>
+
+        <div class="cmd-coke-strip">
+          <span class="muted small">Coke Zero today (&le;1 w/ meal):</span>
+          <div class="counter-inline">
+            <button type="button" class="cmd-mini-btn" id="cmd-coke-minus">-</button>
+            <strong id="cmd-coke-count">0</strong>
+            <button type="button" class="cmd-mini-btn" id="cmd-coke-plus">+</button>
+          </div>
+        </div>
       </div>
-      <div class="stat-card">
-        <span class="stat-label">Sessions Logged</span>
-        <strong class="stat-value" id="snap-sessions">0</strong>
-        <span class="stat-meta" id="snap-cindy-pb">Cindy PB: —</span>
+
+      <!-- 4. Bodyweight & Today's Session (Interactive!) -->
+      <div class="cmd-card cmd-body">
+        <div class="cmd-head">
+          <div>
+            <span class="stat-label">Bodyweight</span>
+            <div class="cmd-big-row">
+              <strong class="cmd-big text-amber" id="snap-weight">68.5</strong>
+              <span class="cmd-unit">kg</span>
+            </div>
+          </div>
+          <span class="pill pill-amber" id="snap-weight-target">68–72 lean</span>
+        </div>
+        <div class="cmd-weight-controls">
+          <button type="button" class="cmd-btn cmd-btn-ghost" id="snap-weight-minus">-0.1</button>
+          <input type="number" step="0.1" id="snap-weight-input" class="cmd-weight-input" value="68.5" aria-label="Weight in kg" />
+          <button type="button" class="cmd-btn cmd-btn-ghost" id="snap-weight-plus">+0.1</button>
+          <button type="button" class="cmd-btn cmd-btn-amber" id="snap-weight-save">Log</button>
+        </div>
+        <div class="cmd-today-foot">
+          <div>
+            <span class="muted small">Today:</span>
+            <strong id="snap-today-focus">—</strong>
+          </div>
+          <span class="muted small" id="snap-sessions-meta">0 logged &bull; Cindy PB: —</span>
+        </div>
       </div>
     </section>
 
@@ -87,7 +160,7 @@
         <div class="panel-header">
           <div>
             <h2>Weekly Split &amp; Logger</h2>
-            <p class="muted">48h upper-body recovery between strength &amp; Cindy. Zero mid-workout plate swaps.</p>
+            <p class="muted"><strong>CORE</strong> moves are undroppable. <strong>A / B / C</strong> slots let you pick whichever option fits your energy while keeping every goal active.</p>
           </div>
           <div class="rest-timer-bar" aria-label="Quick rest timer">
             <span class="rest-label">Rest:</span>
@@ -110,7 +183,7 @@
             <p class="muted" id="day-subtitle">Upper V-Taper, Shoulders &amp; Single-Leg Power</p>
           </div>
           <div class="day-banner-actions">
-            <button class="btn btn-secondary hidden" id="open-timer-from-day">Open Timer</button>
+            <button class="btn btn-secondary hidden" id="open-coach-from-day">Open Video Coach</button>
             <button class="btn btn-primary" id="log-workout-btn">Complete Session</button>
           </div>
         </div>
@@ -122,112 +195,161 @@
         <div class="card note-card">
           <div class="card-head">
             <h4>Session Notes</h4>
-            <span class="muted small" id="note-saved-hint">Auto-saved locally</span>
+            <span class="muted small" id="note-saved-hint">Auto-saved &amp; synced</span>
           </div>
           <textarea id="day-notes" rows="2" placeholder="Log form cues, reps felt easy, energy levels, or when to bump weight..."></textarea>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: TIMERS ==================== -->
-      <section id="tab-timers" class="tab-panel" aria-label="Boxing and Cindy Timers">
-        <div class="timers-grid">
-          <!-- Boxing Round Timer -->
-          <div class="card timer-card">
-            <div class="card-head">
-              <div>
-                <span class="badge-type badge-red">BOXING &amp; CARDIO</span>
-                <h3>Round Timer</h3>
+      <!-- ==================== TAB 2: HANDS-FREE BOXING VIDEO COACH ==================== -->
+      <section id="tab-coach" class="tab-panel" aria-label="Hands-Free Boxing Video Coach">
+        <div class="panel-header">
+          <div>
+            <h2>Hands-Free Boxing Video Coach</h2>
+            <p class="muted">Load a local boxing video or YouTube callout drill. The video <strong>plays automatically during rounds</strong> and <strong>pauses automatically during rest</strong>—zero touching the screen with gloves on.</p>
+          </div>
+          <label class="toggle-inline">
+            <input type="checkbox" id="coach-sound-toggle" checked />
+            <span>Boxing Bell Audio</span>
+          </label>
+        </div>
+
+        <div class="coach-layout">
+          <!-- Left: Video Stage + Controls -->
+          <div class="card coach-stage-card">
+            <!-- Round Banner (High-Contrast, Glove-Friendly) -->
+            <div class="coach-hud" id="coach-hud">
+              <div class="coach-hud-left">
+                <span class="coach-phase-pill" id="coach-phase-pill">READY</span>
+                <span class="coach-round-label" id="coach-round-label">Round 1 of 6 &bull; 3:00 Work / 1:00 Rest</span>
               </div>
-              <label class="toggle-inline">
-                <input type="checkbox" id="boxing-sound-toggle" checked />
-                <span>Bell Audio</span>
+              <div class="coach-hud-clock" id="coach-digits">03:00</div>
+            </div>
+            <div class="clock-bar coach-bar"><div class="clock-bar-fill" id="coach-progress-bar"></div></div>
+
+            <!-- Video Viewport -->
+            <div class="video-stage" id="video-stage">
+              <div class="video-placeholder" id="video-placeholder">
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <strong>No Boxing Video Loaded Yet</strong>
+                <p class="muted small">Upload an MP4/MOV drill from your PC/iPhone or paste a YouTube boxing workout link on the right. (You can also run the round bell without a video.)</p>
+              </div>
+              <video id="coach-local-video" class="coach-video hidden" playsinline controls></video>
+              <div id="coach-yt-wrap" class="coach-video hidden"><div id="coach-yt-player"></div></div>
+
+              <!-- Auto-Pause Rest Overlay -->
+              <div class="video-rest-overlay hidden" id="video-rest-overlay">
+                <span class="rest-ov-tag" id="rest-ov-tag">REST — VIDEO PAUSED</span>
+                <strong class="rest-ov-digits" id="rest-ov-digits">01:00</strong>
+                <span class="rest-ov-sub" id="rest-ov-sub">Breathe, sip water — video resumes automatically on the bell</span>
+              </div>
+            </div>
+
+            <!-- Main Hands-Free Controls -->
+            <div class="timer-controls coach-main-controls">
+              <button type="button" class="btn btn-primary btn-lg" id="coach-start-btn">Start Hands-Free Session</button>
+              <button type="button" class="btn btn-secondary" id="coach-skip-btn">Skip Phase</button>
+              <button type="button" class="btn btn-ghost" id="coach-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Right: Source Loader & Round Config -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-head">
+                <h3>1. Load Boxing Drill Video</h3>
+              </div>
+
+              <label class="upload-drop-btn">
+                <input type="file" id="coach-file-input" accept="video/*" hidden />
+                <span>Upload Local Video File (.mp4 / .mov / .webm)</span>
+                <small class="muted" id="coach-file-name">Plays offline directly from your device</small>
+              </label>
+
+              <div class="divider-or"><span>OR PASTE YOUTUBE DRILL</span></div>
+
+              <form id="coach-yt-form" class="yt-form">
+                <input type="text" id="coach-yt-title" placeholder="Drill name (e.g. 15m Heavy Bag Callouts)" />
+                <div class="yt-url-row">
+                  <input type="text" id="coach-yt-url" placeholder="Paste YouTube URL (youtube.com / youtu.be)" required />
+                  <button type="submit" class="btn btn-primary">Load</button>
+                </div>
+              </form>
+
+              <div class="saved-videos-wrap">
+                <p class="section-mini-title">Saved YouTube Boxing Drills (Synced)</p>
+                <div class="saved-videos-list" id="saved-videos-list"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>2. Auto-Pause Round Settings</h3>
+              </div>
+              <div class="preset-row" id="coach-presets">
+                <button type="button" class="chip-btn active" data-coach-preset="pro">Boxing 3m / 1m (6 rds)</button>
+                <button type="button" class="chip-btn" data-coach-preset="double">Double-End 3m / 1m (4 rds)</button>
+                <button type="button" class="chip-btn" data-coach-preset="short">Fast 2m / 45s (6 rds)</button>
+                <button type="button" class="chip-btn" data-coach-preset="full">Full 11 Rds (3m / 1m)</button>
+              </div>
+              <div class="custom-timer-inputs">
+                <label>Rounds <input type="number" id="coach-rounds" min="1" max="20" value="6" /></label>
+                <label>Work (min) <input type="number" id="coach-work-min" min="0.5" max="10" step="0.5" value="3" /></label>
+                <label>Rest (sec) <input type="number" id="coach-rest-sec" min="10" max="180" step="5" value="60" /></label>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="coach-leadin-toggle" checked />
+                <span>10-second "Gloves On" countdown before Round 1 starts</span>
               </label>
             </div>
-
-            <div class="preset-row" id="boxing-presets">
-              <button class="chip-btn active" data-preset="full">Full Session (11 rds)</button>
-              <button class="chip-btn" data-preset="double-end">Double-End (4×3m)</button>
-              <button class="chip-btn" data-preset="heavy">Heavy Bag (5×3m)</button>
-              <button class="chip-btn" data-preset="intervals">Treadmill (8×1m)</button>
-              <button class="chip-btn" data-preset="custom">Custom</button>
-            </div>
-
-            <div class="custom-timer-inputs hidden" id="boxing-custom-row">
-              <label>Rounds <input type="number" id="custom-rounds" min="1" max="30" value="6" /></label>
-              <label>Work (s) <input type="number" id="custom-work" min="15" max="600" value="180" /></label>
-              <label>Rest (s) <input type="number" id="custom-rest" min="10" max="300" value="60" /></label>
-            </div>
-
-            <div class="clock-face" id="boxing-clock-face">
-              <div class="clock-phase" id="boxing-phase">READY — SHADOWBOXING</div>
-              <div class="clock-digits" id="boxing-digits">03:00</div>
-              <div class="clock-sub" id="boxing-sub">Round 1 of 11 &bull; Rest 1:00</div>
-              <div class="clock-bar"><div class="clock-bar-fill" id="boxing-progress-bar"></div></div>
-            </div>
-
-            <div class="timer-controls">
-              <button class="btn btn-primary btn-lg" id="boxing-start-btn">Start Bell</button>
-              <button class="btn btn-secondary" id="boxing-skip-btn">Next Phase</button>
-              <button class="btn btn-ghost" id="boxing-reset-btn">Reset</button>
-            </div>
-
-            <div class="sequence-preview" id="boxing-sequence-preview"></div>
-          </div>
-
-          <!-- Cindy 20-Min AMRAP Timer -->
-          <div class="card timer-card">
-            <div class="card-head">
-              <div>
-                <span class="badge-type badge-amber">TOM HOLLAND BENCHMARK</span>
-                <h3>"Cindy" AMRAP</h3>
-              </div>
-              <span class="pill pill-amber" id="cindy-pb-pill">PB: 0 rds</span>
-            </div>
-
-            <div class="preset-row">
-              <button class="chip-btn active" data-cindy-mins="20">20 Min (Full)</button>
-              <button class="chip-btn" data-cindy-mins="15">15 Min</button>
-              <button class="chip-btn" data-cindy-mins="12">12 Min</button>
-              <button class="chip-btn" id="cindy-scale-btn" data-scaled="false">Scale: 5 / 10 / 15</button>
-            </div>
-
-            <div class="cindy-scheme" id="cindy-scheme">
-              <div class="cindy-move"><strong id="cindy-pull">5</strong><span>Strict Pull-ups</span></div>
-              <div class="cindy-move"><strong id="cindy-push">10</strong><span>Push-ups</span></div>
-              <div class="cindy-move"><strong id="cindy-squat">15</strong><span>Air Squats</span></div>
-            </div>
-
-            <div class="clock-face cindy-face" id="cindy-clock-face">
-              <div class="clock-phase" id="cindy-phase">20-MIN AMRAP</div>
-              <div class="clock-digits" id="cindy-digits">20:00</div>
-              <div class="clock-sub" id="cindy-pace">Pace smooth for the first 5 mins</div>
-            </div>
-
-            <button class="cindy-tap-btn" id="cindy-round-btn" type="button">
-              <span class="cindy-tap-count" id="cindy-rounds-count">0</span>
-              <span class="cindy-tap-label">ROUNDS COMPLETED &mdash; TAP TO ADD +1</span>
-            </button>
-
-            <div class="timer-controls">
-              <button class="btn btn-primary btn-lg" id="cindy-start-btn">Start AMRAP</button>
-              <button class="btn btn-secondary" id="cindy-undo-btn">-1 Round</button>
-              <button class="btn btn-ghost" id="cindy-save-btn">Save Score</button>
-              <button class="btn btn-ghost" id="cindy-reset-btn">Reset</button>
-            </div>
-
-            <p class="muted small cindy-bench">
-              Benchmarks (strict): <strong>10–12 rds</strong> solid &bull; <strong>15+ rds</strong> elite. No kipping to protect boxing shoulders.
-            </p>
           </div>
         </div>
+
+        <!-- Collapsible Friday Cindy Counter -->
+        <details class="card cindy-drawer">
+          <summary class="cindy-summary">
+            <div>
+              <span class="badge-type badge-amber">FRIDAY BENCHMARK</span>
+              <strong>"Cindy" 20-Min AMRAP Counter</strong>
+            </div>
+            <span class="pill pill-amber" id="cindy-pb-pill">PB: 0 rds</span>
+          </summary>
+          <div class="cindy-drawer-body">
+            <div class="preset-row">
+              <button type="button" class="chip-btn active" data-cindy-mins="20">20 Min</button>
+              <button type="button" class="chip-btn" data-cindy-mins="15">15 Min</button>
+              <button type="button" class="chip-btn" data-cindy-mins="12">12 Min</button>
+              <button type="button" class="chip-btn" id="cindy-scale-btn">Scale: 5 / 10 / 15</button>
+            </div>
+            <div class="cindy-compact-grid">
+              <div class="clock-face cindy-face" id="cindy-clock-face">
+                <div class="clock-phase" id="cindy-phase">20-MIN AMRAP</div>
+                <div class="clock-digits" id="cindy-digits">20:00</div>
+                <div class="clock-sub" id="cindy-pace">5 Pull-ups &bull; 10 Push-ups &bull; 15 Squats</div>
+              </div>
+              <div class="cindy-right-col">
+                <button class="cindy-tap-btn" id="cindy-round-btn" type="button">
+                  <span class="cindy-tap-count" id="cindy-rounds-count">0</span>
+                  <span class="cindy-tap-label">ROUNDS &mdash; TAP TO ADD +1</span>
+                </button>
+                <div class="timer-controls">
+                  <button type="button" class="btn btn-primary" id="cindy-start-btn">Start AMRAP</button>
+                  <button type="button" class="btn btn-secondary" id="cindy-undo-btn">-1</button>
+                  <button type="button" class="btn btn-ghost" id="cindy-save-btn">Save Score</button>
+                  <button type="button" class="btn btn-ghost" id="cindy-reset-btn">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== TAB 3: FUEL ==================== -->
       <section id="tab-fuel" class="tab-panel" aria-label="Diet and Sweet Tooth Manager">
         <div class="panel-header">
           <div>
-            <h2>Fuel, Protein &amp; Sweet Tooth</h2>
-            <p class="muted">80/20 homemade approach. Hit protein daily, protect enamel, keep sweets smart.</p>
+            <h2>Fuel, Hydration &amp; Stack Log</h2>
+            <p class="muted">Detailed food history, day-by-day calendar, sweet tooth budget &amp; enamel shield.</p>
           </div>
           <div class="date-nav">
             <button class="chip-btn" id="fuel-prev-day" aria-label="Previous day">&larr;</button>
@@ -240,7 +362,7 @@
           <!-- Protein Tracker -->
           <div class="card">
             <div class="card-head">
-              <h3>Daily Protein Target</h3>
+              <h3>Daily Protein Log</h3>
               <div class="inline-goal">
                 <label class="muted small">Goal (g):</label>
                 <input type="number" id="protein-goal-input" min="80" max="250" value="145" class="mini-input" />
@@ -257,7 +379,7 @@
               </div>
             </div>
 
-            <p class="section-mini-title">1-Tap Quick Add (Ireland / Student Staples)</p>
+            <p class="section-mini-title">1-Tap Quick Add (Your Whey 360 + Ireland Staples)</p>
             <div class="quick-add-grid" id="protein-quick-adds"></div>
 
             <form class="custom-protein-form" id="custom-protein-form">
@@ -269,7 +391,7 @@
             <div class="food-log" id="fuel-food-log"></div>
           </div>
 
-          <!-- Hydration, Sweet Tooth & Enamel Shield -->
+          <!-- Hydration, Stack, Sweet Tooth & Enamel Shield -->
           <div class="stack-col">
             <div class="card water-card">
               <div class="card-head">
@@ -318,22 +440,20 @@
 
             <div class="card stack-card">
               <div class="card-head">
-                <h3>Protein Works Stack</h3>
+                <h3>Protein Works Stack &amp; Stash</h3>
                 <span class="pill pill-amber" id="stack-status-pill">In Transit</span>
               </div>
 
-              <!-- Pre-delivery view -->
               <div id="stack-pending-view">
-                <p class="muted small">Order on the way (~€71.97 delivered). Until it arrives, hit ~145 g with homemade meals, eggs, Avonmore Protein Milk &amp; Lidl/Aldi puddings.</p>
+                <p class="muted small">Order on the way (€71.97 free delivery). Hit ~145 g with homemade meals, eggs, Avonmore Protein Milk &amp; Lidl/Aldi puddings until it lands.</p>
                 <ul class="ref-list stack-order-list">
                   <li><strong>Whey Protein 360</strong> — 80 shakes (2× Choc Silk, 1× Strawberries 'n' Cream, 1× Vanilla + Free Shaker)</li>
-                  <li><strong>Creatine 360 (BLACK)</strong> — 1 kg Unflavoured (~7–8 months; decant 1–2 months into a sealed jar to prevent clumping)</li>
+                  <li><strong>Creatine 360 (BLACK)</strong> — 1 kg Unflavoured (~7–8 months; store half in an airtight jar)</li>
                   <li><strong>Vitamin D3 + K2 (GOLD)</strong> — 180 capsules (6 months, Dec–Jun)</li>
                 </ul>
                 <button type="button" class="btn btn-primary stack-activate-btn" id="stack-delivered-btn">Mark Delivered &amp; Activate Daily Stack</button>
               </div>
 
-              <!-- Active daily view -->
               <div id="stack-active-view" class="hidden">
                 <div class="checklist">
                   <label class="check-row">
@@ -342,7 +462,7 @@
                   </label>
                   <label class="check-row">
                     <input type="checkbox" data-supp="d3k2" />
-                    <span><strong>Vitamin D3 + K2 (1 cap)</strong> — take with eggs or dinner for fat-soluble absorption</span>
+                    <span><strong>Vitamin D3 + K2 (1 cap)</strong> — take with eggs or dinner for absorption</span>
                   </label>
                 </div>
 
@@ -365,7 +485,7 @@
                 </div>
 
                 <div class="stack-footer">
-                  <span class="muted small" id="stack-delivered-date">Active stack • Note: +0.5–1 kg early scale bump is normal muscle water</span>
+                  <span class="muted small" id="stack-delivered-date">Active stack • +0.5–1 kg early scale bump is normal muscle water</span>
                   <button type="button" class="chip-btn chip-ghost" id="stack-toggle-pending-btn">Back to In Transit</button>
                 </div>
               </div>
@@ -376,7 +496,7 @@
                 <h3>Sweet Tooth Budget</h3>
                 <span class="pill pill-amber" id="sweet-kcal-pill">0 / 200 kcal</span>
               </div>
-              <p class="muted small">Don't ban sweets—keep single-serve portions (150–200 kcal) and time gummies around boxing/treadmill.</p>
+              <p class="muted small">Keep single-serve portions (150–200 kcal) and time gummies around boxing/treadmill.</p>
               <div class="sweet-controls">
                 <button class="chip-btn" data-sweet="100">+100 kcal snack</button>
                 <button class="chip-btn" data-sweet="150">+150 kcal gummies</button>
@@ -404,20 +524,8 @@
                 <label class="check-row"><input type="checkbox" data-enamel="meal" /><span>Drank with a meal (saliva buffers acid)</span></label>
                 <label class="check-row"><input type="checkbox" data-enamel="rinse" /><span>Swished plain water right after</span></label>
                 <label class="check-row"><input type="checkbox" data-enamel="brush" /><span>Waited 30+ mins before brushing teeth</span></label>
-                <label class="check-row"><input type="checkbox" data-enamel="swap" /><span>Swapped extra cravings to sparkling water / Clear Whey</span></label>
+                <label class="check-row"><input type="checkbox" data-enamel="swap" /><span>Swapped extra cravings to sparkling water</span></label>
               </div>
-            </div>
-
-            <div class="card">
-              <div class="card-head">
-                <h3>Ireland Reorder &amp; Supermarket Staples</h3>
-              </div>
-              <ul class="ref-list">
-                <li><strong>Protein Works (Current Stack)</strong> — UNiDAYS <em>80 Whey 360 Shakes (€34.99)</em> + 1 kg BLACK Creatine + 180-cap D3+K2 (~€71.97 free shipping). Reorder Whey in ~2.5–3 months.</li>
-                <li><strong>Lidl / Aldi</strong> — High-protein puddings (20g / ~150 kcal, €1.20) &amp; 0% Skyr/Greek yogurt for evening sweet cravings.</li>
-                <li><strong>Avonmore Protein Milk</strong> — 50g protein per 1L carton (easy win for oats, cereal &amp; Whey 360 shakes).</li>
-                <li><strong>Optional Coke Zero Swap</strong> — Cold sparkling water, or Myprotein <em>Vimto® Clear Whey</em> (Student Beans 10% off) later on.</li>
-              </ul>
             </div>
           </div>
         </div>
@@ -529,9 +637,9 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M9 4v16M15 4v16"/></svg>
         <span>Train</span>
       </button>
-      <button class="nav-btn" data-tab="timers">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
-        <span>Timers</span>
+      <button class="nav-btn" data-tab="coach">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Coach</span>
       </button>
       <button class="nav-btn" data-tab="fuel">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c3 4 6 7.5 6 11a6 6 0 1 1-12 0c0-3.5 3-7 6-11z"/></svg>
