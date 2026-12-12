@@ -119,6 +119,15 @@
         </div>
 
         <div class="cmd-coke-strip">
+          <span class="muted small">Fruit today (goal <span id="cmd-fruit-goal">3</span>):</span>
+          <div class="counter-inline">
+            <button type="button" class="cmd-mini-btn" id="cmd-fruit-minus">-</button>
+            <strong id="cmd-fruit-count" class="text-amber">0 / 3</strong>
+            <button type="button" class="cmd-mini-btn" id="cmd-fruit-plus">+</button>
+          </div>
+        </div>
+
+        <div class="cmd-coke-strip cmd-sub-strip">
           <span class="muted small">Coke Zero today (&le;1 w/ meal):</span>
           <div class="counter-inline">
             <button type="button" class="cmd-mini-btn" id="cmd-coke-minus">-</button>
@@ -492,6 +501,39 @@
                   <button type="button" class="chip-btn chip-ghost" id="stack-toggle-pending-btn">Back to In Transit</button>
                 </div>
               </div>
+            </div>
+
+            <div class="card fruit-card">
+              <div class="card-head">
+                <h3>Daily Fruit Tracker</h3>
+                <div class="inline-goal">
+                  <label class="muted small">Goal:</label>
+                  <input type="number" id="fruit-goal-input" min="1" max="8" value="3" class="mini-input" />
+                </div>
+              </div>
+              <p class="muted small">Ideal target for you: <strong>3 servings/day</strong> (~250–300 g) — kills sweet cravings naturally and fuels pre-boxing/treadmill sessions without hurting leanness.</p>
+
+              <div class="fruit-meter">
+                <div class="fruit-numbers">
+                  <strong id="fuel-fruit-total">0 / 3</strong>
+                  <span class="muted small" id="fuel-fruit-remaining">3 servings left</span>
+                </div>
+                <div class="progress-bar-lg">
+                  <div class="progress-fill-fruit" id="fuel-fruit-bar"></div>
+                </div>
+              </div>
+
+              <div class="fruit-chips">
+                <button type="button" class="chip-btn" data-fruit-add="Banana (Pre-Boxing)">+ Banana</button>
+                <button type="button" class="chip-btn" data-fruit-add="Berries (Handful)">+ Berries</button>
+                <button type="button" class="chip-btn" data-fruit-add="Apple / Pear">+ Apple / Pear</button>
+                <button type="button" class="chip-btn" data-fruit-add="Orange / Mandarin">+ Orange</button>
+                <button type="button" class="chip-btn" data-fruit-add="Grapes / Kiwi">+ Grapes / Kiwi</button>
+                <button type="button" class="chip-btn" data-fruit-add="Frozen Berries (Yogurt)">+ Frozen Berries</button>
+                <button type="button" class="chip-btn chip-ghost" id="fruit-reset-btn">Reset</button>
+              </div>
+
+              <div class="fruit-log" id="fuel-fruit-log"></div>
             </div>
 
             <div class="card">

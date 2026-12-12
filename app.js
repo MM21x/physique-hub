@@ -713,6 +713,7 @@
       settings: {
         proteinGoal: 145,
         waterGoalL: 2.5,
+        fruitGoal: 3,
         dbWeight: 10
       },
       order: {
@@ -910,6 +911,7 @@
         items: [],
         waterMl: 0,
         waterHabits: { morning: false, training: false, craving: false },
+        fruitItems: [],
         supps: { creatine: false, d3k2: false },
         sweetKcal: 0,
         sweetTimed: false,
@@ -920,6 +922,7 @@
     const day = state.fuelByDate[dateStr];
     if (typeof day.waterMl !== 'number') day.waterMl = 0;
     if (!day.waterHabits) day.waterHabits = { morning: false, training: false, craving: false };
+    if (!Array.isArray(day.fruitItems)) day.fruitItems = [];
     if (!day.supps) day.supps = { creatine: false, d3k2: false };
     return day;
   }
@@ -1103,6 +1106,10 @@
       document.getElementById('cmd-rem-creatine').textContent = `${stash.creatine} scoops left`;
       document.getElementById('cmd-rem-d3').textContent = `${stash.d3} caps left`;
     }
+    const fGoal = state.settings.fruitGoal || 3;
+    const fCount = (todayFuel.fruitItems || []).length;
+    document.getElementById('cmd-fruit-goal').textContent = String(fGoal);
+    document.getElementById('cmd-fruit-count').textContent = `${fCount} / ${fGoal}`;
     document.getElementById('cmd-coke-count').textContent = String(todayFuel.cokeCount || 0);
 
     // 4. Bodyweight & Today's Focus
@@ -1213,6 +1220,25 @@
       if (fuelDate === todayISO()) renderFuelTab();
       if (day.supps.creatine && day.supps.d3k2) showToast('Daily supplement stack complete!');
     });
+  });
+
+  document.getElementById('cmd-fruit-plus').addEventListener('click', () => {
+    const day = getFuelDay(todayISO());
+    day.fruitItems.push({ id: `fr-${Date.now()}-${Math.random()}`, name: 'Fruit Serving' });
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+    const goal = state.settings.fruitGoal || 3;
+    showToast(day.fruitItems.length >= goal ? `Daily fruit goal hit (${day.fruitItems.length}/${goal})!` : `Fruit: ${day.fruitItems.length}/${goal} today`);
+  });
+
+  document.getElementById('cmd-fruit-minus').addEventListener('click', () => {
+    const day = getFuelDay(todayISO());
+    if (day.fruitItems.length === 0) return;
+    day.fruitItems.pop();
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
   });
 
   document.getElementById('cmd-coke-plus').addEventListener('click', () => {
@@ -2167,6 +2193,38 @@
         : 'Active stack • +0.5–1 kg early scale bump is normal muscle water';
     }
 
+    // Fruit tracker
+    const fGoal = state.settings.fruitGoal || 3;
+    const fItems = day.fruitItems || [];
+    const fCount = fItems.length;
+    const fLeft = Math.max(0, fGoal - fCount);
+    const fPct = Math.min(100, Math.round((fCount / fGoal) * 100));
+
+    document.getElementById('fruit-goal-input').value = fGoal;
+    document.getElementById('fuel-fruit-total').textContent = `${fCount} / ${fGoal}`;
+    document.getElementById('fuel-fruit-remaining').textContent =
+      fLeft === 0 ? 'Fruit goal hit!' : `${fLeft} serving${fLeft === 1 ? '' : 's'} left`;
+    document.getElementById('fuel-fruit-bar').style.width = `${fPct}%`;
+
+    const fruitLogEl = document.getElementById('fuel-fruit-log');
+    if (fCount === 0) {
+      fruitLogEl.innerHTML = '<span class="muted small">Tap a fruit above (e.g. banana pre-boxing or berries w/ yogurt).</span>';
+    } else {
+      fruitLogEl.innerHTML = '';
+      fItems.forEach((fr) => {
+        const tag = document.createElement('span');
+        tag.className = 'fruit-tag';
+        tag.innerHTML = `${escapeHtml(fr.name)} <button type="button" class="del-btn" aria-label="Remove">&times;</button>`;
+        tag.querySelector('.del-btn').addEventListener('click', () => {
+          day.fruitItems = day.fruitItems.filter((x) => x.id !== fr.id);
+          saveState();
+          renderFuelTab();
+          renderCommandCenter();
+        });
+        fruitLogEl.appendChild(tag);
+      });
+    }
+
     // Sweet tooth
     const sweetPill = document.getElementById('sweet-kcal-pill');
     sweetPill.textContent = `${day.sweetKcal} / 200 kcal`;
@@ -2290,6 +2348,33 @@
       renderCommandCenter();
       if (day.supps.creatine && day.supps.d3k2) showToast('Daily supplement stack complete!');
     });
+  });
+
+  document.getElementById('fruit-goal-input').addEventListener('change', (e) => {
+    state.settings.fruitGoal = Math.max(1, Math.min(8, Number(e.target.value) || 3));
+    saveState();
+    renderFuelTab();
+    renderCommandCenter();
+  });
+
+  document.querySelectorAll('[data-fruit-add]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.fruitAdd;
+      const day = getFuelDay(fuelDate);
+      day.fruitItems.push({ id: `fr-${Date.now()}-${Math.random()}`, name });
+      saveState();
+      renderFuelTab();
+      renderCommandCenter();
+      const goal = state.settings.fruitGoal || 3;
+      showToast(day.fruitItems.length >= goal ? `Fruit goal hit (${day.fruitItems.length}/${goal})!` : `Added ${name}`);
+    });
+  });
+
+  document.getElementById('fruit-reset-btn').addEventListener('click', () => {
+    getFuelDay(fuelDate).fruitItems = [];
+    saveState();
+    renderFuelTab();
+    renderCommandCenter();
   });
 
   document.querySelectorAll('[data-sweet]').forEach((btn) => {

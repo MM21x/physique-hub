@@ -435,6 +435,11 @@ body {
   margin-top: auto;
 }
 
+.cmd-sub-strip {
+  margin-top: 0;
+  padding-top: 6px;
+}
+
 .cmd-mini-btn {
   width: 26px;
   height: 26px;
@@ -1635,6 +1640,56 @@ input[type="number"], input[type="text"], input[type="date"] {
   width: 0%;
   background: linear-gradient(90deg, var(--blue), #38bdf8);
   transition: width 0.25s ease;
+}
+
+/* Fruit Card */
+.fruit-meter {
+  margin: 10px 0 12px;
+}
+
+.fruit-numbers {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.fruit-numbers strong {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+}
+
+.progress-fill-fruit {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7e22ce, #c084fc 55%, #f5d87d);
+  transition: width 0.25s ease;
+}
+
+.fruit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.fruit-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fruit-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  color: var(--text);
 }
 
 /* Water Card */
