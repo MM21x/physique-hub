@@ -1,0 +1,17 @@
+{
+  "name": "Corner & Cut — Private Training Hub",
+  "short_name": "Corner & Cut",
+  "description": "Private boxing, calisthenics, 10kg dumbbell, Cindy AMRAP, and lean-recomp nutrition hub.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
