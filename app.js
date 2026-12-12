@@ -1137,6 +1137,27 @@
     });
   });
 
+  document.getElementById('snap-protein-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameEl = document.getElementById('snap-food-name');
+    const gramsEl = document.getElementById('snap-food-grams');
+    const name = nameEl.value.trim();
+    const grams = Number(gramsEl.value);
+    if (!name || !grams) return;
+    getFuelDay(todayISO()).items.unshift({
+      id: `f-${Date.now()}-${Math.random()}`,
+      name,
+      grams,
+      usesWhey: /whey\s*360/i.test(name)
+    });
+    nameEl.value = '';
+    gramsEl.value = '';
+    saveState();
+    renderCommandCenter();
+    if (fuelDate === todayISO()) renderFuelTab();
+    showToast(`Added ${name} (+${grams}g)`);
+  });
+
   document.getElementById('snap-protein-undo').addEventListener('click', () => {
     const day = getFuelDay(todayISO());
     if (day.items.length === 0) {
@@ -2348,18 +2369,18 @@
         const cx = xFor(i).toFixed(1);
         const cy = yFor(e.weight).toFixed(1);
         return `
-          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#f59e0b" stroke="#0b0e14" stroke-width="2" />
-          <text x="${cx}" y="${Number(cy) - 9}" fill="#f3f6fc" font-size="10" text-anchor="middle">${e.weight}</text>
-          <text x="${cx}" y="${H - 8}" fill="#93a0b8" font-size="9" text-anchor="middle">${e.date.slice(5)}</text>
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#e8c55a" stroke="#000000" stroke-width="2" />
+          <text x="${cx}" y="${Number(cy) - 9}" fill="#f7f7fb" font-size="10" text-anchor="middle">${e.weight}</text>
+          <text x="${cx}" y="${H - 8}" fill="#9b96b0" font-size="9" text-anchor="middle">${e.date.slice(5)}</text>
         `;
       })
       .join('');
 
     box.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" width="100%" height="185" role="img" aria-label="Weight trend chart">
-        <rect x="${padL}" y="${yTopBand.toFixed(1)}" width="${W - padL - padR}" height="${Math.max(4, yBotBand - yTopBand).toFixed(1)}" fill="rgba(16,185,129,0.12)" rx="4" />
-        <text x="${W - padR - 4}" y="${(yTopBand + 12).toFixed(1)}" fill="#34d399" font-size="9" text-anchor="end">Lean zone (68–72 kg)</text>
-        <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+        <rect x="${padL}" y="${yTopBand.toFixed(1)}" width="${W - padL - padR}" height="${Math.max(4, yBotBand - yTopBand).toFixed(1)}" fill="rgba(147,51,234,0.16)" rx="4" />
+        <text x="${W - padR - 4}" y="${(yTopBand + 12).toFixed(1)}" fill="#e8c55a" font-size="9" text-anchor="end">Lean zone (68–72 kg)</text>
+        <polyline fill="none" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
         ${circles}
       </svg>
     `;

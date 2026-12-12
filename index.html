@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Corner &amp; Cut" />
@@ -45,7 +45,7 @@
 
     <!-- ==================== FRONT & CENTRE: DAILY COMMAND CENTER ==================== -->
     <section class="command-grid" aria-label="Daily essentials">
-      <!-- 1. Protein Card (Interactive) -->
+      <!-- 1. Protein Card (Interactive: Order 1-Press + Custom Meal Box) -->
       <div class="cmd-card cmd-protein">
         <div class="cmd-head">
           <div>
@@ -55,15 +55,18 @@
               <span class="cmd-unit" id="snap-protein-goal">/ 145 g</span>
             </div>
           </div>
-          <span class="pill pill-emerald" id="snap-protein-left">145g left</span>
+          <span class="pill pill-gold" id="snap-protein-left">145g left</span>
         </div>
-        <div class="cmd-bar"><div class="cmd-bar-fill fill-emerald" id="snap-protein-bar"></div></div>
+        <div class="cmd-bar"><div class="cmd-bar-fill fill-purple-gold" id="snap-protein-bar"></div></div>
         <div class="cmd-actions">
-          <button type="button" class="cmd-btn cmd-btn-emerald" data-quick-protein="22" data-quick-name="Whey 360 Shake" data-quick-whey="true">+22g Whey</button>
-          <button type="button" class="cmd-btn cmd-btn-emerald" data-quick-protein="20" data-quick-name="Protein Snack / Milk">+20g Snack</button>
-          <button type="button" class="cmd-btn cmd-btn-emerald" data-quick-protein="40" data-quick-name="Homemade High-Protein Meal">+40g Meal</button>
+          <button type="button" class="cmd-btn cmd-btn-purple" data-quick-protein="22" data-quick-name="Whey 360 Shake" data-quick-whey="true">+22g Whey 360 (1 Scoop)</button>
           <button type="button" class="cmd-btn cmd-btn-ghost" id="snap-protein-undo" title="Undo last protein entry">Undo</button>
         </div>
+        <form class="cmd-protein-form" id="snap-protein-form">
+          <input type="text" id="snap-food-name" placeholder="Meal name (e.g. Chicken &amp; rice)" required />
+          <input type="number" id="snap-food-grams" placeholder="g" min="1" max="200" required />
+          <button type="submit" class="cmd-btn cmd-btn-gold">Add</button>
+        </form>
       </div>
 
       <!-- 2. Water Card (Interactive + Slider) -->

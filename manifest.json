@@ -4,8 +4,8 @@
   "description": "Private boxing, calisthenics, 10kg dumbbell, Cindy AMRAP, and lean-recomp nutrition hub.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0e14",
-  "theme_color": "#0b0e14",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "icon.svg",
