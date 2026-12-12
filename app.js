@@ -758,6 +758,7 @@
 
   let state = loadState();
   let fuelDate = todayISO();
+  let historySelectedDate = todayISO();
   let syncDebounce = null;
   let syncInFlight = false;
 
@@ -1079,7 +1080,17 @@
     cmdSlider.max = String(cmdSliderMax);
     cmdSlider.value = String(Math.min(cmdSliderMax, wMl));
 
-    // 3. Daily Stack & Coke Card
+    // 3. Dedicated Fruit Card
+    const fGoal = state.settings.fruitGoal || 3;
+    const fCount = (todayFuel.fruitItems || []).length;
+    const fLeft = Math.max(0, fGoal - fCount);
+    const fPct = Math.min(100, Math.round((fCount / fGoal) * 100));
+    document.getElementById('snap-fruit').textContent = String(fCount);
+    document.getElementById('snap-fruit-goal').textContent = `/ ${fGoal} servings`;
+    document.getElementById('snap-fruit-left').textContent = fLeft === 0 ? 'Goal hit!' : `${fLeft} left`;
+    document.getElementById('snap-fruit-bar').style.width = `${fPct}%`;
+
+    // 4. Daily Stack & Coke Card
     const delivered = !!(state.order && state.order.delivered);
     document.getElementById('cmd-stack-pending').classList.toggle('hidden', delivered);
     document.getElementById('cmd-stack-active').classList.toggle('hidden', !delivered);
@@ -1106,13 +1117,9 @@
       document.getElementById('cmd-rem-creatine').textContent = `${stash.creatine} scoops left`;
       document.getElementById('cmd-rem-d3').textContent = `${stash.d3} caps left`;
     }
-    const fGoal = state.settings.fruitGoal || 3;
-    const fCount = (todayFuel.fruitItems || []).length;
-    document.getElementById('cmd-fruit-goal').textContent = String(fGoal);
-    document.getElementById('cmd-fruit-count').textContent = `${fCount} / ${fGoal}`;
     document.getElementById('cmd-coke-count').textContent = String(todayFuel.cokeCount || 0);
 
-    // 4. Bodyweight & Today's Focus
+    // 5. Bodyweight & Today's Focus
     const latestCheckin = state.checkins[state.checkins.length - 1];
     const weightVal = latestCheckin ? Number(latestCheckin.weight) : 68.5;
     document.getElementById('snap-weight').textContent = weightVal.toFixed(1);
@@ -1127,6 +1134,8 @@
     const cindyTxt = state.cindyPB > 0 ? `Cindy PB: ${state.cindyPB} rds` : 'Cindy PB: —';
     document.getElementById('snap-sessions-meta').textContent = `${state.workoutHistory.length} logged • ${cindyTxt}`;
     document.getElementById('cindy-pb-pill').textContent = `PB: ${state.cindyPB} rds`;
+
+    renderStreakBar();
   }
 
   // Front Protein Quick-Adds & Undo
@@ -1222,23 +1231,29 @@
     });
   });
 
-  document.getElementById('cmd-fruit-plus').addEventListener('click', () => {
-    const day = getFuelDay(todayISO());
-    day.fruitItems.push({ id: `fr-${Date.now()}-${Math.random()}`, name: 'Fruit Serving' });
-    saveState();
-    renderCommandCenter();
-    if (fuelDate === todayISO()) renderFuelTab();
-    const goal = state.settings.fruitGoal || 3;
-    showToast(day.fruitItems.length >= goal ? `Daily fruit goal hit (${day.fruitItems.length}/${goal})!` : `Fruit: ${day.fruitItems.length}/${goal} today`);
+  document.querySelectorAll('[data-cmd-fruit]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.cmdFruit || 'Fruit';
+      const day = getFuelDay(todayISO());
+      day.fruitItems.push({ id: `fr-${Date.now()}-${Math.random()}`, name });
+      saveState();
+      renderCommandCenter();
+      if (fuelDate === todayISO()) renderFuelTab();
+      renderHistoryExplorer();
+      const goal = state.settings.fruitGoal || 3;
+      showToast(day.fruitItems.length >= goal ? `Fruit goal hit (${day.fruitItems.length}/${goal})!` : `Added ${name} (${day.fruitItems.length}/${goal})`);
+    });
   });
 
   document.getElementById('cmd-fruit-minus').addEventListener('click', () => {
     const day = getFuelDay(todayISO());
     if (day.fruitItems.length === 0) return;
-    day.fruitItems.pop();
+    const removed = day.fruitItems.pop();
     saveState();
     renderCommandCenter();
     if (fuelDate === todayISO()) renderFuelTab();
+    renderHistoryExplorer();
+    showToast(`Removed ${removed.name}`);
   });
 
   document.getElementById('cmd-coke-plus').addEventListener('click', () => {
@@ -1474,12 +1489,29 @@
     const doneSets = Object.values(progress.sets).filter(Boolean).length;
     const totalSets = active.exercises.reduce((sum, ex) => sum + resolveExerciseSpec(ex, progress).sets, 0);
 
+    const exerciseDetails = active.exercises.map((ex) => {
+      const spec = resolveExerciseSpec(ex, progress);
+      let exDone = 0;
+      for (let i = 0; i < spec.sets; i++) {
+        if (progress.sets[`${ex.id}-${i}`]) exDone++;
+      }
+      return {
+        name: spec.name,
+        setsDone: exDone,
+        setsTotal: spec.sets,
+        load: spec.load,
+        reps: progress.reps[ex.id] || spec.reps
+      };
+    });
+
     state.workoutHistory.unshift({
       id: `wk-${Date.now()}`,
       date: todayISO(),
       dayTitle: active.title,
       type: active.type,
-      summary: `${doneSets}/${totalSets} sets checked${progress.notes ? ' • ' + progress.notes.slice(0, 60) : ''}`
+      summary: `${doneSets}/${totalSets} sets checked${progress.notes ? ' • ' + progress.notes.slice(0, 60) : ''}`,
+      exercises: exerciseDetails,
+      notes: progress.notes || ''
     });
 
     progress.sets = {};
@@ -2540,7 +2572,248 @@
       .join('');
 
     renderTrendSVG();
+    renderHistoryExplorer();
   }
+
+  // ==================== DUOLINGO STREAK & PAST DAYS EXPLORER ====================
+  function getDaySummary(dateStr) {
+    const fuel = state.fuelByDate[dateStr] || null;
+    const workouts = state.workoutHistory.filter((w) => w.date === dateStr);
+    const proteinGoal = state.settings.proteinGoal || 145;
+    const waterGoalMl = Math.round((state.settings.waterGoalL || 2.5) * 1000);
+    const fruitGoal = state.settings.fruitGoal || 3;
+
+    const protein = fuel ? (fuel.items || []).reduce((s, x) => s + Number(x.grams || 0), 0) : 0;
+    const waterMl = fuel ? Number(fuel.waterMl || 0) : 0;
+    const fruits = fuel && Array.isArray(fuel.fruitItems) ? fuel.fruitItems : [];
+    const cokeCount = fuel ? Number(fuel.cokeCount || 0) : 0;
+    const supps = fuel && fuel.supps ? fuel.supps : { creatine: false, d3k2: false };
+
+    const winProtein = protein >= Math.round(proteinGoal * 0.8);
+    const winWater = waterMl >= Math.round(waterGoalMl * 0.8);
+    const winFruit = fruits.length >= fruitGoal;
+    const winWorkout = workouts.length > 0;
+    const wins = (winProtein ? 1 : 0) + (winWater ? 1 : 0) + (winFruit ? 1 : 0) + (winWorkout ? 1 : 0);
+    const hasAnyData = protein > 0 || waterMl > 0 || fruits.length > 0 || workouts.length > 0 || cokeCount > 0 || supps.creatine || supps.d3k2;
+
+    return {
+      date: dateStr,
+      protein,
+      proteinGoal,
+      proteinItems: fuel ? fuel.items || [] : [],
+      waterMl,
+      waterGoalMl,
+      fruits,
+      fruitGoal,
+      cokeCount,
+      supps,
+      workouts,
+      wins,
+      lit: wins >= 2,
+      hasAnyData
+    };
+  }
+
+  function getAllLoggedDates() {
+    const set = new Set([todayISO()]);
+    Object.keys(state.fuelByDate || {}).forEach((d) => set.add(d));
+    (state.workoutHistory || []).forEach((w) => {
+      if (w.date) set.add(w.date);
+    });
+    return [...set].sort((a, b) => b.localeCompare(a));
+  }
+
+  function computeStreaks() {
+    const today = todayISO();
+    const todaySum = getDaySummary(today);
+
+    // Current streak: if today is lit, count back from today; else count back from yesterday
+    let current = 0;
+    let cursor = todaySum.lit ? today : shiftDate(today, -1);
+    for (let i = 0; i < 365; i++) {
+      if (getDaySummary(cursor).lit) {
+        current++;
+        cursor = shiftDate(cursor, -1);
+      } else {
+        break;
+      }
+    }
+
+    // Best streak across all logged dates
+    const ascDates = getAllLoggedDates().filter((d) => getDaySummary(d).lit).sort();
+    let best = current;
+    let run = 0;
+    let prev = null;
+    ascDates.forEach((d) => {
+      if (prev && shiftDate(prev, 1) === d) {
+        run++;
+      } else {
+        run = 1;
+      }
+      if (run > best) best = run;
+      prev = d;
+    });
+
+    return { current, best, todayLit: todaySum.lit, todayWins: todaySum.wins };
+  }
+
+  function renderStreakBar() {
+    const st = computeStreaks();
+    const flame = document.getElementById('streak-flame');
+    flame.classList.toggle('lit', st.todayLit || st.current > 0);
+    document.getElementById('streak-count').textContent = `${st.current} Day Streak`;
+    document.getElementById('streak-best').textContent = `Best: ${st.best}`;
+
+    const msgEl = document.getElementById('streak-status-msg');
+    if (st.todayLit) {
+      msgEl.textContent = `Today's flame is lit (${st.todayWins}/4 daily wins)! Keep stacking days.`;
+    } else if (st.todayWins === 1) {
+      msgEl.textContent = '1/4 wins today — hit 1 more target (Protein 80%, Water 80%, 3 Fruit, or Workout) to light today!';
+    } else {
+      msgEl.textContent = 'Hit any 2 daily wins (Protein 80%, Water 80%, 3 Fruit, or Workout) to light today\'s flame.';
+    }
+
+    const dotsEl = document.getElementById('streak-week-dots');
+    dotsEl.innerHTML = '';
+    const today = todayISO();
+    const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+    for (let offset = -6; offset <= 0; offset++) {
+      const iso = shiftDate(today, offset);
+      const [y, m, d] = iso.split('-').map(Number);
+      const letter = dayLetters[new Date(y, m - 1, d).getDay()];
+      const sum = getDaySummary(iso);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `week-dot ${sum.lit ? 'lit' : (sum.wins === 1 ? 'partial' : '')} ${offset === 0 ? 'is-today' : ''}`.trim();
+      btn.title = `${iso}: ${sum.wins}/4 wins (click to inspect)`;
+      btn.innerHTML = `<span>${letter}</span><span>${sum.lit ? '&#128293;' : d}</span>`;
+      btn.addEventListener('click', () => {
+        historySelectedDate = iso;
+        switchTab('progress');
+        renderHistoryExplorer();
+        document.getElementById('history-explorer-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      dotsEl.appendChild(btn);
+    }
+  }
+
+  function renderHistoryExplorer() {
+    const today = todayISO();
+    const dateInput = document.getElementById('history-date-input');
+    dateInput.value = historySelectedDate;
+
+    // 30-day heatmap
+    const hmEl = document.getElementById('history-heatmap-30');
+    hmEl.innerHTML = '';
+    for (let offset = -29; offset <= 0; offset++) {
+      const iso = shiftDate(today, offset);
+      const sum = getDaySummary(iso);
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = `hm-tile hm-${sum.wins} ${iso === historySelectedDate ? 'selected' : ''}`;
+      tile.title = `${iso} • ${sum.wins}/4 wins • ${sum.protein}g protein • ${(sum.waterMl / 1000).toFixed(1)}L water • ${sum.fruits.length} fruit`;
+      tile.innerHTML = `<span>${iso.slice(8)}</span><small>${sum.lit ? '&#128293;' : `${sum.wins}/4`}</small>`;
+      tile.addEventListener('click', () => {
+        historySelectedDate = iso;
+        renderHistoryExplorer();
+      });
+      hmEl.appendChild(tile);
+    }
+
+    // Selected Day Inspector
+    const sel = getDaySummary(historySelectedDate);
+    const inspEl = document.getElementById('history-day-inspector');
+    const mealsHtml = sel.proteinItems.length
+      ? `<ul>${sel.proteinItems.map((m) => `<li>${escapeHtml(m.name)} <strong>(${m.grams}g)</strong></li>`).join('')}</ul>`
+      : '<p class="muted small">No meals logged on this day.</p>';
+
+    const fruitsHtml = sel.fruits.length
+      ? `<p class="small" style="margin:6px 0 0;color:#f5d87d;">${sel.fruits.map((f) => escapeHtml(f.name)).join(' &bull; ')}</p>`
+      : '<p class="muted small">No fruits logged.</p>';
+
+    const suppLine = `Creatine: <strong>${sel.supps.creatine ? 'Done' : 'No'}</strong> &bull; D3+K2: <strong>${sel.supps.d3k2 ? 'Done' : 'No'}</strong> &bull; Coke Zero: <strong>${sel.cokeCount}</strong>`;
+
+    let workoutsHtml = '<p class="muted small">No workout completed on this day.</p>';
+    if (sel.workouts.length) {
+      workoutsHtml = sel.workouts
+        .map((w) => {
+          const exList = Array.isArray(w.exercises) && w.exercises.length
+            ? `<ul>${w.exercises.map((e) => `<li>${escapeHtml(e.name)} — ${e.setsDone}/${e.setsTotal} sets ${e.reps ? `(${escapeHtml(e.reps)})` : ''}</li>`).join('')}</ul>`
+            : `<p class="muted small">${escapeHtml(w.summary)}</p>`;
+          return `<div style="margin-top:6px;"><strong>${escapeHtml(w.dayTitle)}</strong>${exList}</div>`;
+        })
+        .join('');
+    }
+
+    inspEl.innerHTML = `
+      <div class="inspector-head">
+        <div>
+          <strong>${historySelectedDate === today ? `Today (${historySelectedDate})` : historySelectedDate}</strong>
+          <div class="muted small">${suppLine}</div>
+        </div>
+        <span class="pill ${sel.lit ? 'pill-emerald' : 'pill-gold'}">${sel.lit ? `Streak Lit • ${sel.wins}/4 Wins` : `${sel.wins}/4 Wins`}</span>
+      </div>
+      <div class="inspector-grid">
+        <div class="inspector-stat"><span class="stash-label">Protein</span><strong>${sel.protein} / ${sel.proteinGoal}g</strong></div>
+        <div class="inspector-stat"><span class="stash-label">Water</span><strong>${(sel.waterMl / 1000).toFixed(2)} / ${(sel.waterGoalMl / 1000).toFixed(1)}L</strong></div>
+        <div class="inspector-stat"><span class="stash-label">Fruit</span><strong>${sel.fruits.length} / ${sel.fruitGoal}</strong></div>
+        <div class="inspector-stat"><span class="stash-label">Workouts</span><strong>${sel.workouts.length}</strong></div>
+      </div>
+      <div class="inspector-details">
+        <div class="inspector-box">
+          <strong>Meals &amp; Fruit</strong>
+          ${mealsHtml}
+          ${fruitsHtml}
+        </div>
+        <div class="inspector-box">
+          <strong>Exercises Done</strong>
+          ${workoutsHtml}
+        </div>
+      </div>
+    `;
+
+    // All Previous Days Chronological Feed
+    const feedEl = document.getElementById('all-days-feed');
+    const loggedDates = getAllLoggedDates().filter((d) => getDaySummary(d).hasAnyData || d === today);
+    feedEl.innerHTML = '';
+    loggedDates.forEach((iso) => {
+      const s = getDaySummary(iso);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `day-feed-card ${iso === historySelectedDate ? 'selected' : ''}`;
+      const wkLabel = s.workouts.length ? s.workouts.map((w) => w.type).join(', ') : 'Rest / None';
+      btn.innerHTML = `
+        <div>
+          <strong>${iso === today ? `Today (${iso})` : iso}</strong>
+          <span class="muted small" style="margin-left:8px;">${s.lit ? '&#128293; Lit' : `${s.wins}/4 wins`}</span>
+        </div>
+        <div class="day-feed-pills">
+          <span class="spec-chip"><strong>${s.protein}g</strong> prot</span>
+          <span class="spec-chip"><strong>${(s.waterMl / 1000).toFixed(1)}L</strong> H2O</span>
+          <span class="spec-chip"><strong>${s.fruits.length}/${s.fruitGoal}</strong> fruit</span>
+          <span class="spec-chip">${escapeHtml(wkLabel)}</span>
+        </div>
+      `;
+      btn.addEventListener('click', () => {
+        historySelectedDate = iso;
+        renderHistoryExplorer();
+      });
+      feedEl.appendChild(btn);
+    });
+  }
+
+  document.getElementById('open-history-btn').addEventListener('click', () => {
+    switchTab('progress');
+    renderHistoryExplorer();
+    document.getElementById('history-explorer-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('history-date-input').addEventListener('change', (e) => {
+    if (e.target.value) {
+      historySelectedDate = e.target.value;
+      renderHistoryExplorer();
+    }
+  });
 
   document.getElementById('checkin-form').addEventListener('submit', (e) => {
     e.preventDefault();
