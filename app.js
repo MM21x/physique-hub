@@ -2517,6 +2517,94 @@
     e.target.value = '';
   });
 
+  // ==================== GARMIN PREVIEW SIMULATOR ====================
+  const GARMIN_DEMOS = {
+    peak: {
+      sleep: '8h 12m',
+      sleepSub: 'Score 88 • 1h 52m Deep • 2h 04m REM',
+      battery: '91 / 100',
+      batterySub: '+64 overnight recharge',
+      hrv: '72 ms',
+      hrvSub: 'Balanced (baseline 64–78)',
+      rhr: '50 bpm',
+      rhrSub: '-2 bpm vs 7-day avg',
+      burn: '680 kcal',
+      burnSub: '10,400 steps • Boxing + Z2',
+      pillClass: 'pill pill-emerald',
+      verdict: 'GREEN LIGHT — PUSH PRs',
+      advice: [
+        '<strong>Strength / Cindy:</strong> Nervous system is fully recharged — push for +1–2 reps on Pull-Ups & Split Squats or aim for a new Cindy PB.',
+        '<strong>Boxing & Cardio:</strong> Ready for 5 intense heavy bag rounds or Saturday fight-pace treadmill intervals.',
+        '<strong>Fuel & Water:</strong> Higher active burn (680 kcal) — bump water to <strong>3.0 L</strong> and keep sweets timed right around training.'
+      ]
+    },
+    normal: {
+      sleep: '6h 48m',
+      sleepSub: 'Score 71 • 1h 10m Deep • 1h 25m REM',
+      battery: '67 / 100',
+      batterySub: '+44 overnight recharge',
+      hrv: '61 ms',
+      hrvSub: 'Slightly dipped (normal after bag work)',
+      rhr: '54 bpm',
+      rhrSub: '+2 bpm vs 7-day avg',
+      burn: '490 kcal',
+      burnSub: '7,800 steps • Campus day',
+      pillClass: 'pill pill-gold',
+      verdict: 'STEADY DAY — SMART OPTIONS',
+      advice: [
+        '<strong>Strength:</strong> Hit your undroppable <strong>CORE</strong> lifts cleanly (Pull-Ups / RDLs), then pick moderate Option A/B on accessory slots.',
+        '<strong>Boxing & Cardio:</strong> Prioritize crisp Double-End Bag timing and swap treadmill intervals for an easy 20m Zone 2 incline walk.',
+        '<strong>Craving Guard:</strong> Sub-7h sleep mildly raises hunger hormones — lean on Whey 360 + Lidl protein pudding tonight to stay lean.'
+      ]
+    },
+    low: {
+      sleep: '5h 14m',
+      sleepSub: 'Score 49 • Low deep sleep',
+      battery: '36 / 100',
+      batterySub: '+19 overnight recharge',
+      hrv: '48 ms',
+      hrvSub: 'Strained (below baseline)',
+      rhr: '59 bpm',
+      rhrSub: '+7 bpm vs 7-day avg',
+      burn: '310 kcal',
+      burnSub: '4,900 steps • High stress',
+      pillClass: 'pill pill-red',
+      verdict: 'RECOVERY OVERRIDE — PROTECT JOINTS',
+      advice: [
+        '<strong>Train Adjustment:</strong> Skip Cindy & heavy bag power rounds today — fatigue + low HRV spikes elbow/shoulder tendonitis risk. Swap to 25m easy Zone 2 walk + mobility.',
+        '<strong>Caffeine Cutoff:</strong> Cut Coke Zero after <strong>2:00 PM</strong> today so tonight’s deep sleep rebounds back above 80.',
+        '<strong>Fuel Anchor:</strong> Still hit <strong>145 g protein + 2.5 L water + 5g Creatine</strong> (creatine specifically helps brain/strength performance on low-sleep days!).'
+      ]
+    }
+  };
+
+  function renderGarminDemo(key = 'peak') {
+    const d = GARMIN_DEMOS[key] || GARMIN_DEMOS.peak;
+    document.getElementById('g-sleep').textContent = d.sleep;
+    document.getElementById('g-sleep-sub').textContent = d.sleepSub;
+    document.getElementById('g-battery').textContent = d.battery;
+    document.getElementById('g-battery-sub').textContent = d.batterySub;
+    document.getElementById('g-hrv').textContent = d.hrv;
+    document.getElementById('g-hrv-sub').textContent = d.hrvSub;
+    document.getElementById('g-rhr').textContent = d.rhr;
+    document.getElementById('g-rhr-sub').textContent = d.rhrSub;
+    document.getElementById('g-burn').textContent = d.burn;
+    document.getElementById('g-burn-sub').textContent = d.burnSub;
+
+    const pill = document.getElementById('g-verdict-pill');
+    pill.textContent = d.verdict;
+    pill.className = d.pillClass;
+
+    document.getElementById('g-advice-list').innerHTML = d.advice.map((line) => `<li>${line}</li>`).join('');
+    document.querySelectorAll('[data-garmin-demo]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.garminDemo === key);
+    });
+  }
+
+  document.querySelectorAll('[data-garmin-demo]').forEach((btn) => {
+    btn.addEventListener('click', () => renderGarminDemo(btn.dataset.garminDemo));
+  });
+
   // ==================== CLOUD SYNC MODAL ====================
   function openSyncModal() {
     document.getElementById('sync-pin-input').value = getSyncPin();
@@ -2596,6 +2684,7 @@
 
   // ==================== INIT ====================
   syncCoachSettingsFromInputs();
+  renderGarminDemo('peak');
   renderAll();
   if (canUseCloudSync() && getSyncPin()) {
     pullFromCloud(true, false);

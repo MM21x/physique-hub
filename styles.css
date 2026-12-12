@@ -1920,6 +1920,69 @@ input[type="number"], input[type="text"], input[type="date"] {
   color: #cbd5e7;
 }
 
+/* Garmin Preview Card */
+.garmin-preview-card {
+  margin-bottom: 16px;
+  background: linear-gradient(155deg, rgba(147, 51, 234, 0.14), #05040a 58%);
+  border-color: rgba(229, 190, 83, 0.28);
+}
+
+.garmin-demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.garmin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.garmin-tile {
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.garmin-tile strong {
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: -0.02em;
+}
+
+.garmin-coach-box {
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.garmin-verdict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.garmin-advice-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.83rem;
+  color: #dfdceb;
+}
+
 /* Progress Tab */
 .backup-actions {
   display: flex;
@@ -2114,6 +2177,9 @@ input[type="number"], input[type="text"], input[type="date"] {
 @media (max-width: 960px) {
   .command-grid, .coach-layout, .timers-grid, .fuel-grid, .progress-grid, .cindy-compact-grid {
     grid-template-columns: 1fr;
+  }
+  .garmin-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

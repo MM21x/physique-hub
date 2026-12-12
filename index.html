@@ -550,6 +550,57 @@
           </div>
         </div>
 
+        <!-- Garmin Integration Preview Placeholder -->
+        <div class="card garmin-preview-card">
+          <div class="card-head">
+            <div>
+              <span class="badge-type badge-amber">GARMIN SYNC PREVIEW &bull; SAMPLE DATA</span>
+              <h3>Recovery &amp; Readiness Engine</h3>
+            </div>
+            <div class="garmin-demo-tabs" id="garmin-demo-tabs">
+              <button type="button" class="chip-btn active" data-garmin-demo="peak">Peak Day</button>
+              <button type="button" class="chip-btn" data-garmin-demo="normal">Normal Day</button>
+              <button type="button" class="chip-btn" data-garmin-demo="low">Low Sleep</button>
+            </div>
+          </div>
+
+          <div class="garmin-metrics-grid">
+            <div class="garmin-tile">
+              <span class="stash-label">Sleep</span>
+              <strong id="g-sleep">8h 12m</strong>
+              <span class="muted small" id="g-sleep-sub">Score 88 &bull; 1h52m Deep</span>
+            </div>
+            <div class="garmin-tile">
+              <span class="stash-label">Body Battery</span>
+              <strong id="g-battery">91 / 100</strong>
+              <span class="muted small" id="g-battery-sub">+64 overnight recharge</span>
+            </div>
+            <div class="garmin-tile">
+              <span class="stash-label">Overnight HRV</span>
+              <strong id="g-hrv">72 ms</strong>
+              <span class="muted small" id="g-hrv-sub">Balanced (baseline 64–78)</span>
+            </div>
+            <div class="garmin-tile">
+              <span class="stash-label">Resting HR</span>
+              <strong id="g-rhr">50 bpm</strong>
+              <span class="muted small" id="g-rhr-sub">-2 bpm vs 7-day avg</span>
+            </div>
+            <div class="garmin-tile">
+              <span class="stash-label">Active Burn</span>
+              <strong id="g-burn">680 kcal</strong>
+              <span class="muted small" id="g-burn-sub">10,400 steps &bull; Z2 Run</span>
+            </div>
+          </div>
+
+          <div class="garmin-coach-box" id="garmin-coach-box">
+            <div class="garmin-verdict-row">
+              <span class="pill pill-emerald" id="g-verdict-pill">GREEN LIGHT — PUSH PRs</span>
+              <span class="muted small">Auto-adjusts your Train &amp; Fuel plan once connected</span>
+            </div>
+            <ul class="garmin-advice-list" id="g-advice-list"></ul>
+          </div>
+        </div>
+
         <div class="progress-grid">
           <!-- Check-In Form -->
           <div class="card">
