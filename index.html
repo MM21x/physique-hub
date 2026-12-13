@@ -140,8 +140,31 @@
         </p>
       </div>
 
-      <!-- 4. Daily Stack & Coke Card -->
-      <div class="cmd-card cmd-stack cmd-span-3">
+      <!-- 4. Dedicated Skincare Card (AM x/5 + PM x/4) -->
+      <div class="cmd-card cmd-skincare cmd-span-2">
+        <div class="cmd-head">
+          <div>
+            <span class="stat-label">Daily Skincare</span>
+            <div class="cmd-big-row">
+              <strong class="cmd-big" id="snap-skin-count">0</strong>
+              <span class="cmd-unit" id="snap-skin-goal">/ 5 AM</span>
+            </div>
+          </div>
+          <span class="pill pill-purple" id="snap-skin-pill">AM 0/5 &bull; PM 0/4</span>
+        </div>
+
+        <div class="cmd-bar"><div class="cmd-bar-fill fill-purple-gold" id="snap-skin-bar"></div></div>
+
+        <div class="skin-mode-tabs" role="tablist">
+          <button type="button" class="skin-tab active" id="skin-tab-am" data-skin-mode="am">Morning (5)</button>
+          <button type="button" class="skin-tab" id="skin-tab-pm" data-skin-mode="pm">Night (4)</button>
+        </div>
+
+        <div class="skin-steps" id="skin-steps-list"></div>
+      </div>
+
+      <!-- 5. Daily Stack & Coke Card -->
+      <div class="cmd-card cmd-stack cmd-span-2">
         <div class="cmd-head">
           <div>
             <span class="stat-label">Daily Stack &amp; Habits</span>
@@ -178,8 +201,8 @@
         </div>
       </div>
 
-      <!-- 5. Bodyweight & Today's Session (Interactive!) -->
-      <div class="cmd-card cmd-body cmd-span-3">
+      <!-- 6. Bodyweight & Today's Session (Interactive!) -->
+      <div class="cmd-card cmd-body cmd-span-2">
         <div class="cmd-head">
           <div>
             <span class="stat-label">Bodyweight</span>
@@ -240,6 +263,18 @@
             <button class="btn btn-primary" id="log-workout-btn">Complete Session</button>
           </div>
         </div>
+
+        <!-- Breathing Control Primer -->
+        <details class="breathe-basics-bar">
+          <summary>
+            <span><strong class="breathe-tag">BREATHING CONTROL</strong> 3 rules to stop gassing out early (tap to expand)</span>
+          </summary>
+          <ul class="breathe-basics-list">
+            <li><strong>Exhale on every effort:</strong> Sharp <em>"tsss"</em> exhale on every punch, and exhale as you pull up, press up, or stand up. Never hold your breath across reps.</li>
+            <li><strong>Slow nasal resets between sets/rounds:</strong> Inhale through your nose for <strong>4s</strong> &rarr; slow exhale through pursed lips for <strong>6s</strong>. Longer exhales physically drop your heart rate faster.</li>
+            <li><strong>Steady rhythm on cardio:</strong> If you’re gasping through your mouth on Zone 2 treadmill, slow the belt down until you can keep a calm 3-steps-in / 3-steps-out nasal rhythm.</li>
+          </ul>
+        </details>
 
         <!-- Exercises / Blocks Container -->
         <div class="workout-list" id="workout-list"></div>

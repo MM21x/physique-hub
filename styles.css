@@ -349,6 +349,74 @@ body {
   background: linear-gradient(160deg, rgba(229, 190, 83, 0.13), #05040a 62%);
 }
 
+.cmd-skincare {
+  background: linear-gradient(160deg, rgba(192, 132, 252, 0.14), #05040a 62%);
+}
+
+.skin-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.skin-tab {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skin-tab.active {
+  background: var(--purple-soft);
+  border-color: rgba(168, 85, 247, 0.65);
+  color: var(--gold-bright);
+}
+
+.skin-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skin-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skin-step-btn:hover {
+  border-color: var(--gold);
+}
+
+.skin-step-btn.done {
+  background: var(--emerald-soft);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #34d399;
+}
+
+.skin-step-num {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.skin-step-btn.done .skin-step-num {
+  color: #34d399;
+}
+
 .cmd-stack {
   background: linear-gradient(160deg, rgba(168, 85, 247, 0.12), #05040a 62%);
 }
@@ -704,6 +772,68 @@ body {
 
 .spec-chip strong {
   color: var(--gold-bright);
+}
+
+/* Breathing Cues */
+.breathe-basics-bar {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), #05040a 70%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+}
+
+.breathe-basics-bar summary {
+  cursor: pointer;
+  list-style: none;
+  color: #dce7f7;
+}
+
+.breathe-basics-bar summary::-webkit-details-marker {
+  display: none;
+}
+
+.breathe-basics-list {
+  margin: 10px 0 2px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.breathe-basics-list strong {
+  color: #7dd3fc;
+}
+
+.breathe-box {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 0.79rem;
+  color: #d6ecfa;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.breathe-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 /* ==================== HANDS-FREE VIDEO COACH ==================== */

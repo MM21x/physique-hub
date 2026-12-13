@@ -17,6 +17,22 @@
     { name: 'Homemade Chicken / Beef / Fish Meal', grams: 40 }
   ];
 
+  const SKINCARE_STEPS = {
+    am: [
+      { key: 'cleanser', label: 'Cleanser' },
+      { key: 'toner', label: 'Toner' },
+      { key: 'serum', label: 'Serum' },
+      { key: 'moisturizer', label: 'Moisturizer' },
+      { key: 'sunscreen', label: 'Sunscreen' }
+    ],
+    pm: [
+      { key: 'cleanser', label: 'Cleanser' },
+      { key: 'toner', label: 'Toner' },
+      { key: 'serum', label: 'Serum' },
+      { key: 'moisturizer', label: 'Moisturizer' }
+    ]
+  };
+
   function getWeeklyPlan(dbWeight) {
     const w = dbWeight || 10;
     const w2 = +(w * 2).toFixed(1);
@@ -39,6 +55,7 @@
             load: `Bodyweight (+${w}kg backpack @ 12+)`,
             reps: '6–12 strict reps',
             rest: '90–120s',
+            breathe: 'Inhale at dead hang → brace core → exhale sharply as you pull chin to bar → slow inhale lowering down.',
             note: 'Undroppable V-taper builder. Full dead hang, chest toward bar, zero kipping.'
           },
           {
@@ -49,6 +66,7 @@
             load: `1×${w}kg chest → 2×${w}kg (${w2}kg)`,
             reps: '8–12 reps / leg',
             rest: '90s',
+            breathe: 'Deep nasal inhale & brace at top → control lowering down → exhale forcefully as you drive up out of the bottom.',
             note: 'Undroppable leg power for punching snap & athletic legs. Start with 1 DB goblet-style, progress to 2 DBs.'
           },
           {
@@ -65,6 +83,7 @@
                 load: 'Bodyweight (feet on chair/bed)',
                 reps: '10–15 reps',
                 rest: '90s',
+                breathe: 'Inhale slowly lowering chest to floor (2–3s) → exhale sharply as you press back up.',
                 note: 'Targets upper chest & front delts for the crisp Tom Holland / Jungkook torso.'
               },
               {
@@ -75,6 +94,7 @@
                 load: `+${w}kg in backpack`,
                 reps: '8–12 reps',
                 rest: '90s',
+                breathe: 'Inhale & brace core at the top → controlled descent → forceful exhale pushing through the sticking point.',
                 note: 'Best when bodyweight push-ups pass 20 clean reps.'
               },
               {
@@ -85,6 +105,7 @@
                 load: 'Bodyweight (3s down, 1s pause)',
                 reps: '8–12 reps',
                 rest: '90s',
+                breathe: 'Smooth 3s inhale lowering → brief brace at bottom → sharp exhale driving up.',
                 note: 'Harder unilateral leverage without needing a backpack.'
               }
             ]
@@ -103,6 +124,7 @@
                 load: `2 × ${w}kg (${w2}kg total)`,
                 reps: '8–12 reps',
                 rest: '90s',
+                breathe: 'Inhale & tuck ribs down at shoulders → exhale as you press overhead → inhale lowering smoothly.',
                 note: 'Ribs tucked, squeeze glutes, zero lower-back arch.'
               },
               {
@@ -113,6 +135,7 @@
                 load: `2 × ${w}kg (${w2}kg total)`,
                 reps: '6–10 reps',
                 rest: '90s',
+                breathe: 'Deep belly inhale to lock torso upright → tight exhale pressing up → re-breathe at shoulders.',
                 note: 'Seated on the floor with legs straight — removes all momentum and torches core.'
               },
               {
@@ -123,6 +146,7 @@
                 load: 'Bodyweight (feet flat or elevated)',
                 reps: '8–12 reps',
                 rest: '90s',
+                breathe: 'Inhale lowering head toward floor → exhale steadily pushing back to pike.',
                 note: 'Great vertical press option if you want a pure calisthenics day.'
               }
             ]
@@ -141,6 +165,7 @@
                 load: `2 × ${w}kg (${w}kg/arm)`,
                 reps: '10–12 reps',
                 rest: '60s',
+                breathe: 'Exhale as you curl dumbbells up → slow 3-second nasal inhale while lowering.',
                 note: '3-second controlled lowering phase, no back swing. Bulletproofs forearms/elbows.'
               },
               {
@@ -151,6 +176,7 @@
                 load: `2 × ${w}kg (${w}kg/arm)`,
                 reps: '8–12 reps / arm',
                 rest: '60s',
+                breathe: 'Exhale on each curl squeeze → steady inhale lowering down (never hold breath).',
                 note: 'Palms up with full squeeze at the top for arm definition.'
               }
             ]
@@ -169,6 +195,7 @@
                 load: 'Bodyweight',
                 reps: '8–15 reps',
                 rest: '60s',
+                breathe: 'Exhale ALL air out as knees/legs rise (crunches abs harder) → inhale controlled on the way down.',
                 note: 'Curl pelvis slightly at the top instead of swinging.'
               },
               {
@@ -179,6 +206,7 @@
                 load: 'Bodyweight',
                 reps: '45–60 sec hold',
                 rest: '45s',
+                breathe: 'Never hold your breath! Take short, steady nasal inhales & tight exhales behind a braced core.',
                 note: 'Pick this if your grip is cooked from pull-ups and hammer curls.'
               },
               {
@@ -189,6 +217,7 @@
                 load: `1 × ${w}kg (held overhead)`,
                 reps: '10–12 / side',
                 rest: '60s',
+                breathe: 'Long slow exhale as leg extends out (glues lower back to floor) → inhale returning knee in.',
                 note: 'Great anti-extension core strength for boxing.'
               }
             ]
@@ -213,6 +242,7 @@
             load: 'Bodyweight / Hands up',
             reps: '3:00 work',
             rest: '1:00',
+            breathe: 'Sharp "tsss" exhale on EVERY punch → relaxed nasal inhale while moving feet. 4s in / 6s out during the 1m rest.',
             note: 'Loosen shoulders, drill crisp jab-cross footwork and head movement.'
           },
           {
@@ -223,6 +253,7 @@
             load: 'Fresh arms first',
             reps: '3:00 work',
             rest: '1:00',
+            breathe: 'Quick rhythmic "shh-shh" exhales matching each tap/combo — jaw relaxed, never hold breath while slipping.',
             note: 'Always before heavy bag! Focus on rhythm, snap, and slipping after combinations.'
           },
           {
@@ -233,6 +264,7 @@
             load: 'Gloves on',
             reps: '3:00 work',
             rest: '1:00',
+            breathe: 'Forceful "tsss" exhale on impact (prevents gassing out & snaps punches) → deep nasal reset every time you step out.',
             note: 'Pivot back foot, snap hips, step off centerline after every 2–4 punch combo. Use Video Coach tab for hands-free callouts!'
           },
           {
@@ -249,6 +281,7 @@
                 load: 'Conversational pace',
                 reps: '15–20 min',
                 rest: 'None',
+                breathe: 'Calm nasal rhythm: 3 steps inhale / 3 steps exhale. If you start mouth-gasping, slow the belt down!',
                 note: 'Flushes fatigue and builds the fight-round aerobic engine.'
               },
               {
@@ -259,6 +292,7 @@
                 load: '8–12% incline',
                 reps: '20 min',
                 rest: 'None',
+                breathe: '100% nasal breathing — 4 steps inhale / 4 steps exhale to train CO2 tolerance & aerobic efficiency.',
                 note: 'Same Zone 2 heart rate & calorie burn with zero joint pounding.'
               },
               {
@@ -269,6 +303,7 @@
                 load: 'Stretch 5 min',
                 reps: '5 min cooldown',
                 rest: 'None',
+                breathe: '10 slow down-regulation breaths: 4s inhale through nose → 6–8s slow exhale to calm heart rate.',
                 note: 'Completely fine if the 11 boxing rounds already smoked you.'
               }
             ]
@@ -293,6 +328,7 @@
             load: 'Bodyweight',
             reps: '6–12 strict reps',
             rest: '90–120s',
+            breathe: 'Inhale at dead hang → brace core → exhale sharply pulling chin over bar → slow inhale lowering.',
             note: 'Undroppable biceps + lower-lat builder. Full stretch at the bottom, chin cleanly over bar.'
           },
           {
@@ -303,6 +339,7 @@
             load: `1×${w}kg → 2×${w}kg (${w2}kg)`,
             reps: '10–12 reps / leg',
             rest: '90s',
+            breathe: 'Inhale & brace core as you hinge hips back → smooth exhale driving hips forward to stand tall.',
             note: 'Undroppable posterior chain (glutes & hamstrings) for punching power and treadmill injury prevention.'
           },
           {
@@ -319,6 +356,7 @@
                 load: 'Bodyweight',
                 reps: '8–15 reps',
                 rest: '90s',
+                breathe: 'Inhale controlled on the way down → sharp exhale pushing up through triceps.',
                 note: 'Triceps are ~2/3 of your arm size. Keep elbows tucked ~45°.'
               },
               {
@@ -329,6 +367,7 @@
                 load: `1 × ${w}kg (both hands)`,
                 reps: '12–15 reps',
                 rest: '60s',
+                breathe: 'Slow inhale lowering dumbbell behind head → crisp exhale extending arms overhead.',
                 note: 'Huge stretch on the long head of the tricep; zero wrist strain.'
               },
               {
@@ -339,6 +378,7 @@
                 load: `Bodyweight + 1×${w}kg`,
                 reps: '10–12 + burnout',
                 rest: '90s',
+                breathe: 'Exhale on every press/extension — take 2 steady breaths before starting the burnout drop set.',
                 note: 'Do 3 sets of diamonds, then 1 slow burnout set of overhead extensions.'
               }
             ]
@@ -357,6 +397,7 @@
                 load: `2 × ${w}kg (${w2}kg total)`,
                 reps: '10–15 reps',
                 rest: '60s',
+                breathe: 'Exhale pulling elbows wide to shoulder height (brief pause) → slow nasal inhale lowering.',
                 note: 'Pull elbows out wide to shoulder height, pause 1s. Solves 10 kg being too heavy for strict lateral raises.'
               },
               {
@@ -367,6 +408,7 @@
                 load: 'Light band or 2L bottles',
                 reps: '15–20 reps',
                 rest: '45s',
+                breathe: 'Steady exhale lifting arms to side → smooth inhale lowering (keep neck & traps relaxed).',
                 note: 'Pure side-delt burn with zero trap takeover.'
               },
               {
@@ -377,6 +419,7 @@
                 load: `1 × ${w}kg (90° bent elbow)`,
                 reps: '10–12 / arm',
                 rest: '60s',
+                breathe: 'Exhale raising elbow to shoulder height → 2–3s inhale lowering smoothly.',
                 note: 'Bending the elbow shortens the lever so 10 kg hits side delts cleanly.'
               }
             ]
@@ -395,6 +438,7 @@
                 load: `2 × ${w}kg (${w2}kg total)`,
                 reps: '10–15 reps',
                 rest: '60s',
+                breathe: 'Brace belly → exhale pulling elbows wide & squeezing upper back 1s → inhale lowering.',
                 note: 'Hinge forward, pull elbows out ~60° toward chest, pause 1s at top. Balances boxing/push-ups.'
               },
               {
@@ -405,6 +449,7 @@
                 load: `1 × ${w}kg (hand on bed/bench)`,
                 reps: '12–15 / arm',
                 rest: '60s',
+                breathe: 'Exhale pulling elbow high & back → slow inhale letting shoulder blade stretch forward.',
                 note: 'Takes lower-back fatigue out so you isolate rear delts and mid-back cleanly.'
               },
               {
@@ -415,6 +460,7 @@
                 load: 'Light band or water bottles',
                 reps: '18–25 reps',
                 rest: '45s',
+                breathe: 'Exhale opening chest & squeezing shoulder blades → calm inhale returning.',
                 note: 'Zero joint stress, awesome shoulder prehab.'
               }
             ]
@@ -433,6 +479,7 @@
                 load: 'Bodyweight',
                 reps: '45–60 sec',
                 rest: '45s',
+                breathe: 'Steady shallow breaths behind a tight core — never hold breath or puff stomach out.',
                 note: 'Press lower back flat into the floor.'
               },
               {
@@ -443,6 +490,7 @@
                 load: `Bodyweight or +${w}kg`,
                 reps: '45–60 sec',
                 rest: '45s',
+                breathe: 'Slow nasal inhale (3s) → tight pursed-lip exhale (4s) squeezing abs harder on every exhale.',
                 note: 'Squeeze glutes & abs hard — don’t let hips sag.'
               }
             ]
@@ -467,6 +515,7 @@
             load: 'Bodyweight',
             reps: '3:00 work',
             rest: '1:00',
+            breathe: 'Sharp "tsss" on every punch & slip → quiet nasal inhales on footwork resets.',
             note: 'Slip-counter, roll-under, pivot out after every 3-punch combo.'
           },
           {
@@ -477,6 +526,7 @@
             load: 'Fresh arms',
             reps: '3:00 work',
             rest: '1:00',
+            breathe: 'Keep breath rhythmic and light — tiny sharp exhales on each strike so shoulders stay loose, never tense.',
             note: 'Stay light on the balls of your feet, chin tucked, non-punching hand glued to cheek.'
           },
           {
@@ -493,6 +543,7 @@
                 load: 'Gloves on (Video Coach tab)',
                 reps: '3:00 work',
                 rest: '1:00',
+                breathe: 'Exhale sharply on every called punch → during the 1m auto-paused rest, do 4s nose in / 6s mouth out to drop HR fast.',
                 note: 'Play a callout boxing video with auto-pause rest so you never touch the screen.'
               },
               {
@@ -503,6 +554,7 @@
                 load: 'Heavy bag',
                 reps: '3:00 work (final 30s nonstop 1–2s)',
                 rest: '1:00',
+                breathe: 'During the final 30s burnout, exhale fast on every 2nd punch ("tsss-tsss") — holding breath here is what causes sudden exhaustion.',
                 note: 'Crisp combos for 2:30, then high-tempo straight punches for the final 30s.'
               }
             ]
@@ -533,6 +585,7 @@
                 load: 'Strict bodyweight (no kipping)',
                 reps: '20 min (Goal: 10–12+ rds)',
                 rest: 'Pace steady',
+                breathe: '1 breath per rep (exhale on every pull-up/push-up/squat rise) + 2 slow reset breaths between stations so you don’t redline at min 6.',
                 note: 'Start slower than you think for the first 5 mins! Use the Cindy counter drawer in the Video Coach tab.'
               },
               {
@@ -543,6 +596,7 @@
                 load: 'Strict bodyweight',
                 reps: '20 min continuous',
                 rest: 'Pace steady',
+                breathe: 'Stay in nasal-in / mouth-out rhythm during squats to recover your lungs before jumping back on the bar.',
                 note: 'Same ratio — keeps every pull-up and push-up crisp if 5s stall mid-workout.'
               },
               {
@@ -553,6 +607,7 @@
                 load: 'Strict bodyweight',
                 reps: '12–15 min (5 / 10 / 15)',
                 rest: 'Pace steady',
+                breathe: 'Exhale cleanly on every rep; use the 15 air squats as active breathing recovery.',
                 note: 'Great option when energy is lower or you are short on time.'
               }
             ]
@@ -571,6 +626,7 @@
                 load: `2 × ${w}kg or bar`,
                 reps: '12–15 reps',
                 rest: '60s',
+                breathe: 'Wait until breathing is fully calm after Cindy, then exhale on effort / slow inhale lowering.',
                 note: 'Catch your breath 3 mins after Cindy first.'
               },
               {
@@ -581,6 +637,7 @@
                 load: 'Cool down + Whey 360',
                 reps: '5 min stretch',
                 rest: 'None',
+                breathe: 'Walk slowly for 3 mins doing 4s nose inhale → 6s slow mouth exhale to switch into recovery mode.',
                 note: 'Cindy already gives huge upper-body volume — save your elbows.'
               }
             ]
@@ -611,6 +668,7 @@
                 load: 'Conversational pace',
                 reps: '30–40 min steady',
                 rest: 'None',
+                breathe: 'Best workout to fix poor breathing! Stick to 3 steps inhale / 3 steps exhale through your nose (slow down if you gasp).',
                 note: 'Builds deep cardio endurance and burns fat without spiking fatigue.'
               },
               {
@@ -621,6 +679,7 @@
                 load: 'Hard run / brisk walk',
                 reps: '1:00 hard',
                 rest: '1:00 walk',
+                breathe: 'Hard minute: deep rhythmic 2 steps in / 2 steps out. Walk minute: immediately switch to 4s nose in / 6s mouth out to train fast HR recovery.',
                 note: 'Pick this only if legs feel springy and rested.'
               },
               {
@@ -631,6 +690,7 @@
                 load: '4 light rds + 20m walk',
                 reps: '3:00 light rds',
                 rest: '1:00',
+                breathe: 'Light "tsss" exhales on the bag, then 100% nasal breathing during the 20m incline walk.',
                 note: 'Great active-recovery boxing touch without heavy bag wear.'
               }
             ]
@@ -661,6 +721,7 @@
                 load: '25–30m easy + 3×45s plank',
                 reps: 'Light flush',
                 rest: 'Relaxed',
+                breathe: '100% relaxed nasal breathing on the walk, and finish with 2 mins of box breathing (4s in / 4s hold / 4s out / 4s hold).',
                 note: 'Floor core only (no hanging bar) so forearms/elbows get a full 48h reset.'
               },
               {
@@ -671,6 +732,7 @@
                 load: 'Sleep, 145g protein, 2.5L water',
                 reps: 'Full recovery',
                 rest: 'All day',
+                breathe: 'Optional 3 mins before bed: 4s nasal inhale → 6s slow exhale to improve deep sleep.',
                 note: 'Muscle grows when you rest. Come into Monday Strength A 100% fresh.'
               }
             ]
@@ -759,6 +821,7 @@
   let state = loadState();
   let fuelDate = todayISO();
   let historySelectedDate = todayISO();
+  let activeSkinMode = new Date().getHours() >= 17 ? 'pm' : 'am';
   let syncDebounce = null;
   let syncInFlight = false;
 
@@ -906,6 +969,13 @@
     }
   }
 
+  function defaultSkincareDay() {
+    return {
+      am: { cleanser: false, toner: false, serum: false, moisturizer: false, sunscreen: false },
+      pm: { cleanser: false, toner: false, serum: false, moisturizer: false }
+    };
+  }
+
   function getFuelDay(dateStr) {
     if (!state.fuelByDate[dateStr]) {
       state.fuelByDate[dateStr] = {
@@ -913,6 +983,7 @@
         waterMl: 0,
         waterHabits: { morning: false, training: false, craving: false },
         fruitItems: [],
+        skincare: defaultSkincareDay(),
         supps: { creatine: false, d3k2: false },
         sweetKcal: 0,
         sweetTimed: false,
@@ -924,6 +995,9 @@
     if (typeof day.waterMl !== 'number') day.waterMl = 0;
     if (!day.waterHabits) day.waterHabits = { morning: false, training: false, craving: false };
     if (!Array.isArray(day.fruitItems)) day.fruitItems = [];
+    if (!day.skincare) day.skincare = defaultSkincareDay();
+    if (!day.skincare.am) day.skincare.am = defaultSkincareDay().am;
+    if (!day.skincare.pm) day.skincare.pm = defaultSkincareDay().pm;
     if (!day.supps) day.supps = { creatine: false, d3k2: false };
     return day;
   }
@@ -1090,7 +1164,44 @@
     document.getElementById('snap-fruit-left').textContent = fLeft === 0 ? 'Goal hit!' : `${fLeft} left`;
     document.getElementById('snap-fruit-bar').style.width = `${fPct}%`;
 
-    // 4. Daily Stack & Coke Card
+    // 4. Dedicated Skincare Card (AM x/5 & PM x/4)
+    const skin = todayFuel.skincare || defaultSkincareDay();
+    const amDone = SKINCARE_STEPS.am.filter((s) => skin.am[s.key]).length;
+    const pmDone = SKINCARE_STEPS.pm.filter((s) => skin.pm[s.key]).length;
+    const steps = SKINCARE_STEPS[activeSkinMode];
+    const modeDone = activeSkinMode === 'am' ? amDone : pmDone;
+    const modeTotal = steps.length;
+    const skinPct = Math.round((modeDone / modeTotal) * 100);
+
+    document.getElementById('snap-skin-count').textContent = String(modeDone);
+    document.getElementById('snap-skin-goal').textContent = `/ ${modeTotal} ${activeSkinMode.toUpperCase()}`;
+    document.getElementById('snap-skin-pill').textContent = `AM ${amDone}/5 • PM ${pmDone}/4`;
+    document.getElementById('snap-skin-bar').style.width = `${skinPct}%`;
+    document.getElementById('skin-tab-am').classList.toggle('active', activeSkinMode === 'am');
+    document.getElementById('skin-tab-pm').classList.toggle('active', activeSkinMode === 'pm');
+
+    const skinListEl = document.getElementById('skin-steps-list');
+    skinListEl.innerHTML = '';
+    steps.forEach((step, idx) => {
+      const checked = !!skin[activeSkinMode][step.key];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `skin-step-btn ${checked ? 'done' : ''}`;
+      btn.innerHTML = `<span class="skin-step-num">${checked ? '&#10003;' : `${idx + 1}.`}</span><span>${step.label}</span>`;
+      btn.addEventListener('click', () => {
+        skin[activeSkinMode][step.key] = !skin[activeSkinMode][step.key];
+        saveState();
+        renderCommandCenter();
+        renderHistoryExplorer();
+        const nowDone = steps.filter((s) => skin[activeSkinMode][s.key]).length;
+        if (nowDone === modeTotal && skin[activeSkinMode][step.key]) {
+          showToast(`${activeSkinMode === 'am' ? 'Morning' : 'Night'} skincare complete (${modeTotal}/${modeTotal})!`);
+        }
+      });
+      skinListEl.appendChild(btn);
+    });
+
+    // 5. Daily Stack & Coke Card
     const delivered = !!(state.order && state.order.delivered);
     document.getElementById('cmd-stack-pending').classList.toggle('hidden', delivered);
     document.getElementById('cmd-stack-active').classList.toggle('hidden', !delivered);
@@ -1207,6 +1318,13 @@
     saveState();
     renderCommandCenter();
     if (fuelDate === todayISO()) renderFuelTab();
+  });
+
+  document.querySelectorAll('[data-skin-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSkinMode = btn.dataset.skinMode;
+      renderCommandCenter();
+    });
   });
 
   // Front Stack & Coke Controls
@@ -1430,6 +1548,7 @@
           <button type="button" class="chip-btn chip-ghost tip-toggle-btn">Note</button>
         </div>
         ${choiceHtml}
+        ${spec.breathe ? `<div class="breathe-box"><span class="breathe-tag">BREATHE</span><span>${spec.breathe}</span></div>` : ''}
         <div class="sets-row">
           ${setsHtml}
           ${showRepsInput ? `<input type="text" class="rep-input" data-rep-id="${ex.id}" value="${escapeHtml(savedReps)}" placeholder="Reps" title="Log reps (e.g. 10,10,9)" />` : ''}
@@ -2588,13 +2707,16 @@
     const fruits = fuel && Array.isArray(fuel.fruitItems) ? fuel.fruitItems : [];
     const cokeCount = fuel ? Number(fuel.cokeCount || 0) : 0;
     const supps = fuel && fuel.supps ? fuel.supps : { creatine: false, d3k2: false };
+    const skin = fuel && fuel.skincare ? fuel.skincare : defaultSkincareDay();
+    const skinAmDone = SKINCARE_STEPS.am.filter((s) => skin.am && skin.am[s.key]).length;
+    const skinPmDone = SKINCARE_STEPS.pm.filter((s) => skin.pm && skin.pm[s.key]).length;
 
     const winProtein = protein >= Math.round(proteinGoal * 0.8);
     const winWater = waterMl >= Math.round(waterGoalMl * 0.8);
     const winFruit = fruits.length >= fruitGoal;
     const winWorkout = workouts.length > 0;
     const wins = (winProtein ? 1 : 0) + (winWater ? 1 : 0) + (winFruit ? 1 : 0) + (winWorkout ? 1 : 0);
-    const hasAnyData = protein > 0 || waterMl > 0 || fruits.length > 0 || workouts.length > 0 || cokeCount > 0 || supps.creatine || supps.d3k2;
+    const hasAnyData = protein > 0 || waterMl > 0 || fruits.length > 0 || workouts.length > 0 || cokeCount > 0 || supps.creatine || supps.d3k2 || skinAmDone > 0 || skinPmDone > 0;
 
     return {
       date: dateStr,
@@ -2607,6 +2729,8 @@
       fruitGoal,
       cokeCount,
       supps,
+      skinAmDone,
+      skinPmDone,
       workouts,
       wins,
       lit: wins >= 2,
@@ -2731,7 +2855,7 @@
       ? `<p class="small" style="margin:6px 0 0;color:#f5d87d;">${sel.fruits.map((f) => escapeHtml(f.name)).join(' &bull; ')}</p>`
       : '<p class="muted small">No fruits logged.</p>';
 
-    const suppLine = `Creatine: <strong>${sel.supps.creatine ? 'Done' : 'No'}</strong> &bull; D3+K2: <strong>${sel.supps.d3k2 ? 'Done' : 'No'}</strong> &bull; Coke Zero: <strong>${sel.cokeCount}</strong>`;
+    const suppLine = `Skincare: <strong>AM ${sel.skinAmDone}/5 &bull; PM ${sel.skinPmDone}/4</strong> &bull; Creatine: <strong>${sel.supps.creatine ? 'Done' : 'No'}</strong> &bull; D3+K2: <strong>${sel.supps.d3k2 ? 'Done' : 'No'}</strong> &bull; Coke Zero: <strong>${sel.cokeCount}</strong>`;
 
     let workoutsHtml = '<p class="muted small">No workout completed on this day.</p>';
     if (sel.workouts.length) {
