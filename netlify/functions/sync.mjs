@@ -14,7 +14,11 @@ function jsonResponse(body, status = 200) {
 }
 
 export default async (req) => {
-  const configuredPin = (process.env.SYNC_PIN || '').trim();
+  const configuredPin = (
+    (typeof Netlify !== 'undefined' && Netlify.env ? Netlify.env.get('SYNC_PIN') : '') ||
+    process.env.SYNC_PIN ||
+    ''
+  ).trim();
   if (!configuredPin) {
     return jsonResponse(
       { error: 'SYNC_PIN is not configured in Netlify Environment Variables yet.' },
