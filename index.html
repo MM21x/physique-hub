@@ -221,7 +221,7 @@
         </div>
         <div class="cmd-today-foot">
           <div>
-            <span class="muted small">Today:</span>
+            <span class="muted small">Next Up:</span>
             <strong id="snap-today-focus">—</strong>
           </div>
           <span class="muted small" id="snap-sessions-meta">0 logged &bull; Cindy PB: —</span>
@@ -232,11 +232,11 @@
     <!-- Main Views -->
     <main class="main-content">
       <!-- ==================== TAB 1: TRAIN ==================== -->
-      <section id="tab-train" class="tab-panel active" aria-label="Weekly Training">
+      <section id="tab-train" class="tab-panel active" aria-label="Dynamic Training">
         <div class="panel-header">
           <div>
-            <h2>Weekly Split &amp; Logger</h2>
-            <p class="muted"><strong>CORE</strong> moves are undroppable. <strong>A / B / C</strong> slots let you pick whichever option fits your energy while keeping every goal active.</p>
+            <h2>Dynamic Session Deck</h2>
+            <p class="muted">No fixed days—train whenever you lock in (<strong>Thu–Sat</strong> + <strong>Tue/Wed</strong> + optional <strong>Sun</strong>). Only 3–4 moves per session so it stays easy to stick to.</p>
           </div>
           <div class="rest-timer-bar" aria-label="Quick rest timer">
             <span class="rest-label">Rest:</span>
@@ -248,15 +248,26 @@
           </div>
         </div>
 
-        <!-- 7-Day Selector -->
-        <div class="day-tabs" id="day-tabs" role="tablist"></div>
+        <!-- Schedule & Equipment Context Strip -->
+        <div class="rhythm-strip">
+          <div class="rhythm-text">
+            <span class="pill pill-purple">Thu–Fri–Sat Lock-In</span>
+            <span class="muted small" id="rhythm-recommend-text">Suggested 3-in-a-row flow: <strong>Upper &rarr; Bag + Legs/Abs &rarr; Upper or Cindy</strong> (keeps elbows fresh!).</span>
+          </div>
+          <div class="rhythm-toggles">
+            <button type="button" class="chip-btn" id="deb-setup-toggle" title="Toggle once your double-end bag is mounted">Double-End Bag: Not Set Up</button>
+          </div>
+        </div>
 
-        <!-- Active Day Banner -->
+        <!-- 4 Dynamic Session Selector -->
+        <div class="session-tabs" id="day-tabs" role="tablist"></div>
+
+        <!-- Active Session Banner -->
         <div class="day-banner" id="day-banner">
           <div class="day-banner-left">
             <span class="badge-type" id="day-type-badge">STRENGTH</span>
-            <h3 id="day-title">Monday — Strength A</h3>
-            <p class="muted" id="day-subtitle">Upper V-Taper, Shoulders &amp; Single-Leg Power</p>
+            <h3 id="day-title">1. Big 3 Upper</h3>
+            <p class="muted" id="day-subtitle">Pull-Ups, Push-Ups, Hammer Curls + 1 Shoulder Finisher</p>
           </div>
           <div class="day-banner-actions">
             <button class="btn btn-secondary hidden" id="open-coach-from-day">Open Video Coach</button>
@@ -272,7 +283,7 @@
           <ul class="breathe-basics-list">
             <li><strong>Exhale on every effort:</strong> Sharp <em>"tsss"</em> exhale on every punch, and exhale as you pull up, press up, or stand up. Never hold your breath across reps.</li>
             <li><strong>Slow nasal resets between sets/rounds:</strong> Inhale through your nose for <strong>4s</strong> &rarr; slow exhale through pursed lips for <strong>6s</strong>. Longer exhales physically drop your heart rate faster.</li>
-            <li><strong>Steady rhythm on cardio:</strong> If you’re gasping through your mouth on Zone 2 treadmill, slow the belt down until you can keep a calm 3-steps-in / 3-steps-out nasal rhythm.</li>
+            <li><strong>Steady rhythm on walks/cardio:</strong> Keep a calm 3-steps-in / 3-steps-out nasal rhythm—fixes breathing control fast even while the treadmill is down.</li>
           </ul>
         </details>
 

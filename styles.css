@@ -1409,6 +1409,48 @@ h4 {
   text-align: center;
 }
 
+/* Dynamic Schedule Strip & 4-Session Selector */
+.rhythm-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+}
+
+.rhythm-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rhythm-toggles {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.session-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.day-tab.is-recommended::after {
+  content: "NEXT UP";
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+}
+
 /* Day Selector */
 .day-tabs {
   display: grid;
@@ -2676,6 +2718,9 @@ input[type="number"], input[type="text"], input[type="date"] {
     grid-template-columns: repeat(7, minmax(48px, 1fr));
     overflow-x: auto;
     padding-bottom: 4px;
+  }
+  .session-tabs {
+    grid-template-columns: repeat(2, 1fr);
   }
   .quick-add-grid {
     grid-template-columns: 1fr;

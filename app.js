@@ -33,546 +33,218 @@
     ]
   };
 
-  function getWeeklyPlan(dbWeight) {
+  function getSessionDeck(dbWeight, debReady) {
     const w = dbWeight || 10;
     const w2 = +(w * 2).toFixed(1);
     return [
       {
-        id: 'mon',
-        short: 'MON',
-        tag: 'Strength A',
+        id: 'upper',
+        short: 'BIG 3 UPPER',
+        tag: '~30 min • 4 moves',
         type: 'STRENGTH',
         badgeClass: '',
-        title: 'Monday — Strength A',
-        subtitle: 'V-Taper, Upper Chest, Shoulders & Single-Leg Power (45–50 min)',
+        title: 'Big 3 Upper (Core Muscle Builder)',
+        subtitle: 'Your guaranteed Pull-Ups, Push-Ups & Hammer Curls + 1 quick shoulder move — zero bloat',
         coachLink: false,
         exercises: [
           {
-            id: 'mon-pullups',
+            id: 'up-pullups',
             kind: 'core',
-            name: 'Pull-Ups (Overhand)',
+            name: 'Pull-Ups (Overhand or Chin-Ups)',
             sets: 4,
             load: `Bodyweight (+${w}kg backpack @ 12+)`,
             reps: '6–12 strict reps',
             rest: '90–120s',
-            breathe: 'Inhale at dead hang → brace core → exhale sharply as you pull chin to bar → slow inhale lowering down.',
-            note: 'Undroppable V-taper builder. Full dead hang, chest toward bar, zero kipping.'
+            breathe: 'Inhale at dead hang → brace core → exhale sharply pulling chin to bar → slow inhale lowering.',
+            note: 'Guaranteed core lift #1. Builds the wide V-taper back & arms that make your waist look tighter.'
           },
           {
-            id: 'mon-bss',
-            kind: 'core',
-            name: 'Bulgarian Split Squats',
-            sets: 3,
-            load: `1×${w}kg chest → 2×${w}kg (${w2}kg)`,
-            reps: '8–12 reps / leg',
-            rest: '90s',
-            breathe: 'Deep nasal inhale & brace at top → control lowering down → exhale forcefully as you drive up out of the bottom.',
-            note: 'Undroppable leg power for punching snap & athletic legs. Start with 1 DB goblet-style, progress to 2 DBs.'
-          },
-          {
-            id: 'mon-push-slot',
+            id: 'up-pushups',
             kind: 'choice',
-            slotName: 'Upper Chest & Push',
+            slotName: 'Push-Ups (Tighten & Lift Chest)',
             defaultChoice: 'A',
             options: [
               {
                 key: 'A',
                 name: 'Feet-Elevated Push-Ups',
-                short: 'Upper chest focus',
+                short: 'Best for pec shape',
                 sets: 4,
-                load: 'Bodyweight (feet on chair/bed)',
+                load: 'Bodyweight (feet on bed/chair)',
                 reps: '10–15 reps',
                 rest: '90s',
-                breathe: 'Inhale slowly lowering chest to floor (2–3s) → exhale sharply as you press back up.',
-                note: 'Targets upper chest & front delts for the crisp Tom Holland / Jungkook torso.'
+                breathe: 'Slow 2–3s inhale lowering chest to floor → sharp exhale pressing back up.',
+                note: 'Guaranteed core lift #2. Targets upper chest so your pecs look flat, tight, and athletic as fat drops.'
               },
               {
                 key: 'B',
-                name: 'Weighted Push-Ups',
-                short: 'Backpack load',
+                name: 'Standard or Weighted Push-Ups',
+                short: 'Classic / +backpack',
                 sets: 4,
-                load: `+${w}kg in backpack`,
-                reps: '8–12 reps',
+                load: `Bodyweight (or +${w}kg backpack)`,
+                reps: '10–20 reps',
                 rest: '90s',
-                breathe: 'Inhale & brace core at the top → controlled descent → forceful exhale pushing through the sticking point.',
-                note: 'Best when bodyweight push-ups pass 20 clean reps.'
-              },
-              {
-                key: 'C',
-                name: 'Slow-Tempo / Archer Push-Ups',
-                short: 'No gear progression',
-                sets: 4,
-                load: 'Bodyweight (3s down, 1s pause)',
-                reps: '8–12 reps',
-                rest: '90s',
-                breathe: 'Smooth 3s inhale lowering → brief brace at bottom → sharp exhale driving up.',
-                note: 'Harder unilateral leverage without needing a backpack.'
+                breathe: 'Inhale controlled on the descent → forceful exhale pushing up.',
+                note: 'Great swap if you want pure volume or weighted overload.'
               }
             ]
           },
           {
-            id: 'mon-shoulder-slot',
-            kind: 'choice',
-            slotName: 'Vertical Shoulder Push',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Standing DB Overhead Press',
-                short: `2 × ${w}kg strict`,
-                sets: 3,
-                load: `2 × ${w}kg (${w2}kg total)`,
-                reps: '8–12 reps',
-                rest: '90s',
-                breathe: 'Inhale & tuck ribs down at shoulders → exhale as you press overhead → inhale lowering smoothly.',
-                note: 'Ribs tucked, squeeze glutes, zero lower-back arch.'
-              },
-              {
-                key: 'B',
-                name: 'Floor Seated Z-Press',
-                short: 'Harder + core',
-                sets: 3,
-                load: `2 × ${w}kg (${w2}kg total)`,
-                reps: '6–10 reps',
-                rest: '90s',
-                breathe: 'Deep belly inhale to lock torso upright → tight exhale pressing up → re-breathe at shoulders.',
-                note: 'Seated on the floor with legs straight — removes all momentum and torches core.'
-              },
-              {
-                key: 'C',
-                name: 'Pike Push-Ups',
-                short: 'Bodyweight option',
-                sets: 3,
-                load: 'Bodyweight (feet flat or elevated)',
-                reps: '8–12 reps',
-                rest: '90s',
-                breathe: 'Inhale lowering head toward floor → exhale steadily pushing back to pike.',
-                note: 'Great vertical press option if you want a pure calisthenics day.'
-              }
-            ]
-          },
-          {
-            id: 'mon-arm-slot',
-            kind: 'choice',
-            slotName: 'Biceps & Forearms',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Hammer Curls',
-                short: 'Best for heavy bag elbows',
-                sets: 3,
-                load: `2 × ${w}kg (${w}kg/arm)`,
-                reps: '10–12 reps',
-                rest: '60s',
-                breathe: 'Exhale as you curl dumbbells up → slow 3-second nasal inhale while lowering.',
-                note: '3-second controlled lowering phase, no back swing. Bulletproofs forearms/elbows.'
-              },
-              {
-                key: 'B',
-                name: 'Alternating Supinated DB Curls',
-                short: 'Bicep peak focus',
-                sets: 3,
-                load: `2 × ${w}kg (${w}kg/arm)`,
-                reps: '8–12 reps / arm',
-                rest: '60s',
-                breathe: 'Exhale on each curl squeeze → steady inhale lowering down (never hold breath).',
-                note: 'Palms up with full squeeze at the top for arm definition.'
-              }
-            ]
-          },
-          {
-            id: 'mon-abs-slot',
-            kind: 'choice',
-            slotName: 'Abs & Core',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Hanging Leg / Knee Raises',
-                short: 'Pull-up bar',
-                sets: 3,
-                load: 'Bodyweight',
-                reps: '8–15 reps',
-                rest: '60s',
-                breathe: 'Exhale ALL air out as knees/legs rise (crunches abs harder) → inhale controlled on the way down.',
-                note: 'Curl pelvis slightly at the top instead of swinging.'
-              },
-              {
-                key: 'B',
-                name: 'Hollow Body Holds',
-                short: 'Saves grip/elbows',
-                sets: 3,
-                load: 'Bodyweight',
-                reps: '45–60 sec hold',
-                rest: '45s',
-                breathe: 'Never hold your breath! Take short, steady nasal inhales & tight exhales behind a braced core.',
-                note: 'Pick this if your grip is cooked from pull-ups and hammer curls.'
-              },
-              {
-                key: 'C',
-                name: 'Weighted Dead Bugs',
-                short: `1 × ${w}kg overhead`,
-                sets: 3,
-                load: `1 × ${w}kg (held overhead)`,
-                reps: '10–12 / side',
-                rest: '60s',
-                breathe: 'Long slow exhale as leg extends out (glues lower back to floor) → inhale returning knee in.',
-                note: 'Great anti-extension core strength for boxing.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'tue',
-        short: 'TUE',
-        tag: 'Boxing + Z2',
-        type: 'BOXING',
-        badgeClass: 'badge-red',
-        title: 'Tuesday — Boxing + Easy Cardio',
-        subtitle: 'Double-End Bag BEFORE Heavy Bag while timing is fresh • Use Video Coach for hands-free rounds',
-        coachLink: true,
-        exercises: [
-          {
-            id: 'tue-shadow',
+            id: 'up-hammer',
             kind: 'core',
-            name: 'Shadowboxing Warm-Up',
-            sets: 2,
-            load: 'Bodyweight / Hands up',
-            reps: '3:00 work',
-            rest: '1:00',
-            breathe: 'Sharp "tsss" exhale on EVERY punch → relaxed nasal inhale while moving feet. 4s in / 6s out during the 1m rest.',
-            note: 'Loosen shoulders, drill crisp jab-cross footwork and head movement.'
-          },
-          {
-            id: 'tue-deb',
-            kind: 'core',
-            name: 'Double-End Bag (Timing & Rhythm)',
-            sets: 4,
-            load: 'Fresh arms first',
-            reps: '3:00 work',
-            rest: '1:00',
-            breathe: 'Quick rhythmic "shh-shh" exhales matching each tap/combo — jaw relaxed, never hold breath while slipping.',
-            note: 'Always before heavy bag! Focus on rhythm, snap, and slipping after combinations.'
-          },
-          {
-            id: 'tue-heavy',
-            kind: 'core',
-            name: 'Heavy Bag (Combos & Power)',
-            sets: 5,
-            load: 'Gloves on',
-            reps: '3:00 work',
-            rest: '1:00',
-            breathe: 'Forceful "tsss" exhale on impact (prevents gassing out & snaps punches) → deep nasal reset every time you step out.',
-            note: 'Pivot back foot, snap hips, step off centerline after every 2–4 punch combo. Use Video Coach tab for hands-free callouts!'
-          },
-          {
-            id: 'tue-cardio-slot',
-            kind: 'choice',
-            slotName: 'Post-Boxing Cardio Cooldown',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Easy Zone 2 Treadmill Jog',
-                short: 'Aerobic base',
-                sets: 1,
-                load: 'Conversational pace',
-                reps: '15–20 min',
-                rest: 'None',
-                breathe: 'Calm nasal rhythm: 3 steps inhale / 3 steps exhale. If you start mouth-gasping, slow the belt down!',
-                note: 'Flushes fatigue and builds the fight-round aerobic engine.'
-              },
-              {
-                key: 'B',
-                name: 'Brisk Incline Treadmill Walk',
-                short: 'Zero knee impact',
-                sets: 1,
-                load: '8–12% incline',
-                reps: '20 min',
-                rest: 'None',
-                breathe: '100% nasal breathing — 4 steps inhale / 4 steps exhale to train CO2 tolerance & aerobic efficiency.',
-                note: 'Same Zone 2 heart rate & calorie burn with zero joint pounding.'
-              },
-              {
-                key: 'C',
-                name: 'Skip Cooldown Today',
-                short: 'Short on time',
-                sets: 1,
-                load: 'Stretch 5 min',
-                reps: '5 min cooldown',
-                rest: 'None',
-                breathe: '10 slow down-regulation breaths: 4s inhale through nose → 6–8s slow exhale to calm heart rate.',
-                note: 'Completely fine if the 11 boxing rounds already smoked you.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'wed',
-        short: 'WED',
-        tag: 'Strength B',
-        type: 'STRENGTH',
-        badgeClass: '',
-        title: 'Wednesday — Strength B',
-        subtitle: 'Capped Shoulders, Triceps, Rear Delts & Posterior Chain (45–50 min)',
-        coachLink: false,
-        exercises: [
-          {
-            id: 'wed-chinups',
-            kind: 'core',
-            name: 'Chin-Ups (Palms Facing You)',
-            sets: 4,
-            load: 'Bodyweight',
-            reps: '6–12 strict reps',
-            rest: '90–120s',
-            breathe: 'Inhale at dead hang → brace core → exhale sharply pulling chin over bar → slow inhale lowering.',
-            note: 'Undroppable biceps + lower-lat builder. Full stretch at the bottom, chin cleanly over bar.'
-          },
-          {
-            id: 'wed-rdl',
-            kind: 'core',
-            name: 'Single-Leg DB RDLs',
+            name: 'Hammer Curls',
             sets: 3,
-            load: `1×${w}kg → 2×${w}kg (${w2}kg)`,
-            reps: '10–12 reps / leg',
-            rest: '90s',
-            breathe: 'Inhale & brace core as you hinge hips back → smooth exhale driving hips forward to stand tall.',
-            note: 'Undroppable posterior chain (glutes & hamstrings) for punching power and treadmill injury prevention.'
+            load: `2 × ${w}kg (${w}kg/arm)`,
+            reps: '10–12 strict reps',
+            rest: '60s',
+            breathe: 'Exhale curling dumbbells up → slow 3-second nasal inhale while lowering.',
+            note: 'Guaranteed core lift #3. Builds forearm/arm density and keeps elbows bulletproof for the heavy bag.'
           },
           {
-            id: 'wed-tricep-slot',
+            id: 'up-shoulders',
             kind: 'choice',
-            slotName: 'Triceps & Arm Definition',
+            slotName: 'Quick 10kg Shoulder / Posture Finisher',
             defaultChoice: 'A',
             options: [
               {
                 key: 'A',
-                name: 'Diamond Push-Ups',
-                short: 'Compound + triceps',
-                sets: 3,
-                load: 'Bodyweight',
-                reps: '8–15 reps',
-                rest: '90s',
-                breathe: 'Inhale controlled on the way down → sharp exhale pushing up through triceps.',
-                note: 'Triceps are ~2/3 of your arm size. Keep elbows tucked ~45°.'
-              },
-              {
-                key: 'B',
-                name: 'Two-Handed Overhead DB Tricep Extension',
-                short: `1 × ${w}kg stretch`,
-                sets: 3,
-                load: `1 × ${w}kg (both hands)`,
-                reps: '12–15 reps',
-                rest: '60s',
-                breathe: 'Slow inhale lowering dumbbell behind head → crisp exhale extending arms overhead.',
-                note: 'Huge stretch on the long head of the tricep; zero wrist strain.'
-              },
-              {
-                key: 'C',
-                name: 'Diamond Push-Ups + 1 Extension Drop Set',
-                short: 'Max arm pump',
-                sets: 3,
-                load: `Bodyweight + 1×${w}kg`,
-                reps: '10–12 + burnout',
-                rest: '90s',
-                breathe: 'Exhale on every press/extension — take 2 steady breaths before starting the burnout drop set.',
-                note: 'Do 3 sets of diamonds, then 1 slow burnout set of overhead extensions.'
-              }
-            ]
-          },
-          {
-            id: 'wed-sidedelt-slot',
-            kind: 'choice',
-            slotName: 'Side Delts (V-Taper Width)',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Wide-Grip DB Upright Rows',
-                short: `Best at 2 × ${w}kg`,
-                sets: 3,
-                load: `2 × ${w}kg (${w2}kg total)`,
-                reps: '10–15 reps',
-                rest: '60s',
-                breathe: 'Exhale pulling elbows wide to shoulder height (brief pause) → slow nasal inhale lowering.',
-                note: 'Pull elbows out wide to shoulder height, pause 1s. Solves 10 kg being too heavy for strict lateral raises.'
-              },
-              {
-                key: 'B',
-                name: 'Light Band / 2L Bottle Lateral Raises',
-                short: 'Strict isolation',
-                sets: 3,
-                load: 'Light band or 2L bottles',
-                reps: '15–20 reps',
-                rest: '45s',
-                breathe: 'Steady exhale lifting arms to side → smooth inhale lowering (keep neck & traps relaxed).',
-                note: 'Pure side-delt burn with zero trap takeover.'
-              },
-              {
-                key: 'C',
-                name: 'Single-Arm Leaning Bent-Arm Lateral Raise',
-                short: `1 × ${w}kg`,
-                sets: 3,
-                load: `1 × ${w}kg (90° bent elbow)`,
-                reps: '10–12 / arm',
-                rest: '60s',
-                breathe: 'Exhale raising elbow to shoulder height → 2–3s inhale lowering smoothly.',
-                note: 'Bending the elbow shortens the lever so 10 kg hits side delts cleanly.'
-              }
-            ]
-          },
-          {
-            id: 'wed-reardelt-slot',
-            kind: 'choice',
-            slotName: 'Rear Delts & Shoulder Health',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Elbows-Flared Bent-Over DB Rows',
+                name: 'Wide-Grip DB Upright Rows (Width)',
                 short: `2 × ${w}kg`,
                 sets: 3,
                 load: `2 × ${w}kg (${w2}kg total)`,
                 reps: '10–15 reps',
                 rest: '60s',
-                breathe: 'Brace belly → exhale pulling elbows wide & squeezing upper back 1s → inhale lowering.',
-                note: 'Hinge forward, pull elbows out ~60° toward chest, pause 1s at top. Balances boxing/push-ups.'
+                breathe: 'Exhale pulling elbows wide to shoulder height → slow nasal inhale lowering.',
+                note: 'Caps your side delts so your shoulders look wider than your waist.'
               },
               {
                 key: 'B',
-                name: 'Single-Arm Supported High DB Rows',
-                short: `1 × ${w}kg strict`,
+                name: 'Elbows-Flared Bent-Over DB Rows (Posture)',
+                short: `2 × ${w}kg`,
                 sets: 3,
-                load: `1 × ${w}kg (hand on bed/bench)`,
-                reps: '12–15 / arm',
+                load: `2 × ${w}kg (${w2}kg total)`,
+                reps: '10–15 reps',
                 rest: '60s',
-                breathe: 'Exhale pulling elbow high & back → slow inhale letting shoulder blade stretch forward.',
-                note: 'Takes lower-back fatigue out so you isolate rear delts and mid-back cleanly.'
-              },
-              {
-                key: 'C',
-                name: 'Band Pull-Aparts / Bottle Rear Flyes',
-                short: 'High-rep posture',
-                sets: 3,
-                load: 'Light band or water bottles',
-                reps: '18–25 reps',
-                rest: '45s',
-                breathe: 'Exhale opening chest & squeezing shoulder blades → calm inhale returning.',
-                note: 'Zero joint stress, awesome shoulder prehab.'
-              }
-            ]
-          },
-          {
-            id: 'wed-core-slot',
-            kind: 'choice',
-            slotName: 'Core Bracing',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Hollow Body Hold',
-                short: 'Boxing trunk brace',
-                sets: 3,
-                load: 'Bodyweight',
-                reps: '45–60 sec',
-                rest: '45s',
-                breathe: 'Steady shallow breaths behind a tight core — never hold breath or puff stomach out.',
-                note: 'Press lower back flat into the floor.'
-              },
-              {
-                key: 'B',
-                name: 'Weighted Plank',
-                short: `+${w}kg backpack`,
-                sets: 3,
-                load: `Bodyweight or +${w}kg`,
-                reps: '45–60 sec',
-                rest: '45s',
-                breathe: 'Slow nasal inhale (3s) → tight pursed-lip exhale (4s) squeezing abs harder on every exhale.',
-                note: 'Squeeze glutes & abs hard — don’t let hips sag.'
+                breathe: 'Brace belly → exhale pulling elbows out ~60° & pause 1s → inhale lowering.',
+                note: 'Balances push-ups & heavy bag so your shoulders stay pulled back and healthy.'
               }
             ]
           }
         ]
       },
       {
-        id: 'thu',
-        short: 'THU',
-        tag: 'Boxing',
-        type: 'BOXING',
+        id: 'bag-legs',
+        short: 'BAG + LEGS/ABS',
+        tag: '~30 min • 3 moves',
+        type: 'BOXING + LOWER',
         badgeClass: 'badge-red',
-        title: 'Thursday — Boxing Speed & Conditioning',
-        subtitle: 'Sharp technical hands + high-output heavy bag rounds • Follow along in Video Coach',
+        title: 'Heavy Bag + Legs & Lower Abs',
+        subtitle: 'Ideal middle day of your Thu–Fri–Sat run — burns fat & builds legs while resting pull-up/push-up tendons',
         coachLink: true,
         exercises: [
           {
-            id: 'thu-shadow',
-            kind: 'core',
-            name: 'Shadowboxing (Defense & Angles)',
-            sets: 2,
-            load: 'Bodyweight',
-            reps: '3:00 work',
-            rest: '1:00',
-            breathe: 'Sharp "tsss" on every punch & slip → quiet nasal inhales on footwork resets.',
-            note: 'Slip-counter, roll-under, pivot out after every 3-punch combo.'
-          },
-          {
-            id: 'thu-deb',
-            kind: 'core',
-            name: 'Double-End Bag (Speed & Counters)',
-            sets: 4,
-            load: 'Fresh arms',
-            reps: '3:00 work',
-            rest: '1:00',
-            breathe: 'Keep breath rhythmic and light — tiny sharp exhales on each strike so shoulders stay loose, never tense.',
-            note: 'Stay light on the balls of your feet, chin tucked, non-punching hand glued to cheek.'
-          },
-          {
-            id: 'thu-heavy-slot',
+            id: 'bl-bag',
             kind: 'choice',
-            slotName: 'Heavy Bag Main Block',
-            defaultChoice: 'A',
+            slotName: 'Boxing Block (Rotational)',
+            defaultChoice: debReady ? 'B' : 'A',
             options: [
               {
                 key: 'A',
-                name: 'Video Coach Callout Rounds',
-                short: 'Hands-free drill',
+                name: 'Heavy Bag Rounds (Video Coach)',
+                short: '5–6 × 3:00 / 1:00',
                 sets: 5,
                 load: 'Gloves on (Video Coach tab)',
                 reps: '3:00 work',
                 rest: '1:00',
-                breathe: 'Exhale sharply on every called punch → during the 1m auto-paused rest, do 4s nose in / 6s mouth out to drop HR fast.',
-                note: 'Play a callout boxing video with auto-pause rest so you never touch the screen.'
+                breathe: 'Sharp "tsss" exhale on EVERY punch → 4s nose in / 6s mouth out during the 1m auto-paused rest.',
+                note: 'Best fat-burner while your treadmill is down! Rotate heavy bag in whenever you want a sweat.'
               },
               {
                 key: 'B',
-                name: 'Freestyle Power + 30s Burnout Finisher',
-                short: 'Self-paced',
-                sets: 5,
-                load: 'Heavy bag',
-                reps: '3:00 work (final 30s nonstop 1–2s)',
+                name: debReady ? 'Double-End (2 rds) + Heavy Bag (4 rds)' : 'Double-End + Heavy Bag (Once Mounted)',
+                short: debReady ? 'Timing + power' : 'Mount DEB to unlock',
+                sets: 6,
+                load: 'Double-End first, then Heavy Bag',
+                reps: '3:00 work',
                 rest: '1:00',
-                breathe: 'During the final 30s burnout, exhale fast on every 2nd punch ("tsss-tsss") — holding breath here is what causes sudden exhaustion.',
-                note: 'Crisp combos for 2:30, then high-tempo straight punches for the final 30s.'
+                breathe: 'Light quick "shh-shh" exhales on double-end → sharp impact exhales on heavy bag.',
+                note: debReady ? 'Always hit double-end bag fresh before heavy bag.' : 'Toggle "Double-End Bag" above once you mount it!'
+              }
+            ]
+          },
+          {
+            id: 'bl-legs',
+            kind: 'choice',
+            slotName: 'Athletic Legs (10kg DBs)',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Bulgarian Split Squats',
+                short: `1×${w}kg → 2×${w}kg`,
+                sets: 3,
+                load: `1×${w}kg chest → 2×${w}kg (${w2}kg)`,
+                reps: '8–12 / leg',
+                rest: '90s',
+                breathe: 'Deep nasal inhale & brace at top → controlled lower → strong exhale driving up.',
+                note: 'Builds strong athletic legs and punching power without making thighs bulky.'
+              },
+              {
+                key: 'B',
+                name: 'Single-Leg DB RDLs',
+                short: 'Glutes & hamstrings',
+                sets: 3,
+                load: `1×${w}kg → 2×${w}kg (${w2}kg)`,
+                reps: '10–12 / leg',
+                rest: '90s',
+                breathe: 'Inhale hinging hips back → smooth exhale driving hips forward to stand.',
+                note: 'Zero knee stress and huge hip snap for boxing.'
+              }
+            ]
+          },
+          {
+            id: 'bl-abs',
+            kind: 'choice',
+            slotName: 'Lower-Ab Tightener',
+            defaultChoice: 'A',
+            options: [
+              {
+                key: 'A',
+                name: 'Hanging Knee / Leg Raises',
+                short: 'Pull-up bar',
+                sets: 3,
+                load: 'Bodyweight',
+                reps: '10–15 reps',
+                rest: '60s',
+                breathe: 'Exhale ALL air as pelvis curls up → slow inhale lowering without swinging.',
+                note: 'Directly strengthens the lower abdominal wall (pairs with fat loss to flatten the lower belly roll).'
+              },
+              {
+                key: 'B',
+                name: 'Slow Floor Leg Raises / Hollow Hold',
+                short: 'Zero grip fatigue',
+                sets: 3,
+                load: 'Bodyweight (floor)',
+                reps: '12–15 reps or 45s hold',
+                rest: '45s',
+                breathe: 'Steady exhales as legs lower/hold — keep lower back glued to the floor, never hold breath.',
+                note: 'Pick this if your forearms/elbows want a full break.'
               }
             ]
           }
         ]
       },
       {
-        id: 'fri',
-        short: 'FRI',
-        tag: 'Cindy AMRAP',
-        type: 'AMRAP BENCHMARK',
+        id: 'cindy',
+        short: '20m CINDY',
+        tag: '20 min • Fat Burn',
+        type: 'AMRAP',
         badgeClass: 'badge-amber',
-        title: 'Friday — "Cindy" Conditioning Benchmark',
-        subtitle: 'Tom Holland circuit • 48h clear of Mon & Wed pull-ups',
+        title: '20-Min "Cindy" Fat-Burner',
+        subtitle: 'Minimalist full-body conditioning (Pull-Ups + Push-Ups + Squats) — awesome while treadmill is down',
         coachLink: true,
         exercises: [
           {
-            id: 'fri-cindy-slot',
+            id: 'cn-main',
             kind: 'choice',
             slotName: 'Cindy AMRAP Circuit',
             defaultChoice: 'A',
@@ -582,11 +254,11 @@
                 name: 'Full 20-Min "Cindy" AMRAP',
                 short: '5 Pull / 10 Push / 15 Squat',
                 sets: 1,
-                load: 'Strict bodyweight (no kipping)',
+                load: 'Strict bodyweight',
                 reps: '20 min (Goal: 10–12+ rds)',
                 rest: 'Pace steady',
-                breathe: '1 breath per rep (exhale on every pull-up/push-up/squat rise) + 2 slow reset breaths between stations so you don’t redline at min 6.',
-                note: 'Start slower than you think for the first 5 mins! Use the Cindy counter drawer in the Video Coach tab.'
+                breathe: '1 breath per rep (exhale on every rise) + 2 slow reset breaths between stations so you don’t redline at min 6.',
+                note: 'Huge calorie burn + hits your guaranteed pull-ups and push-ups in just 20 mins. Open Cindy Counter in Video Coach tab.'
               },
               {
                 key: 'B',
@@ -596,144 +268,72 @@
                 load: 'Strict bodyweight',
                 reps: '20 min continuous',
                 rest: 'Pace steady',
-                breathe: 'Stay in nasal-in / mouth-out rhythm during squats to recover your lungs before jumping back on the bar.',
-                note: 'Same ratio — keeps every pull-up and push-up crisp if 5s stall mid-workout.'
+                breathe: 'Use the squats for controlled nasal-in / mouth-out recovery before jumping back on the bar.',
+                note: 'Keeps every single rep clean when upper body is slightly fatigued.'
               },
               {
                 key: 'C',
                 name: 'Short 12–15 Min "Cindy"',
-                short: 'Busy-day version',
+                short: 'Quick energy version',
                 sets: 1,
                 load: 'Strict bodyweight',
                 reps: '12–15 min (5 / 10 / 15)',
                 rest: 'Pace steady',
-                breathe: 'Exhale cleanly on every rep; use the 15 air squats as active breathing recovery.',
-                note: 'Great option when energy is lower or you are short on time.'
-              }
-            ]
-          },
-          {
-            id: 'fri-finisher-slot',
-            kind: 'choice',
-            slotName: 'Optional 5-Min Finisher',
-            defaultChoice: 'B',
-            options: [
-              {
-                key: 'A',
-                name: 'Hammer Curls or Hanging Leg Raises',
-                short: 'Only if fresh',
-                sets: 2,
-                load: `2 × ${w}kg or bar`,
-                reps: '12–15 reps',
-                rest: '60s',
-                breathe: 'Wait until breathing is fully calm after Cindy, then exhale on effort / slow inhale lowering.',
-                note: 'Catch your breath 3 mins after Cindy first.'
-              },
-              {
-                key: 'B',
-                name: 'Skip Finisher (Recommended)',
-                short: 'Protect recovery',
-                sets: 1,
-                load: 'Cool down + Whey 360',
-                reps: '5 min stretch',
-                rest: 'None',
-                breathe: 'Walk slowly for 3 mins doing 4s nose inhale → 6s slow mouth exhale to switch into recovery mode.',
-                note: 'Cindy already gives huge upper-body volume — save your elbows.'
+                breathe: 'Exhale on every rep, keep jaw & shoulders loose.',
+                note: 'Great fast session on a busy Tue/Wed or Saturday.'
               }
             ]
           }
         ]
       },
       {
-        id: 'sat',
-        short: 'SAT',
-        tag: 'Cardio / Z2',
-        type: 'ENDURANCE',
+        id: 'cardio',
+        short: 'WALK / LIGHT BAG',
+        tag: '20–35m • No Treadmill',
+        type: 'FAT LOSS / RECOVERY',
         badgeClass: 'badge-emerald',
-        title: 'Saturday — Aerobic Engine',
-        subtitle: 'Pick whichever option matches how your legs feel today',
-        coachLink: false,
+        title: 'No-Treadmill Fat Burn & Reset',
+        subtitle: 'Zero treadmill required — easiest way to drop stubborn lower-belly & chest fat on Tue/Wed or Sun',
+        coachLink: true,
         exercises: [
           {
-            id: 'sat-cardio-slot',
+            id: 'ca-main',
             kind: 'choice',
-            slotName: 'Saturday Conditioning Choice',
+            slotName: 'Cardio Choice (Treadmill Down Mode)',
             defaultChoice: 'A',
             options: [
               {
                 key: 'A',
-                name: 'Zone 2 Treadmill Run',
-                short: 'Best all-rounder',
+                name: 'Brisk Outdoor Walk (Podcast / TIDAL)',
+                short: 'Easiest belly fat burner',
                 sets: 1,
-                load: 'Conversational pace',
-                reps: '30–40 min steady',
+                load: 'Zero joint stress',
+                reps: '30–45 min brisk pace',
                 rest: 'None',
-                breathe: 'Best workout to fix poor breathing! Stick to 3 steps inhale / 3 steps exhale through your nose (slow down if you gasp).',
-                note: 'Builds deep cardio endurance and burns fat without spiking fatigue.'
+                breathe: '100% nasal breathing: 3–4 steps inhale / 3–4 steps exhale — fixes everyday breathing control fast.',
+                note: 'Low-intensity walking burns pure fat without spiking appetite or soreness. Huge cheat code for lower belly & pecs.'
               },
               {
                 key: 'B',
-                name: 'Fight-Pace Treadmill Intervals',
-                short: 'High intensity (1×/wk max)',
-                sets: 8,
-                load: 'Hard run / brisk walk',
-                reps: '1:00 hard',
-                rest: '1:00 walk',
-                breathe: 'Hard minute: deep rhythmic 2 steps in / 2 steps out. Walk minute: immediately switch to 4s nose in / 6s mouth out to train fast HR recovery.',
-                note: 'Pick this only if legs feel springy and rested.'
+                name: 'Quick Heavy Bag Sweat',
+                short: '4–5 × 3:00 / 1:00',
+                sets: 4,
+                load: 'Heavy bag',
+                reps: '3:00 smooth tempo',
+                rest: '1:00',
+                breathe: 'Crisp "tsss" on every punch → 4s nose in / 6s mouth out during rests.',
+                note: 'Fast 15-minute calorie torch when you don’t want to go outside.'
               },
               {
                 key: 'C',
-                name: 'Light Double-End Bag + Incline Walk',
-                short: 'Skill + low impact',
-                sets: 4,
-                load: '4 light rds + 20m walk',
-                reps: '3:00 light rds',
-                rest: '1:00',
-                breathe: 'Light "tsss" exhales on the bag, then 100% nasal breathing during the 20m incline walk.',
-                note: 'Great active-recovery boxing touch without heavy bag wear.'
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'sun',
-        short: 'SUN',
-        tag: 'Reset / Z2',
-        type: 'RECOVERY',
-        badgeClass: 'badge-emerald',
-        title: 'Sunday — Upper-Body Reset & Recovery',
-        subtitle: 'Zero pull-ups, push-ups, curls, or heavy bag — recharge fresh for Monday Strength A',
-        coachLink: false,
-        exercises: [
-          {
-            id: 'sun-reset-slot',
-            kind: 'choice',
-            slotName: 'Sunday Reset Choice',
-            defaultChoice: 'A',
-            options: [
-              {
-                key: 'A',
-                name: 'Easy Zone 2 Walk/Jog + Floor Core + Mobility',
-                short: 'Active recovery',
-                sets: 1,
-                load: '25–30m easy + 3×45s plank',
-                reps: 'Light flush',
-                rest: 'Relaxed',
-                breathe: '100% relaxed nasal breathing on the walk, and finish with 2 mins of box breathing (4s in / 4s hold / 4s out / 4s hold).',
-                note: 'Floor core only (no hanging bar) so forearms/elbows get a full 48h reset.'
-              },
-              {
-                key: 'B',
-                name: 'Full Rest Day',
-                short: '100% off training',
-                sets: 1,
-                load: 'Sleep, 145g protein, 2.5L water',
-                reps: 'Full recovery',
-                rest: 'All day',
-                breathe: 'Optional 3 mins before bed: 4s nasal inhale → 6s slow exhale to improve deep sleep.',
-                note: 'Muscle grows when you rest. Come into Monday Strength A 100% fresh.'
+                name: 'Shadowboxing + Floor Core',
+                short: '15 min at home',
+                sets: 3,
+                load: '3 rds shadow + 3×45s hollow/plank',
+                reps: '15 min total',
+                rest: '45s',
+                breathe: 'Relaxed nasal inhales between combos, never hold breath on planks.',
+                note: 'Super low-friction session to keep your streak alive on low-motivation days.'
               }
             ]
           }
@@ -776,7 +376,8 @@
         proteinGoal: 145,
         waterGoalL: 2.5,
         fruitGoal: 3,
-        dbWeight: 10
+        dbWeight: 10,
+        debReady: false
       },
       order: {
         delivered: false,
@@ -785,7 +386,7 @@
         creatineStart: 200,
         d3Start: 180
       },
-      activeDay: todayDayId(),
+      activeDay: 'upper',
       workoutProgress: {}, // { mon: { sets: {}, reps: {}, choices: {}, notes: '' } }
       workoutHistory: [],
       fuelByDate: {},
@@ -1239,9 +840,10 @@
       wInput.value = weightVal.toFixed(1);
     }
 
-    const plan = getWeeklyPlan(state.settings.dbWeight);
-    const todayPlan = plan.find((d) => d.id === todayDayId()) || plan[0];
-    document.getElementById('snap-today-focus').textContent = todayPlan.tag;
+    const deck = getSessionDeck(state.settings.dbWeight, !!state.settings.debReady);
+    const recId = getRecommendedSessionId();
+    const recSession = deck.find((s) => s.id === recId) || deck[0];
+    document.getElementById('snap-today-focus').textContent = recSession.short;
     const cindyTxt = state.cindyPB > 0 ? `Cindy PB: ${state.cindyPB} rds` : 'Cindy PB: —';
     document.getElementById('snap-sessions-meta').textContent = `${state.workoutHistory.length} logged • ${cindyTxt}`;
     document.getElementById('cindy-pb-pill').textContent = `PB: ${state.cindyPB} rds`;
@@ -1426,15 +1028,31 @@
     showToast(`Logged bodyweight: ${val.toFixed(1)} kg`);
   });
 
-  // ==================== TAB 1: TRAIN (CORE + A/B/C CHOICE CARDS) ====================
-  function ensureDayProgress(dayId) {
-    if (!state.workoutProgress[dayId]) {
-      state.workoutProgress[dayId] = { sets: {}, reps: {}, choices: {}, notes: '' };
+  // ==================== TAB 1: DYNAMIC SESSION DECK ====================
+  function getRecommendedSessionId() {
+    const last = state.workoutHistory && state.workoutHistory[0];
+    if (!last) return 'upper';
+    const lastKey = last.sessionId || '';
+    const title = String(last.dayTitle || '').toLowerCase();
+    if (lastKey === 'upper' || lastKey === 'cindy' || title.includes('upper') || title.includes('strength') || title.includes('cindy')) {
+      return 'bag-legs';
     }
-    if (!state.workoutProgress[dayId].choices) {
-      state.workoutProgress[dayId].choices = {};
+    if (lastKey === 'bag-legs' || title.includes('bag')) {
+      // Alternate Upper and Cindy cleanly across the week
+      const recentUppers = state.workoutHistory.slice(0, 4).filter((w) => w.sessionId === 'upper').length;
+      return recentUppers >= 2 ? 'cindy' : 'upper';
     }
-    return state.workoutProgress[dayId];
+    return 'upper';
+  }
+
+  function ensureDayProgress(sessionId) {
+    if (!state.workoutProgress[sessionId]) {
+      state.workoutProgress[sessionId] = { sets: {}, reps: {}, choices: {}, notes: '' };
+    }
+    if (!state.workoutProgress[sessionId].choices) {
+      state.workoutProgress[sessionId].choices = {};
+    }
+    return state.workoutProgress[sessionId];
   }
 
   function resolveExerciseSpec(ex, progress) {
@@ -1447,26 +1065,40 @@
   }
 
   function renderTrainTab() {
-    const plan = getWeeklyPlan(state.settings.dbWeight);
-    const todayId = todayDayId();
+    const deck = getSessionDeck(state.settings.dbWeight, !!state.settings.debReady);
+    const recId = getRecommendedSessionId();
+    if (!deck.some((s) => s.id === state.activeDay)) {
+      state.activeDay = recId;
+    }
+
+    const debBtn = document.getElementById('deb-setup-toggle');
+    debBtn.textContent = state.settings.debReady ? 'Double-End Bag: Ready ✓' : 'Double-End Bag: Not Set Up';
+    debBtn.classList.toggle('active', !!state.settings.debReady);
+
+    const lastWk = state.workoutHistory && state.workoutHistory[0];
+    const recObj = deck.find((s) => s.id === recId) || deck[0];
+    document.getElementById('rhythm-recommend-text').innerHTML = lastWk
+      ? `Last done: <strong>${escapeHtml(lastWk.dayTitle)}</strong> (${lastWk.date}) &rarr; Next up: <strong>${recObj.short}</strong>.`
+      : 'Suggested Thu–Fri–Sat lock-in: <strong>Big 3 Upper &rarr; Bag + Legs/Abs &rarr; Big 3 Upper or Cindy</strong> (rests elbows between upper days).';
+
     const tabsEl = document.getElementById('day-tabs');
     tabsEl.innerHTML = '';
 
-    plan.forEach((day) => {
+    deck.forEach((sess) => {
       const btn = document.createElement('button');
       btn.className = 'day-tab';
-      if (day.id === state.activeDay) btn.classList.add('active');
-      if (day.id === todayId) btn.classList.add('is-today');
-      btn.innerHTML = `<span class="day-tab-short">${day.short}</span><span class="day-tab-tag">${day.tag}</span>`;
+      if (sess.id === state.activeDay) btn.classList.add('active');
+      if (sess.id === recId) btn.classList.add('is-recommended');
+      btn.innerHTML = `<span class="day-tab-short">${sess.short}</span><span class="day-tab-tag">${sess.tag}</span>`;
       btn.addEventListener('click', () => {
-        state.activeDay = day.id;
+        state.activeDay = sess.id;
         saveState();
         renderTrainTab();
       });
       tabsEl.appendChild(btn);
     });
 
-    const active = plan.find((d) => d.id === state.activeDay) || plan[0];
+    const active = deck.find((d) => d.id === state.activeDay) || deck[0];
     const progress = ensureDayProgress(active.id);
 
     const badge = document.getElementById('day-type-badge');
@@ -1478,10 +1110,10 @@
     const coachBtn = document.getElementById('open-coach-from-day');
     if (active.coachLink) {
       coachBtn.classList.remove('hidden');
-      coachBtn.textContent = active.id === 'fri' ? 'Open Cindy Counter' : 'Open Video Coach';
+      coachBtn.textContent = active.id === 'cindy' ? 'Open Cindy Counter' : 'Open Video Coach';
       coachBtn.onclick = () => {
         switchTab('coach');
-        if (active.id === 'fri') {
+        if (active.id === 'cindy') {
           const drawer = document.querySelector('.cindy-drawer');
           if (drawer) drawer.open = true;
         }
@@ -1506,10 +1138,11 @@
       const card = document.createElement('div');
       card.className = `exercise-card ${allDone ? 'all-done' : ''}`;
 
+      const isRoundLabel = active.id === 'bag-legs' && ex.id === 'bl-bag';
       const setsHtml = Array.from({ length: spec.sets }, (_, idx) => {
         const key = `${ex.id}-${idx}`;
         const isDone = !!progress.sets[key];
-        const label = active.type === 'BOXING' ? `Rd ${idx + 1}` : `Set ${idx + 1}`;
+        const label = isRoundLabel ? `Rd ${idx + 1}` : `Set ${idx + 1}`;
         return `<button type="button" class="set-pill ${isDone ? 'done' : ''}" data-set-key="${key}">${isDone ? '&#10003; ' : ''}${label}</button>`;
       }).join('');
 
@@ -1529,7 +1162,7 @@
         : '';
 
       const savedReps = progress.reps[ex.id] || '';
-      const showRepsInput = active.type === 'STRENGTH' || active.id === 'fri';
+      const showRepsInput = active.id === 'upper' || active.id === 'cindy' || (active.id === 'bag-legs' && ex.id !== 'bl-bag');
 
       card.innerHTML = `
         <div class="exercise-top">
@@ -1539,7 +1172,7 @@
               <span class="exercise-name">${isChoice ? `${ex.slotName}: ${spec.name}` : spec.name}</span>
             </div>
             <div class="spec-strip">
-              <span class="spec-chip"><strong>${spec.sets}</strong> ${active.type === 'BOXING' ? 'rds' : 'sets'}</span>
+              <span class="spec-chip"><strong>${spec.sets}</strong> ${isRoundLabel ? 'rds' : 'sets'}</span>
               <span class="spec-chip"><strong>${spec.reps}</strong></span>
               <span class="spec-chip">${spec.load}</span>
               <span class="spec-chip">Rest: ${spec.rest}</span>
@@ -1556,7 +1189,6 @@
         <div class="exercise-tip hidden">${spec.note}</div>
       `;
 
-      // Choice selection
       card.querySelectorAll('.choice-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           progress.choices[ex.id] = btn.dataset.choiceKey;
@@ -1565,14 +1197,13 @@
         });
       });
 
-      // Set completion
       card.querySelectorAll('.set-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           const k = btn.dataset.setKey;
           progress.sets[k] = !progress.sets[k];
           saveState();
           renderTrainTab();
-          if (progress.sets[k] && active.type === 'STRENGTH') {
+          if (progress.sets[k] && !isRoundLabel && active.id !== 'cardio') {
             startRestTimer(90, false);
           }
         });
@@ -1596,14 +1227,21 @@
     document.getElementById('day-notes').value = progress.notes || '';
   }
 
+  document.getElementById('deb-setup-toggle').addEventListener('click', () => {
+    state.settings.debReady = !state.settings.debReady;
+    saveState();
+    renderTrainTab();
+    showToast(state.settings.debReady ? 'Double-End Bag enabled in Bag + Legs!' : 'Double-End Bag marked Not Set Up');
+  });
+
   document.getElementById('day-notes').addEventListener('input', (e) => {
     ensureDayProgress(state.activeDay).notes = e.target.value;
     saveState();
   });
 
   document.getElementById('log-workout-btn').addEventListener('click', () => {
-    const plan = getWeeklyPlan(state.settings.dbWeight);
-    const active = plan.find((d) => d.id === state.activeDay) || plan[0];
+    const deck = getSessionDeck(state.settings.dbWeight, !!state.settings.debReady);
+    const active = deck.find((d) => d.id === state.activeDay) || deck[0];
     const progress = ensureDayProgress(active.id);
     const doneSets = Object.values(progress.sets).filter(Boolean).length;
     const totalSets = active.exercises.reduce((sum, ex) => sum + resolveExerciseSpec(ex, progress).sets, 0);
@@ -1625,6 +1263,7 @@
 
     state.workoutHistory.unshift({
       id: `wk-${Date.now()}`,
+      sessionId: active.id,
       date: todayISO(),
       dayTitle: active.title,
       type: active.type,
@@ -1634,11 +1273,12 @@
     });
 
     progress.sets = {};
+    state.activeDay = getRecommendedSessionId();
     saveState();
     renderTrainTab();
     renderCommandCenter();
     renderProgressTab();
-    showToast(`Logged: ${active.tag}!`);
+    showToast(`Logged: ${active.short}! Next up auto-selected.`);
   });
 
   // ==================== QUICK REST TIMER ====================
