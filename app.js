@@ -992,7 +992,8 @@
   function defaultSkincareDay() {
     return {
       am: { cleanser: false, toner: false, serum: false, moisturizer: false, sunscreen: false },
-      pm: { cleanser: false, toner: false, serum: false, moisturizer: false }
+      pm: { cleanser: false, toner: false, serum: false, moisturizer: false },
+      faceMask: false
     };
   }
 
@@ -1018,6 +1019,7 @@
     if (!day.skincare) day.skincare = defaultSkincareDay();
     if (!day.skincare.am) day.skincare.am = defaultSkincareDay().am;
     if (!day.skincare.pm) day.skincare.pm = defaultSkincareDay().pm;
+    if (typeof day.skincare.faceMask !== 'boolean') day.skincare.faceMask = false;
     if (!day.supps) day.supps = { creatine: false, d3k2: false };
     return day;
   }
@@ -1184,10 +1186,11 @@
     document.getElementById('snap-fruit-left').textContent = fLeft === 0 ? 'Goal hit!' : `${fLeft} left`;
     document.getElementById('snap-fruit-bar').style.width = `${fPct}%`;
 
-    // 4. Dedicated Skincare Card (AM x/5 & PM x/4)
+    // 4. Dedicated Skincare Card (AM x/5 & PM x/4 + Optional Face Mask)
     const skin = todayFuel.skincare || defaultSkincareDay();
     const amDone = SKINCARE_STEPS.am.filter((s) => skin.am[s.key]).length;
     const pmDone = SKINCARE_STEPS.pm.filter((s) => skin.pm[s.key]).length;
+    const maskDone = !!skin.faceMask;
     const steps = SKINCARE_STEPS[activeSkinMode];
     const modeDone = activeSkinMode === 'am' ? amDone : pmDone;
     const modeTotal = steps.length;
@@ -1195,10 +1198,22 @@
 
     document.getElementById('snap-skin-count').textContent = String(modeDone);
     document.getElementById('snap-skin-goal').textContent = `/ ${modeTotal} ${activeSkinMode.toUpperCase()}`;
-    document.getElementById('snap-skin-pill').textContent = `AM ${amDone}/5 • PM ${pmDone}/4`;
+    document.getElementById('snap-skin-pill').textContent = `AM ${amDone}/5 • PM ${pmDone}/4${maskDone ? ' • Mask ✓' : ''}`;
     document.getElementById('snap-skin-bar').style.width = `${skinPct}%`;
     document.getElementById('skin-tab-am').classList.toggle('active', activeSkinMode === 'am');
     document.getElementById('skin-tab-pm').classList.toggle('active', activeSkinMode === 'pm');
+
+    const maskBtn = document.getElementById('skin-face-mask-btn');
+    maskBtn.classList.toggle('done', maskDone);
+    document.getElementById('skin-face-mask-check').innerHTML = maskDone ? '&#9745;' : '&#9744;';
+
+    let masksLast7 = 0;
+    const todayStr = todayISO();
+    for (let off = -6; off <= 0; off++) {
+      const f = state.fuelByDate[shiftDate(todayStr, off)];
+      if (f && f.skincare && f.skincare.faceMask) masksLast7++;
+    }
+    document.getElementById('skin-mask-week-count').textContent = `${masksLast7}× / 7d`;
 
     const skinListEl = document.getElementById('skin-steps-list');
     skinListEl.innerHTML = '';
@@ -1346,6 +1361,15 @@
       activeSkinMode = btn.dataset.skinMode;
       renderCommandCenter();
     });
+  });
+
+  document.getElementById('skin-face-mask-btn').addEventListener('click', () => {
+    const day = getFuelDay(todayISO());
+    day.skincare.faceMask = !day.skincare.faceMask;
+    saveState();
+    renderCommandCenter();
+    renderHistoryExplorer();
+    showToast(day.skincare.faceMask ? 'Face mask logged for today!' : 'Face mask unchecked');
   });
 
   // Front Stack & Coke Controls
@@ -2802,13 +2826,14 @@
     const skin = fuel && fuel.skincare ? fuel.skincare : defaultSkincareDay();
     const skinAmDone = SKINCARE_STEPS.am.filter((s) => skin.am && skin.am[s.key]).length;
     const skinPmDone = SKINCARE_STEPS.pm.filter((s) => skin.pm && skin.pm[s.key]).length;
+    const skinFaceMask = !!skin.faceMask;
 
     const winProtein = protein >= Math.round(proteinGoal * 0.8);
     const winWater = waterMl >= Math.round(waterGoalMl * 0.8);
     const winFruit = fruits.length >= fruitGoal;
     const winWorkout = workouts.length > 0;
     const wins = (winProtein ? 1 : 0) + (winWater ? 1 : 0) + (winFruit ? 1 : 0) + (winWorkout ? 1 : 0);
-    const hasAnyData = protein > 0 || waterMl > 0 || fruits.length > 0 || workouts.length > 0 || cokeCount > 0 || supps.creatine || supps.d3k2 || skinAmDone > 0 || skinPmDone > 0;
+    const hasAnyData = protein > 0 || waterMl > 0 || fruits.length > 0 || workouts.length > 0 || cokeCount > 0 || supps.creatine || supps.d3k2 || skinAmDone > 0 || skinPmDone > 0 || skinFaceMask;
 
     return {
       date: dateStr,
@@ -2823,6 +2848,7 @@
       supps,
       skinAmDone,
       skinPmDone,
+      skinFaceMask,
       workouts,
       wins,
       lit: wins >= 2,
@@ -2947,7 +2973,7 @@
       ? `<p class="small" style="margin:6px 0 0;color:#f5d87d;">${sel.fruits.map((f) => escapeHtml(f.name)).join(' &bull; ')}</p>`
       : '<p class="muted small">No fruits logged.</p>';
 
-    const suppLine = `Skincare: <strong>AM ${sel.skinAmDone}/5 &bull; PM ${sel.skinPmDone}/4</strong> &bull; Creatine: <strong>${sel.supps.creatine ? 'Done' : 'No'}</strong> &bull; D3+K2: <strong>${sel.supps.d3k2 ? 'Done' : 'No'}</strong> &bull; Coke Zero: <strong>${sel.cokeCount}</strong>`;
+    const suppLine = `Skincare: <strong>AM ${sel.skinAmDone}/5 &bull; PM ${sel.skinPmDone}/4${sel.skinFaceMask ? ' &bull; Mask &#10003;' : ''}</strong> &bull; Creatine: <strong>${sel.supps.creatine ? 'Done' : 'No'}</strong> &bull; D3+K2: <strong>${sel.supps.d3k2 ? 'Done' : 'No'}</strong> &bull; Coke Zero: <strong>${sel.cokeCount}</strong>`;
 
     let workoutsHtml = '<p class="muted small">No workout completed on this day.</p>';
     if (sel.workouts.length) {

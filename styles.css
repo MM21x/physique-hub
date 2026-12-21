@@ -417,6 +417,51 @@ body {
   color: #34d399;
 }
 
+.skin-bonus-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.skin-mask-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 190, 83, 0.32);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.skin-mask-btn:hover {
+  border-color: var(--gold-bright);
+}
+
+.skin-mask-btn.done {
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.4), rgba(229, 190, 83, 0.18));
+  border-color: rgba(229, 190, 83, 0.75);
+  color: var(--gold-bright);
+}
+
+.skin-mask-btn.done .muted {
+  color: #e9d5ff;
+}
+
+.skin-mask-check {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--gold-bright);
+}
+
 .cmd-stack {
   background: linear-gradient(160deg, rgba(168, 85, 247, 0.12), #05040a 62%);
 }
