@@ -1653,13 +1653,163 @@ h4 {
 }
 
 .exercise-tip {
-  margin-top: 10px;
-  padding: 10px 12px;
-  background: var(--surface-2);
-  border-left: 3px solid var(--amber);
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #040308;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--gold);
+  border-radius: 11px;
+  font-size: 0.81rem;
+  color: #d6d2e8;
+}
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.tutorial-anim-box {
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.tutorial-anim-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tutorial-anim-caption {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.tutorial-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tutorial-steps p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.tutorial-steps strong {
+  color: var(--gold-bright);
+}
+
+.tutorial-avoid strong {
+  color: #f87171;
+}
+
+.tutorial-yt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  width: fit-content;
+  text-decoration: none;
+  padding: 6px 11px;
   border-radius: 8px;
-  font-size: 0.82rem;
-  color: #cdd6e6;
+  background: linear-gradient(135deg, #4c1d95, #7e22ce);
+  color: #ffffff;
+  border: 1px solid rgba(229, 190, 83, 0.45);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: filter 0.15s ease;
+}
+
+.tutorial-yt-btn:hover {
+  filter: brightness(1.14);
+}
+
+.form-guide-btn {
+  background: var(--purple-soft);
+  color: var(--gold-bright);
+  border-color: rgba(168, 85, 247, 0.45);
+}
+
+.form-guide-btn:hover {
+  background: rgba(147, 51, 234, 0.32);
+}
+
+/* Looping SVG Form Animations */
+@keyframes animPullUp {
+  0%, 100% { transform: translateY(16px); }
+  45%, 55% { transform: translateY(0px); }
+}
+@keyframes animPushUp {
+  0%, 100% { transform: translateY(0px); }
+  45%, 55% { transform: translateY(16px); }
+}
+@keyframes animCurlLeft {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 55% { transform: rotate(-105deg); }
+}
+@keyframes animCurlRight {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 55% { transform: rotate(105deg); }
+}
+@keyframes animUprightRow {
+  0%, 100% { transform: translateY(20px); }
+  45%, 55% { transform: translateY(-4px); }
+}
+@keyframes animRowPull {
+  0%, 100% { transform: translate(0px, 16px); }
+  45%, 55% { transform: translate(-4px, -4px); }
+}
+@keyframes animSquatDrop {
+  0%, 100% { transform: translateY(0px); }
+  45%, 55% { transform: translateY(18px); }
+}
+@keyframes animRdlHinge {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 55% { transform: rotate(62deg); }
+}
+@keyframes animLegRaise {
+  0%, 100% { transform: rotate(0deg); }
+  45%, 55% { transform: rotate(-88deg); }
+}
+@keyframes animPunch {
+  0%, 100% { transform: translateX(0px); }
+  35% { transform: translateX(22px); }
+  55% { transform: translateX(0px); }
+}
+@keyframes animBagSwing {
+  0%, 30%, 100% { transform: rotate(0deg); }
+  48% { transform: rotate(-7deg); }
+  68% { transform: rotate(3deg); }
+}
+
+.svg-pullup { animation: animPullUp 2.6s ease-in-out infinite; }
+.svg-pushup { animation: animPushUp 2.4s ease-in-out infinite; }
+.svg-curl-l { transform-origin: 76px 66px; animation: animCurlLeft 2.4s ease-in-out infinite; }
+.svg-curl-r { transform-origin: 144px 66px; animation: animCurlRight 2.4s ease-in-out infinite; }
+.svg-upright { animation: animUprightRow 2.4s ease-in-out infinite; }
+.svg-rowpull { animation: animRowPull 2.4s ease-in-out infinite; }
+.svg-squat { animation: animSquatDrop 2.6s ease-in-out infinite; }
+.svg-rdl { transform-origin: 108px 78px; animation: animRdlHinge 2.8s ease-in-out infinite; }
+.svg-legraise { transform-origin: 108px 66px; animation: animLegRaise 2.4s ease-in-out infinite; }
+.svg-punch { animation: animPunch 1.6s ease-in-out infinite; }
+.svg-bag { transform-origin: 162px 14px; animation: animBagSwing 1.6s ease-in-out infinite; }
+
+@media (max-width: 720px) {
+  .tutorial-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .note-card textarea {

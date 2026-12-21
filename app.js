@@ -33,6 +33,281 @@
     ]
   };
 
+  // ==================== ANIMATED FORM DIAGRAMS ====================
+  function renderFormAnimation(animKey) {
+    const svgStart = '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+    const bg = '<rect width="220" height="130" rx="8" fill="#05040a"/>';
+
+    switch (animKey) {
+      case 'pullup-vs-chinup':
+        return `${svgStart}${bg}
+          <line x1="110" y1="8" x2="110" y2="122" stroke="#241c38" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Left: Overhand Pull-Up -->
+          <text x="55" y="14" fill="#f5d87d" font-size="8.5" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">PULL-UP (OVERHAND)</text>
+          <text x="55" y="23" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Palms AWAY • Wide • Lats</text>
+          <line x1="12" y1="32" x2="98" y2="32" stroke="#5b4d7d" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="svg-pullup">
+            <circle cx="55" cy="44" r="6.5" fill="#f5d87d"/>
+            <path d="M27 32 L36 52 L46 53 M83 32 L74 52 L64 53" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27" cy="32" r="2.8" fill="#f5d87d"/>
+            <circle cx="83" cy="32" r="2.8" fill="#f5d87d"/>
+            <path d="M46 53 L64 53 L60 80 L50 80 Z" fill="#7e22ce" stroke="#e5be53" stroke-width="1.2"/>
+            <line x1="51" y1="80" x2="50" y2="104" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="59" y1="80" x2="60" y2="104" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <!-- Right: Underhand Chin-Up -->
+          <text x="165" y="14" fill="#c084fc" font-size="8.5" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">CHIN-UP (UNDERHAND)</text>
+          <text x="165" y="23" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Palms IN • Shoulder-W • Biceps</text>
+          <line x1="122" y1="32" x2="208" y2="32" stroke="#5b4d7d" stroke-width="3.5" stroke-linecap="round"/>
+          <g class="svg-pullup">
+            <circle cx="165" cy="44" r="6.5" fill="#f5d87d"/>
+            <path d="M151 32 L147 52 L157 53 M179 32 L183 52 L173 53" fill="none" stroke="#f5d87d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="151" cy="32" r="2.8" fill="#c084fc"/>
+            <circle cx="179" cy="32" r="2.8" fill="#c084fc"/>
+            <path d="M156 53 L174 53 L170 80 L160 80 Z" fill="#581c87" stroke="#c084fc" stroke-width="1.2"/>
+            <line x1="161" y1="80" x2="160" y2="104" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="169" y1="80" x2="170" y2="104" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+
+      case 'pushup-elevated':
+        return `${svgStart}${bg}
+          <text x="110" y="15" fill="#f5d87d" font-size="8.5" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">FEET-ELEVATED PUSH-UP (UPPER CHEST)</text>
+          <line x1="12" y1="112" x2="208" y2="112" stroke="#2c2444" stroke-width="2"/>
+          <rect x="16" y="70" width="42" height="42" rx="4" fill="#171226" stroke="#4c3d75" stroke-width="1.5"/>
+          <text x="37" y="94" fill="#9d95b8" font-size="7" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">BED/CHAIR</text>
+          <g class="svg-pushup">
+            <line x1="56" y1="68" x2="162" y2="80" stroke="#a855f7" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="120" y1="75" x2="162" y2="80" stroke="#f5d87d" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="176" cy="79" r="7" fill="#f5d87d"/>
+            <line x1="158" y1="82" x2="164" y2="100" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+            <line x1="164" y1="100" x2="166" y2="110" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="56" cy="68" r="3" fill="#c084fc"/>
+          </g>
+          <text x="128" y="42" fill="#9d95b8" font-size="7.2" text-anchor="middle" font-family="system-ui,sans-serif">Straight plank • Elbows 45° back</text>
+        </svg>`;
+
+      case 'pushup-standard':
+        return `${svgStart}${bg}
+          <text x="110" y="15" fill="#f5d87d" font-size="8.5" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">STANDARD / WEIGHTED PUSH-UP</text>
+          <line x1="12" y1="112" x2="208" y2="112" stroke="#2c2444" stroke-width="2"/>
+          <g class="svg-pushup">
+            <line x1="42" y1="102" x2="160" y2="80" stroke="#a855f7" stroke-width="5.5" stroke-linecap="round"/>
+            <rect x="108" y="69" width="28" height="12" rx="4" fill="none" stroke="#e5be53" stroke-width="1.3" stroke-dasharray="3 2" transform="rotate(-10 122 75)"/>
+            <text x="121" y="64" fill="#e5be53" font-size="6.6" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">+pack opt</text>
+            <circle cx="174" cy="76" r="7" fill="#f5d87d"/>
+            <line x1="156" y1="82" x2="160" y2="108" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="42" cy="105" r="3" fill="#c084fc"/>
+          </g>
+          <text x="110" y="34" fill="#9d95b8" font-size="7.2" text-anchor="middle" font-family="system-ui,sans-serif">Squeeze glutes &amp; abs • Chest near floor</text>
+        </svg>`;
+
+      case 'hammer-curl':
+        return `${svgStart}${bg}
+          <text x="110" y="15" fill="#f5d87d" font-size="8.5" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">HAMMER CURLS (NEUTRAL GRIP)</text>
+          <circle cx="110" cy="30" r="8" fill="#f5d87d"/>
+          <path d="M88 44 L132 44 L125 94 L95 94 Z" fill="#4c1d95" stroke="#a855f7" stroke-width="1.4"/>
+          <line x1="101" y1="94" x2="99" y2="122" stroke="#7e22ce" stroke-width="5" stroke-linecap="round"/>
+          <line x1="119" y1="94" x2="121" y2="122" stroke="#7e22ce" stroke-width="5" stroke-linecap="round"/>
+          <!-- Pinned upper arms -->
+          <line x1="88" y1="46" x2="76" y2="66" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="132" y1="46" x2="144" y2="66" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="76" cy="66" r="2.8" fill="#f5d87d"/>
+          <circle cx="144" cy="66" r="2.8" fill="#f5d87d"/>
+          <!-- Left curling forearm -->
+          <g class="svg-curl-l">
+            <line x1="76" y1="66" x2="76" y2="92" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+            <rect x="69" y="88" width="14" height="5" rx="2" fill="#e5be53"/>
+            <rect x="73" y="84" width="6" height="13" rx="2" fill="#f5d87d"/>
+          </g>
+          <!-- Right curling forearm -->
+          <g class="svg-curl-r">
+            <line x1="144" y1="66" x2="144" y2="92" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+            <rect x="137" y="88" width="14" height="5" rx="2" fill="#e5be53"/>
+            <rect x="141" y="84" width="6" height="13" rx="2" fill="#f5d87d"/>
+          </g>
+          <text x="34" y="68" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Elbows</text>
+          <text x="34" y="77" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">pinned</text>
+          <text x="186" y="68" fill="#f5d87d" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Thumbs</text>
+          <text x="186" y="77" fill="#f5d87d" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">UP</text>
+        </svg>`;
+
+      case 'upright-row':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.2" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">WIDE-GRIP DB UPRIGHT ROW (SIDE DELTS)</text>
+          <line x1="18" y1="49" x2="202" y2="49" stroke="#e5be53" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+          <text x="180" y="45" fill="#e5be53" font-size="6.4" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">SHOULDER CAP</text>
+          <circle cx="110" cy="32" r="7.5" fill="#f5d87d"/>
+          <path d="M90 46 L130 46 L124 92 L96 92 Z" fill="#4c1d95" stroke="#a855f7" stroke-width="1.4"/>
+          <line x1="101" y1="92" x2="99" y2="122" stroke="#7e22ce" stroke-width="5" stroke-linecap="round"/>
+          <line x1="119" y1="92" x2="121" y2="122" stroke="#7e22ce" stroke-width="5" stroke-linecap="round"/>
+          <g class="svg-upright">
+            <path d="M90 52 L58 56 L72 78 M130 52 L162 56 L148 78" fill="none" stroke="#c084fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="60" y="75" width="24" height="6" rx="2.5" fill="#f5d87d"/>
+            <rect x="136" y="75" width="24" height="6" rx="2.5" fill="#f5d87d"/>
+            <circle cx="58" cy="56" r="3" fill="#e5be53"/>
+            <circle cx="162" cy="56" r="3" fill="#e5be53"/>
+          </g>
+          <text x="110" y="124" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Keep DBs wide • Lead with elbows • Stop at shoulder height</text>
+        </svg>`;
+
+      case 'flared-row':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.2" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">ELBOWS-FLARED BENT-OVER ROW (POSTURE)</text>
+          <line x1="16" y1="116" x2="204" y2="116" stroke="#2c2444" stroke-width="2"/>
+          <!-- Hinged lifter side view -->
+          <path d="M74 114 L82 94 L78 76" fill="none" stroke="#7e22ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="78" y1="76" x2="136" y2="48" stroke="#a855f7" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="150" cy="41" r="7.5" fill="#f5d87d"/>
+          <g class="svg-rowpull">
+            <path d="M132 52 L116 74 L138 92" fill="none" stroke="#c084fc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="116" cy="74" r="3" fill="#e5be53"/>
+            <rect x="128" y="88" width="20" height="7" rx="3" fill="#f5d87d"/>
+          </g>
+          <text x="166" y="74" fill="#f5d87d" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Flare ~60°</text>
+          <text x="166" y="83" fill="#9d95b8" font-size="6.5" text-anchor="middle" font-family="system-ui,sans-serif">Squeeze back 1s</text>
+          <text x="48" y="54" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Flat 45° back</text>
+        </svg>`;
+
+      case 'bss':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">BULGARIAN SPLIT SQUAT</text>
+          <line x1="14" y1="116" x2="206" y2="116" stroke="#2c2444" stroke-width="2"/>
+          <rect x="18" y="78" width="44" height="38" rx="4" fill="#171226" stroke="#4c3d75" stroke-width="1.5"/>
+          <text x="40" y="100" fill="#9d95b8" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">BED/CHAIR</text>
+          <line x1="112" y1="26" x2="112" y2="112" stroke="#e5be53" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+          <g class="svg-squat">
+            <circle cx="116" cy="32" r="7" fill="#f5d87d"/>
+            <line x1="114" y1="40" x2="108" y2="70" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+            <path d="M108 70 L144 76 L146 98" fill="none" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M108 70 L84 86 L58 78" fill="none" stroke="#7e22ce" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="113" y1="46" x2="115" y2="76" stroke="#d8b4fe" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="108" y="74" width="14" height="6" rx="2.5" fill="#f5d87d"/>
+          </g>
+          <text x="176" y="56" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Drop straight</text>
+          <text x="176" y="65" fill="#f5d87d" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">down &amp; drive</text>
+        </svg>`;
+
+      case 'single-rdl':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">SINGLE-LEG DB RDL (SEESAW HINGE)</text>
+          <line x1="16" y1="118" x2="204" y2="118" stroke="#2c2444" stroke-width="2"/>
+          <!-- Standing leg fixed -->
+          <line x1="108" y1="78" x2="108" y2="116" stroke="#7e22ce" stroke-width="5" stroke-linecap="round"/>
+          <!-- Rotating seesaw torso + back leg -->
+          <g class="svg-rdl">
+            <line x1="108" y1="40" x2="108" y2="112" stroke="#a855f7" stroke-width="5.2" stroke-linecap="round"/>
+            <circle cx="108" cy="30" r="7" fill="#f5d87d"/>
+            <line x1="110" y1="46" x2="122" y2="76" stroke="#c084fc" stroke-width="3.4" stroke-linecap="round"/>
+            <rect x="115" y="74" width="14" height="6" rx="2.5" fill="#f5d87d"/>
+          </g>
+          <circle cx="108" cy="78" r="3.5" fill="#e5be53"/>
+          <text x="48" y="64" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Back leg &amp; torso</text>
+          <text x="48" y="73" fill="#f5d87d" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">1 straight line</text>
+        </svg>`;
+
+      case 'hanging-abs':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">HANGING KNEE / LEG RAISES</text>
+          <line x1="56" y1="22" x2="164" y2="22" stroke="#5b4d7d" stroke-width="4" stroke-linecap="round"/>
+          <line x1="108" y1="22" x2="108" y2="42" stroke="#c084fc" stroke-width="3.8" stroke-linecap="round"/>
+          <circle cx="116" cy="40" r="6" fill="#f5d87d"/>
+          <line x1="108" y1="42" x2="108" y2="66" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+          <g class="svg-legraise">
+            <line x1="108" y1="66" x2="108" y2="110" stroke="#f5d87d" stroke-width="4.8" stroke-linecap="round"/>
+          </g>
+          <circle cx="108" cy="66" r="3" fill="#e5be53"/>
+          <text x="168" y="54" fill="#f5d87d" font-size="6.8" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Curl pelvis up</text>
+          <text x="168" y="64" fill="#9d95b8" font-size="6.6" text-anchor="middle" font-family="system-ui,sans-serif">Zero swinging</text>
+        </svg>`;
+
+      case 'floor-abs':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">FLOOR LEG RAISES / HOLLOW HOLD</text>
+          <line x1="18" y1="74" x2="202" y2="74" stroke="#2c2444" stroke-width="2.5"/>
+          <circle cx="44" cy="64" r="6.5" fill="#f5d87d"/>
+          <line x1="52" y1="66" x2="108" y2="66" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+          <g class="svg-legraise">
+            <line x1="108" y1="66" x2="156" y2="66" stroke="#f5d87d" stroke-width="4.8" stroke-linecap="round"/>
+          </g>
+          <circle cx="108" cy="66" r="3" fill="#e5be53"/>
+          <text x="110" y="96" fill="#f5d87d" font-size="7.2" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">Keep lower back GLUED to floor</text>
+          <text x="110" y="108" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Slow controlled lower • Never hold breath</text>
+        </svg>`;
+
+      case 'boxing-bag':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">BOXING STANCE &amp; SNAP PUNCH</text>
+          <line x1="14" y1="118" x2="206" y2="118" stroke="#2c2444" stroke-width="2"/>
+          <!-- Boxer -->
+          <circle cx="72" cy="40" r="7.5" fill="#f5d87d"/>
+          <line x1="72" y1="48" x2="68" y2="82" stroke="#a855f7" stroke-width="6" stroke-linecap="round"/>
+          <path d="M68 82 L54 116 M68 82 L84 116" stroke="#7e22ce" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Guard hand -->
+          <path d="M72 54 L84 58 L82 46" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Punching arm -->
+          <g class="svg-punch">
+            <line x1="74" y1="54" x2="118" y2="54" stroke="#f5d87d" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="122" cy="54" r="6" fill="#e5be53"/>
+          </g>
+          <!-- Hanging Heavy Bag -->
+          <g class="svg-bag">
+            <line x1="162" y1="16" x2="162" y2="34" stroke="#5b4d7d" stroke-width="2"/>
+            <rect x="148" y="34" width="28" height="68" rx="9" fill="#4c1d95" stroke="#e5be53" stroke-width="1.6"/>
+            <line x1="148" y1="54" x2="176" y2="54" stroke="#e5be53" stroke-width="1.5" opacity="0.7"/>
+          </g>
+          <text x="72" y="127" fill="#9d95b8" font-size="6.6" text-anchor="middle" font-family="system-ui,sans-serif">Chin tucked • Exhale "TSSS" • Hands right back</text>
+        </svg>`;
+
+      case 'cindy':
+        return `${svgStart}${bg}
+          <text x="110" y="14" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">20-MIN "CINDY" AMRAP LOOP</text>
+          <!-- Box 1 -->
+          <rect x="10" y="26" width="60" height="72" rx="8" fill="#120d1f" stroke="#4c1d95" stroke-width="1.2"/>
+          <line x1="20" y1="36" x2="60" y2="36" stroke="#5b4d7d" stroke-width="2.5" stroke-linecap="round"/>
+          <g class="svg-pullup">
+            <circle cx="40" cy="44" r="4" fill="#f5d87d"/>
+            <line x1="40" y1="49" x2="40" y2="66" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <text x="40" y="92" fill="#f5d87d" font-size="8" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">5 PULL</text>
+          <!-- Box 2 -->
+          <rect x="80" y="26" width="60" height="72" rx="8" fill="#120d1f" stroke="#4c1d95" stroke-width="1.2"/>
+          <line x1="88" y1="74" x2="132" y2="74" stroke="#2c2444" stroke-width="1.8"/>
+          <g class="svg-pushup">
+            <line x1="92" y1="62" x2="124" y2="54" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="128" cy="52" r="3.8" fill="#f5d87d"/>
+          </g>
+          <text x="110" y="92" fill="#f5d87d" font-size="8" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">10 PUSH</text>
+          <!-- Box 3 -->
+          <rect x="150" y="26" width="60" height="72" rx="8" fill="#120d1f" stroke="#4c1d95" stroke-width="1.2"/>
+          <line x1="158" y1="78" x2="202" y2="78" stroke="#2c2444" stroke-width="1.8"/>
+          <g class="svg-squat">
+            <circle cx="180" cy="36" r="4" fill="#f5d87d"/>
+            <line x1="180" y1="41" x2="180" y2="56" stroke="#a855f7" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M180 56 L172 64 M180 56 L188 64" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text x="180" y="92" fill="#f5d87d" font-size="8" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">15 SQUAT</text>
+          <text x="110" y="116" fill="#9d95b8" font-size="7" text-anchor="middle" font-family="system-ui,sans-serif">Repeat continuously for 20 min • Pace smooth, don't sprint min 1</text>
+        </svg>`;
+
+      case 'walk':
+      default:
+        return `${svgStart}${bg}
+          <text x="110" y="15" fill="#f5d87d" font-size="8.4" font-weight="800" text-anchor="middle" font-family="system-ui,sans-serif">BRISK ZONE-2 WALK &amp; NASAL RESET</text>
+          <line x1="16" y1="106" x2="204" y2="106" stroke="#2c2444" stroke-width="2"/>
+          <circle cx="72" cy="36" r="7.5" fill="#f5d87d"/>
+          <line x1="72" y1="45" x2="70" y2="76" stroke="#a855f7" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M70 76 L54 104 M70 76 L88 104" stroke="#c084fc" stroke-width="4.2" stroke-linecap="round"/>
+          <path d="M72 52 L56 66 M72 52 L88 62" stroke="#d8b4fe" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Nasal rhythm wave -->
+          <path d="M114 64 Q128 40 142 64 T170 64 T198 64" fill="none" stroke="#e5be53" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="156" y="42" fill="#f5d87d" font-size="7" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">3–4 steps IN / 3–4 OUT</text>
+          <text x="156" y="84" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">100% nasal • Tall posture</text>
+          <text x="110" y="121" fill="#9d95b8" font-size="6.8" text-anchor="middle" font-family="system-ui,sans-serif">Burns pure fat without spiking appetite or soreness</text>
+        </svg>`;
+    }
+  }
+
   function getSessionDeck(dbWeight, debReady) {
     const w = dbWeight || 10;
     const w2 = +(w * 2).toFixed(1);
@@ -56,7 +331,15 @@
             reps: '6–12 strict reps',
             rest: '90–120s',
             breathe: 'Inhale at dead hang → brace core → exhale sharply pulling chin to bar → slow inhale lowering.',
-            note: 'Guaranteed core lift #1. Builds the wide V-taper back & arms that make your waist look tighter.'
+            note: 'Guaranteed core lift #1. Builds the wide V-taper back & arms that make your waist look tighter.',
+            guide: {
+              anim: 'pullup-vs-chinup',
+              caption: 'Overhand Pull-Up vs. Underhand Chin-Up',
+              setup: '<strong>Pull-Up (Overhand):</strong> Palms facing AWAY, slightly wider than shoulders → hits wide lats (V-taper). <strong>Chin-Up (Underhand):</strong> Palms facing YOU, shoulder-width → hits biceps more + easier to get clean reps. Start with whichever lets you hit 6–12 strict reps (or alternate sets).',
+              move: 'Pull shoulder blades down first, then drive elbows down toward your ribs until your chin clears the bar. Lower all the way back to a controlled dead hang.',
+              avoid: 'Kipping/swinging your legs, stopping halfway down, or shrugging shoulders up to your ears.',
+              ytQuery: 'pull up vs chin up proper form tutorial'
+            }
           },
           {
             id: 'up-pushups',
@@ -73,7 +356,15 @@
                 reps: '10–15 reps',
                 rest: '90s',
                 breathe: 'Slow 2–3s inhale lowering chest to floor → sharp exhale pressing back up.',
-                note: 'Guaranteed core lift #2. Targets upper chest so your pecs look flat, tight, and athletic as fat drops.'
+                note: 'Guaranteed core lift #2. Targets upper chest so your pecs look flat, tight, and athletic as fat drops.',
+                guide: {
+                  anim: 'pushup-elevated',
+                  caption: 'Decline Angle → Upper Chest',
+                  setup: 'Place toes on a bed/chair/couch and hands slightly wider than shoulders on the floor. Squeeze glutes and abs so your body is one rigid line.',
+                  move: 'Tuck elbows ~45° back (arrow shape, not a T), lower your upper chest close to the floor in 2–3 seconds, then press straight back up.',
+                  avoid: 'Letting your lower back sag toward the floor, flaring elbows straight out at 90°, or dropping your head.',
+                  ytQuery: 'decline feet elevated push up proper form tutorial'
+                }
               },
               {
                 key: 'B',
@@ -84,7 +375,15 @@
                 reps: '10–20 reps',
                 rest: '90s',
                 breathe: 'Inhale controlled on the descent → forceful exhale pushing up.',
-                note: 'Great swap if you want pure volume or weighted overload.'
+                note: 'Great swap if you want pure volume or weighted overload.',
+                guide: {
+                  anim: 'pushup-standard',
+                  caption: 'Strict Plank • Elbows 45°',
+                  setup: 'Hands just outside shoulder width, fingers spread, glutes & abs braced tight. If wearing a backpack, tighten straps high on your upper back.',
+                  move: 'Lower smoothly with elbows angled ~45° back until chest nearly taps the floor, then drive up to full lockout.',
+                  avoid: 'Hips sagging or piking up, half-reps at the top, or elbows flaring wide.',
+                  ytQuery: 'perfect push up form tutorial'
+                }
               }
             ]
           },
@@ -97,7 +396,15 @@
             reps: '10–12 strict reps',
             rest: '60s',
             breathe: 'Exhale curling dumbbells up → slow 3-second nasal inhale while lowering.',
-            note: 'Guaranteed core lift #3. Builds forearm/arm density and keeps elbows bulletproof for the heavy bag.'
+            note: 'Guaranteed core lift #3. Builds forearm/arm density and keeps elbows bulletproof for the heavy bag.',
+            guide: {
+              anim: 'hammer-curl',
+              caption: 'Thumbs Up • Elbows Pinned',
+              setup: 'Stand tall holding both 10 kg dumbbells at your sides with palms facing each other (thumbs pointing forward/up like holding hammers).',
+              move: 'Keep elbows pinned tight to your ribs and curl up toward your shoulders without swinging. Squeeze 1s at the top, then lower slowly for 3 full seconds.',
+              avoid: 'Swinging your lower back for momentum, drifting elbows forward, or dropping the weights fast.',
+              ytQuery: 'dumbbell hammer curl proper form tutorial'
+            }
           },
           {
             id: 'up-shoulders',
@@ -114,7 +421,15 @@
                 reps: '10–15 reps',
                 rest: '60s',
                 breathe: 'Exhale pulling elbows wide to shoulder height → slow nasal inhale lowering.',
-                note: 'Caps your side delts so your shoulders look wider than your waist.'
+                note: 'Caps your side delts so your shoulders look wider than your waist.',
+                guide: {
+                  anim: 'upright-row',
+                  caption: 'Wide Path • Stop at Shoulder Height',
+                  setup: 'Stand tall holding both 10 kg dumbbells in front of your thighs, hands spaced outside hip-width (NOT touching in the middle).',
+                  move: 'Pull your elbows UP and OUT wide to the sides like a marionette until elbows reach shoulder height (keep dumbbells lower than elbows). Pause 1s, lower slowly.',
+                  avoid: 'Pulling hands together under your chin or raising elbows above shoulder height (that pinches shoulders).',
+                  ytQuery: 'wide grip dumbbell upright row side delts proper form'
+                }
               },
               {
                 key: 'B',
@@ -125,7 +440,15 @@
                 reps: '10–15 reps',
                 rest: '60s',
                 breathe: 'Brace belly → exhale pulling elbows out ~60° & pause 1s → inhale lowering.',
-                note: 'Balances push-ups & heavy bag so your shoulders stay pulled back and healthy.'
+                note: 'Balances push-ups & heavy bag so your shoulders stay pulled back and healthy.',
+                guide: {
+                  anim: 'flared-row',
+                  caption: '45° Hinge • Flare Elbows ~60°',
+                  setup: 'Hinge hips back ~45° with a flat back and soft knees, letting both 10 kg dumbbells hang straight down under your chest (palms facing behind you).',
+                  move: 'Row the dumbbells up toward your chest/ribs while flaring elbows out ~60° from your torso to hit the back of your shoulders and upper back. Squeeze 1s at the top.',
+                  avoid: 'Rounding your lower back, standing too upright, or jerking the weights up with momentum.',
+                  ytQuery: 'rear delt dumbbell row elbows flared proper form'
+                }
               }
             ]
           }
@@ -156,7 +479,15 @@
                 reps: '3:00 work',
                 rest: '1:00',
                 breathe: 'Sharp "tsss" exhale on EVERY punch → 4s nose in / 6s mouth out during the 1m auto-paused rest.',
-                note: 'Best fat-burner while your treadmill is down! Rotate heavy bag in whenever you want a sweat.'
+                note: 'Best fat-burner while your treadmill is down! Rotate heavy bag in whenever you want a sweat.',
+                guide: {
+                  anim: 'boxing-bag',
+                  caption: 'Snap Punches • Hands Right Back',
+                  setup: 'Stand at full arm extension from the bag, chin tucked, non-punching glove glued to your cheek, knees slightly bent.',
+                  move: 'Pivot your hips/feet into crisp 2–4 punch combos (jab-cross-hook), snapping fists right back to your chin. Move around the bag instead of standing still.',
+                  avoid: 'Pushing the bag instead of snapping, crowding too close, holding your breath, or dropping your guard hand.',
+                  ytQuery: 'heavy bag boxing workout proper form beginner tips'
+                }
               },
               {
                 key: 'B',
@@ -167,7 +498,15 @@
                 reps: '3:00 work',
                 rest: '1:00',
                 breathe: 'Light quick "shh-shh" exhales on double-end → sharp impact exhales on heavy bag.',
-                note: debReady ? 'Always hit double-end bag fresh before heavy bag.' : 'Toggle "Double-End Bag" above once you mount it!'
+                note: debReady ? 'Always hit double-end bag fresh before heavy bag.' : 'Toggle "Double-End Bag" above once you mount it!',
+                guide: {
+                  anim: 'boxing-bag',
+                  caption: 'Light Rhythm → Then Power',
+                  setup: 'Start with 2 light rounds on the double-end bag at eye/chin height to wake up rhythm and head movement, then move to the heavy bag.',
+                  move: 'Tap with fast, relaxed straight punches and slip/roll as the bag snaps back. Keep punches snappy—accuracy beats power.',
+                  avoid: 'Swinging wildly at the double-end bag (makes it bounce unpredictably) or tensing your shoulders.',
+                  ytQuery: 'double end bag boxing tutorial rhythm beginner'
+                }
               }
             ]
           },
@@ -186,7 +525,15 @@
                 reps: '8–12 / leg',
                 rest: '90s',
                 breathe: 'Deep nasal inhale & brace at top → controlled lower → strong exhale driving up.',
-                note: 'Builds strong athletic legs and punching power without making thighs bulky.'
+                note: 'Builds strong athletic legs and punching power without making thighs bulky.',
+                guide: {
+                  anim: 'bss',
+                  caption: 'Back Foot Up • Drop Straight Down',
+                  setup: 'Stand ~2–3 feet in front of a bed or chair and rest your back laces on top. Keep feet hip-width apart (like train tracks, not a tightrope) for balance.',
+                  move: 'Lean torso slightly forward and drop straight down until your back knee nearly taps the floor. Drive hard through your whole front foot to stand.',
+                  avoid: 'Standing on a tightrope (wobbling), pushing off your back foot, or letting your front knee cave inward.',
+                  ytQuery: 'bulgarian split squat proper form setup tutorial'
+                }
               },
               {
                 key: 'B',
@@ -197,7 +544,15 @@
                 reps: '10–12 / leg',
                 rest: '90s',
                 breathe: 'Inhale hinging hips back → smooth exhale driving hips forward to stand.',
-                note: 'Zero knee stress and huge hip snap for boxing.'
+                note: 'Zero knee stress and huge hip snap for boxing.',
+                guide: {
+                  anim: 'single-rdl',
+                  caption: 'Hinge Like a Straight Seesaw',
+                  setup: 'Start with 1×10 kg DB in the OPPOSITE hand to your standing leg (touch a wall lightly with your free hand if needed). Unlock your standing knee slightly.',
+                  move: 'Push hips straight back while extending your back leg behind you so head-to-heel moves as one straight seesaw. Stop at a deep hamstring stretch and drive hips forward.',
+                  avoid: 'Rounding your lower back, twisting your hips open to the side, or turning it into a squat.',
+                  ytQuery: 'single leg dumbbell rdl proper form balance tutorial'
+                }
               }
             ]
           },
@@ -216,7 +571,15 @@
                 reps: '10–15 reps',
                 rest: '60s',
                 breathe: 'Exhale ALL air as pelvis curls up → slow inhale lowering without swinging.',
-                note: 'Directly strengthens the lower abdominal wall (pairs with fat loss to flatten the lower belly roll).'
+                note: 'Directly strengthens the lower abdominal wall (pairs with fat loss to flatten the lower belly roll).',
+                guide: {
+                  anim: 'hanging-abs',
+                  caption: 'Curl Pelvis Up • Zero Swing',
+                  setup: 'Hang from the pull-up bar with shoulders gently engaged (not dead-slumped) and legs straight together.',
+                  move: 'Exhale and CURL your pelvis/tailbone up toward your ribs as knees (easier) or straight legs (harder) rise past hip height. Lower slowly to a full stop.',
+                  avoid: 'Just lifting legs with hip flexors without curling your lower back/pelvis, or swinging back and forth.',
+                  ytQuery: 'hanging knee leg raise proper form pelvis tuck abs'
+                }
               },
               {
                 key: 'B',
@@ -227,7 +590,15 @@
                 reps: '12–15 reps or 45s hold',
                 rest: '45s',
                 breathe: 'Steady exhales as legs lower/hold — keep lower back glued to the floor, never hold breath.',
-                note: 'Pick this if your forearms/elbows want a full break.'
+                note: 'Pick this if your forearms/elbows want a full break.',
+                guide: {
+                  anim: 'floor-abs',
+                  caption: 'Lower Back Glued Flat to Floor',
+                  setup: 'Lie on your back, tuck your ribs down, and press your lower back flat into the floor (hands beside hips or tucked slightly under glutes).',
+                  move: 'Raise straight legs to 90°, then lower slowly ONLY as low as you can keep your lower back glued flat. For Hollow Hold, lift shoulder blades slightly and hold legs at ~30–45°.',
+                  avoid: 'Letting a gap arch under your lower back (bend knees slightly to fix it immediately) or holding your breath.',
+                  ytQuery: 'lying leg raises hollow body hold proper form lower back flat'
+                }
               }
             ]
           }
@@ -258,7 +629,15 @@
                 reps: '20 min (Goal: 10–12+ rds)',
                 rest: 'Pace steady',
                 breathe: '1 breath per rep (exhale on every rise) + 2 slow reset breaths between stations so you don’t redline at min 6.',
-                note: 'Huge calorie burn + hits your guaranteed pull-ups and push-ups in just 20 mins. Open Cindy Counter in Video Coach tab.'
+                note: 'Huge calorie burn + hits your guaranteed pull-ups and push-ups in just 20 mins. Open Cindy Counter in Video Coach tab.',
+                guide: {
+                  anim: 'cindy',
+                  caption: '5 Pull → 10 Push → 15 Squat • Repeat',
+                  setup: 'Open the Cindy Counter in Video Coach so your 20:00 clock runs hands-free. Clear space right under your pull-up bar.',
+                  move: 'Do 5 strict pull-ups (or chin-ups), 10 clean push-ups, and 15 full-depth bodyweight squats (hips below knees). Repeat for 20 mins—start at 75% pace so you finish strong.',
+                  avoid: 'Sprinting rounds 1–3 and burning out by minute 6, or rushing ugly half-reps when tired.',
+                  ytQuery: 'crossfit cindy workout pacing tips bodyweight form'
+                }
               },
               {
                 key: 'B',
@@ -269,7 +648,15 @@
                 reps: '20 min continuous',
                 rest: 'Pace steady',
                 breathe: 'Use the squats for controlled nasal-in / mouth-out recovery before jumping back on the bar.',
-                note: 'Keeps every single rep clean when upper body is slightly fatigued.'
+                note: 'Keeps every single rep clean when upper body is slightly fatigued.',
+                guide: {
+                  anim: 'cindy',
+                  caption: '3 Pull → 6 Push → 9 Squat • Clean Reps',
+                  setup: 'Same 20-minute loop, scaled down so you never fail a rep or stall waiting for your arms to recover.',
+                  move: 'Cycle smoothly through 3 strict pull-ups, 6 strict push-ups, and 9 full squats with minimal rest between stations.',
+                  avoid: 'Sacrificing squat depth or push-up chest-to-floor range just to chase a higher round count.',
+                  ytQuery: 'cindy amrap workout scaled form tips'
+                }
               },
               {
                 key: 'C',
@@ -280,7 +667,15 @@
                 reps: '12–15 min (5 / 10 / 15)',
                 rest: 'Pace steady',
                 breathe: 'Exhale on every rep, keep jaw & shoulders loose.',
-                note: 'Great fast session on a busy Tue/Wed or Saturday.'
+                note: 'Great fast session on a busy Tue/Wed or Saturday.',
+                guide: {
+                  anim: 'cindy',
+                  caption: 'Fast 12–15 Min Conditioning',
+                  setup: 'Set your timer for 12–15 mins and flow straight from pull-up bar to floor.',
+                  move: 'Keep crisp rhythm: 5 pull-ups, 10 push-ups, 15 squats. Exhale on every rep to keep heart rate controlled.',
+                  avoid: 'Stopping for long 2-minute phone breaks—take 2–3 slow breaths and keep moving.',
+                  ytQuery: 'bodyweight amrap pull ups push ups squats form'
+                }
               }
             ]
           }
@@ -311,7 +706,15 @@
                 reps: '30–45 min brisk pace',
                 rest: 'None',
                 breathe: '100% nasal breathing: 3–4 steps inhale / 3–4 steps exhale — fixes everyday breathing control fast.',
-                note: 'Low-intensity walking burns pure fat without spiking appetite or soreness. Huge cheat code for lower belly & pecs.'
+                note: 'Low-intensity walking burns pure fat without spiking appetite or soreness. Huge cheat code for lower belly & pecs.',
+                guide: {
+                  anim: 'walk',
+                  caption: 'Brisk Zone-2 • 100% Nasal',
+                  setup: 'Throw on a podcast or TIDAL, stand tall with shoulders relaxed back, and walk at a brisk "slightly late for class" pace.',
+                  move: 'Keep mouth closed and breathe strictly through your nose (3–4 steps in, 3–4 steps out). You should feel warm but still able to speak a full sentence.',
+                  avoid: 'Strolling too slowly while staring down at your phone, or walking so fast you have to gasp through your mouth.',
+                  ytQuery: 'zone 2 brisk walking nasal breathing fat loss benefits'
+                }
               },
               {
                 key: 'B',
@@ -322,7 +725,15 @@
                 reps: '3:00 smooth tempo',
                 rest: '1:00',
                 breathe: 'Crisp "tsss" on every punch → 4s nose in / 6s mouth out during rests.',
-                note: 'Fast 15-minute calorie torch when you don’t want to go outside.'
+                note: 'Fast 15-minute calorie torch when you don’t want to go outside.',
+                guide: {
+                  anim: 'boxing-bag',
+                  caption: 'Smooth Flow • 70% Power',
+                  setup: 'Open Video Coach, load a 15-min boxing video, wrap up, and focus on smooth rhythm rather than 100% knockout shots.',
+                  move: 'Stay light on the balls of your feet, pop clean jabs and 1-2s, and practice active nasal-in / mouth-out recovery during the 1-min rests.',
+                  avoid: 'Tensing up and throwing max-power haymakers every punch (drains your gas tank in 60 seconds).',
+                  ytQuery: 'boxing heavy bag conditioning flow workout form'
+                }
               },
               {
                 key: 'C',
@@ -333,7 +744,15 @@
                 reps: '15 min total',
                 rest: '45s',
                 breathe: 'Relaxed nasal inhales between combos, never hold breath on planks.',
-                note: 'Super low-friction session to keep your streak alive on low-motivation days.'
+                note: 'Super low-friction session to keep your streak alive on low-motivation days.',
+                guide: {
+                  anim: 'boxing-bag',
+                  caption: 'Loose Shadowboxing + Core',
+                  setup: 'No gloves needed. Picture an opponent in front of you in a mirror or empty room, hands high at cheekbones.',
+                  move: 'Flow through 3 × 3-minute rounds of crisp footwork, slips, and straight punches, followed by 3 × 45s hollow holds or planks.',
+                  avoid: 'Locking elbows hyper-straight on air punches (snap just shy of full snap-lock) or letting hips drop on planks.',
+                  ytQuery: 'shadowboxing tutorial footwork form beginner'
+                }
               }
             ]
           }
@@ -1064,6 +1483,8 @@
     return ex;
   }
 
+  const openGuides = new Set();
+
   function renderTrainTab() {
     const deck = getSessionDeck(state.settings.dbWeight, !!state.settings.debReady);
     const recId = getRecommendedSessionId();
@@ -1163,6 +1584,28 @@
 
       const savedReps = progress.reps[ex.id] || '';
       const showRepsInput = active.id === 'upper' || active.id === 'cindy' || (active.id === 'bag-legs' && ex.id !== 'bl-bag');
+      const guideKey = `${active.id}:${ex.id}`;
+      const isGuideOpen = openGuides.has(guideKey);
+      const guide = spec.guide;
+      const ytUrl = guide && guide.ytQuery
+        ? `https://www.youtube.com/results?search_query=${encodeURIComponent(guide.ytQuery)}`
+        : '';
+
+      const tutorialHtml = guide
+        ? `<div class="tutorial-grid">
+            <div class="tutorial-anim-box">
+              ${renderFormAnimation(guide.anim)}
+              <div class="tutorial-anim-caption">${guide.caption}</div>
+            </div>
+            <div class="tutorial-steps">
+              <p><strong>Setup:</strong> ${guide.setup}</p>
+              <p><strong>Move:</strong> ${guide.move}</p>
+              <p class="tutorial-avoid"><strong>Avoid:</strong> ${guide.avoid}</p>
+              <p><strong>Why:</strong> ${spec.note}</p>
+              ${ytUrl ? `<a class="tutorial-yt-btn" href="${ytUrl}" target="_blank" rel="noopener noreferrer">&#9654; Watch Video Tutorial on YouTube &#8599;</a>` : ''}
+            </div>
+          </div>`
+        : spec.note;
 
       card.innerHTML = `
         <div class="exercise-top">
@@ -1178,7 +1621,7 @@
               <span class="spec-chip">Rest: ${spec.rest}</span>
             </div>
           </div>
-          <button type="button" class="chip-btn chip-ghost tip-toggle-btn">Note</button>
+          <button type="button" class="chip-btn form-guide-btn tip-toggle-btn">${isGuideOpen ? 'Hide Guide' : '&#9654; Form Guide'}</button>
         </div>
         ${choiceHtml}
         ${spec.breathe ? `<div class="breathe-box"><span class="breathe-tag">BREATHE</span><span>${spec.breathe}</span></div>` : ''}
@@ -1186,7 +1629,7 @@
           ${setsHtml}
           ${showRepsInput ? `<input type="text" class="rep-input" data-rep-id="${ex.id}" value="${escapeHtml(savedReps)}" placeholder="Reps" title="Log reps (e.g. 10,10,9)" />` : ''}
         </div>
-        <div class="exercise-tip hidden">${spec.note}</div>
+        <div class="exercise-tip ${isGuideOpen ? '' : 'hidden'}">${tutorialHtml}</div>
       `;
 
       card.querySelectorAll('.choice-pill').forEach((btn) => {
@@ -1219,7 +1662,16 @@
 
       const tipBtn = card.querySelector('.tip-toggle-btn');
       const tipBox = card.querySelector('.exercise-tip');
-      tipBtn.addEventListener('click', () => tipBox.classList.toggle('hidden'));
+      tipBtn.addEventListener('click', () => {
+        const nowHidden = tipBox.classList.toggle('hidden');
+        if (nowHidden) {
+          openGuides.delete(guideKey);
+          tipBtn.innerHTML = '&#9654; Form Guide';
+        } else {
+          openGuides.add(guideKey);
+          tipBtn.textContent = 'Hide Guide';
+        }
+      });
 
       listEl.appendChild(card);
     });
