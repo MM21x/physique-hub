@@ -267,6 +267,15 @@
           </div>
         </div>
 
+        <!-- Live Garmin Readiness Strip (shown automatically once synced) -->
+        <div class="garmin-train-strip hidden" id="train-garmin-strip">
+          <div class="garmin-train-left">
+            <span class="pill pill-emerald" id="train-garmin-pill">GARMIN READY</span>
+            <span class="muted small" id="train-garmin-text"></span>
+          </div>
+          <button type="button" class="chip-btn chip-ghost" id="train-garmin-open">Details &rarr;</button>
+        </div>
+
         <!-- 4 Dynamic Session Selector -->
         <div class="session-tabs" id="day-tabs" role="tablist"></div>
 
@@ -719,19 +728,44 @@
           <div class="all-days-feed" id="all-days-feed"></div>
         </div>
 
-        <!-- Garmin Integration Preview Placeholder -->
-        <div class="card garmin-preview-card">
+        <!-- Live Garmin Sync & Readiness Engine -->
+        <div class="card garmin-preview-card" id="garmin-card">
           <div class="card-head">
             <div>
-              <span class="badge-type badge-amber">GARMIN SYNC PREVIEW &bull; SAMPLE DATA</span>
+              <span class="badge-type badge-amber" id="garmin-mode-badge">GARMIN LIVE SYNC &bull; WAITING FOR FIRST RUN</span>
               <h3>Recovery &amp; Readiness Engine</h3>
+              <p class="muted small" id="garmin-sync-meta">Auto-syncs 4&times;/day via GitHub Actions once connected, or tap + Log Morning below.</p>
             </div>
-            <div class="garmin-demo-tabs" id="garmin-demo-tabs">
-              <button type="button" class="chip-btn active" data-garmin-demo="peak">Peak Day</button>
-              <button type="button" class="chip-btn" data-garmin-demo="normal">Normal Day</button>
-              <button type="button" class="chip-btn" data-garmin-demo="low">Low Sleep</button>
+            <div class="garmin-controls-col">
+              <div class="garmin-action-row">
+                <button type="button" class="chip-btn form-guide-btn" id="garmin-refresh-btn">&#8635; Sync Garmin</button>
+                <button type="button" class="chip-btn chip-ghost" id="garmin-manual-toggle">+ Log Morning</button>
+              </div>
+              <div class="garmin-demo-tabs" id="garmin-demo-tabs">
+                <button type="button" class="chip-btn" data-garmin-demo="live">Live</button>
+                <button type="button" class="chip-btn active" data-garmin-demo="peak">Demo: Peak</button>
+                <button type="button" class="chip-btn" data-garmin-demo="normal">Normal</button>
+                <button type="button" class="chip-btn" data-garmin-demo="low">Low</button>
+              </div>
             </div>
           </div>
+
+          <form id="garmin-manual-form" class="garmin-manual-form hidden">
+            <div class="garmin-manual-grid">
+              <label>Date <input type="date" id="gm-date" /></label>
+              <label>Sleep (hrs) <input type="number" step="0.1" min="0" max="16" id="gm-sleep-hrs" placeholder="e.g. 7.8" /></label>
+              <label>Sleep Score <input type="number" min="0" max="100" id="gm-sleep-score" placeholder="0–100" /></label>
+              <label>Body Battery <input type="number" min="0" max="100" id="gm-bb" placeholder="0–100" /></label>
+              <label>HRV (ms) <input type="number" min="10" max="200" id="gm-hrv" placeholder="e.g. 68" /></label>
+              <label>Resting HR <input type="number" min="30" max="120" id="gm-rhr" placeholder="bpm" /></label>
+              <label>Steps <input type="number" min="0" max="100000" id="gm-steps" placeholder="e.g. 8500" /></label>
+              <label>Active kcal <input type="number" min="0" max="5000" id="gm-kcal" placeholder="e.g. 520" /></label>
+            </div>
+            <div class="garmin-manual-actions">
+              <button type="submit" class="btn btn-primary">Save &amp; Sync Day</button>
+              <span class="muted small">Fill any fields you want — syncs to cloud across PC &amp; iPhone.</span>
+            </div>
+          </form>
 
           <div class="garmin-metrics-grid">
             <div class="garmin-tile">
@@ -764,7 +798,7 @@
           <div class="garmin-coach-box" id="garmin-coach-box">
             <div class="garmin-verdict-row">
               <span class="pill pill-emerald" id="g-verdict-pill">GREEN LIGHT — PUSH PRs</span>
-              <span class="muted small">Auto-adjusts your Train &amp; Fuel plan once connected</span>
+              <span class="muted small" id="g-verdict-sub">Auto-adjusts your Train &amp; Fuel plan from your real watch data</span>
             </div>
             <ul class="garmin-advice-list" id="g-advice-list"></ul>
           </div>

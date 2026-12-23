@@ -4,6 +4,8 @@
   const STORAGE_KEY = 'corner_and_cut_private_v1';
   const SYNC_PIN_KEY = 'corner_and_cut_sync_pin_v1';
   const SYNC_ENDPOINT = '/api/sync';
+  const GARMIN_ENDPOINT = '/api/garmin';
+  const GARMIN_CACHE_KEY = 'corner_and_cut_garmin_v1';
 
   // ==================== DEFAULT DATA ====================
   const QUICK_PROTEIN_ITEMS = [
@@ -2975,6 +2977,27 @@
 
     const suppLine = `Skincare: <strong>AM ${sel.skinAmDone}/5 &bull; PM ${sel.skinPmDone}/4${sel.skinFaceMask ? ' &bull; Mask &#10003;' : ''}</strong> &bull; Creatine: <strong>${sel.supps.creatine ? 'Done' : 'No'}</strong> &bull; D3+K2: <strong>${sel.supps.d3k2 ? 'Done' : 'No'}</strong> &bull; Coke Zero: <strong>${sel.cokeCount}</strong>`;
 
+    const gDay = garminCache.days && garminCache.days[historySelectedDate];
+    let garminInspHtml = '';
+    if (gDay) {
+      const gParts = [];
+      if (gDay.sleepSec) gParts.push(`Sleep: <strong>${formatDurationSec(gDay.sleepSec)}</strong>${gDay.sleepScore != null ? ` (Score ${gDay.sleepScore})` : ''}`);
+      const bbVal = gDay.bodyBatteryHigh ?? gDay.bodyBatteryNow;
+      if (bbVal != null) gParts.push(`Body Battery: <strong>${bbVal}/100</strong>`);
+      if (gDay.hrvLastNight != null) gParts.push(`HRV: <strong>${gDay.hrvLastNight} ms</strong>`);
+      if (gDay.rhr != null) gParts.push(`RHR: <strong>${gDay.rhr} bpm</strong>`);
+      if (gDay.steps != null) gParts.push(`Steps: <strong>${Number(gDay.steps).toLocaleString()}</strong>`);
+      if (gDay.activeKcal != null) gParts.push(`Active: <strong>${gDay.activeKcal} kcal</strong>`);
+      if (gParts.length) {
+        const evalRes = evaluateGarminReadiness(gDay);
+        garminInspHtml = `
+          <div class="inspector-garmin-strip">
+            <span><strong>Garmin:</strong> ${gParts.join(' &bull; ')}</span>
+            <span class="${evalRes.pillClass}">${evalRes.shortLabel}</span>
+          </div>`;
+      }
+    }
+
     let workoutsHtml = '<p class="muted small">No workout completed on this day.</p>';
     if (sel.workouts.length) {
       workoutsHtml = sel.workouts
@@ -2995,6 +3018,7 @@
         </div>
         <span class="pill ${sel.lit ? 'pill-emerald' : 'pill-gold'}">${sel.lit ? `Streak Lit • ${sel.wins}/4 Wins` : `${sel.wins}/4 Wins`}</span>
       </div>
+      ${garminInspHtml}
       <div class="inspector-grid">
         <div class="inspector-stat"><span class="stash-label">Protein</span><strong>${sel.protein} / ${sel.proteinGoal}g</strong></div>
         <div class="inspector-stat"><span class="stash-label">Water</span><strong>${(sel.waterMl / 1000).toFixed(2)} / ${(sel.waterGoalMl / 1000).toFixed(1)}L</strong></div>
@@ -3117,7 +3141,160 @@
     e.target.value = '';
   });
 
-  // ==================== GARMIN PREVIEW SIMULATOR ====================
+  // ==================== LIVE GARMIN SYNC & READINESS ENGINE ====================
+  let garminCache = loadGarminCache();
+  let activeGarminView = Object.keys(garminCache.days || {}).length > 0 ? 'live' : 'peak';
+
+  function loadGarminCache() {
+    try {
+      const raw = localStorage.getItem(GARMIN_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return { syncedAt: Number(parsed.syncedAt) || 0, days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {} };
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return { syncedAt: 0, days: {} };
+  }
+
+  function saveGarminCache() {
+    try {
+      localStorage.setItem(GARMIN_CACHE_KEY, JSON.stringify(garminCache));
+    } catch {
+      // ignore
+    }
+  }
+
+  function formatDurationSec(sec) {
+    const s = Math.max(0, Number(sec) || 0);
+    const h = Math.floor(s / 3600);
+    const m = Math.round((s % 3600) / 60);
+    return `${h}h ${String(m).padStart(2, '0')}m`;
+  }
+
+  function getLatestGarminEntry() {
+    const days = garminCache.days || {};
+    const today = todayISO();
+    if (days[today]) return { date: today, data: days[today] };
+    const sorted = Object.keys(days).sort();
+    if (sorted.length === 0) return null;
+    const latestDate = sorted[sorted.length - 1];
+    return { date: latestDate, data: days[latestDate] };
+  }
+
+  function evaluateGarminReadiness(g) {
+    const sleepHrs = g.sleepSec ? g.sleepSec / 3600 : null;
+    const sleepScore = g.sleepScore ?? null;
+    const bb = g.bodyBatteryHigh ?? g.bodyBatteryNow ?? null;
+    const rhrDelta = g.rhr != null && g.rhr7dAvg != null ? g.rhr - g.rhr7dAvg : null;
+    const hrvStatus = (g.hrvStatus || '').toUpperCase();
+    const steps = Number(g.steps || 0);
+    const kcal = Number(g.activeKcal || 0);
+
+    // Count how many recovery signals we have
+    let score = 0;
+    let signals = 0;
+
+    if (sleepScore != null) {
+      signals++;
+      score += sleepScore >= 78 ? 2 : sleepScore >= 60 ? 1 : 0;
+    } else if (sleepHrs != null) {
+      signals++;
+      score += sleepHrs >= 7.5 ? 2 : sleepHrs >= 6.2 ? 1 : 0;
+    }
+
+    if (bb != null) {
+      signals++;
+      score += bb >= 75 ? 2 : bb >= 50 ? 1 : 0;
+    }
+
+    if (hrvStatus) {
+      if (hrvStatus.includes('BALANCED')) {
+        signals++;
+        score += 2;
+      } else if (hrvStatus.includes('UNBALANCED') || hrvStatus.includes('LOW') || hrvStatus.includes('POOR')) {
+        signals++;
+        score += 0;
+      }
+    }
+
+    if (rhrDelta != null) {
+      signals++;
+      score += rhrDelta <= 1 ? 2 : rhrDelta <= 4 ? 1 : 0;
+    }
+
+    const avg = signals > 0 ? score / signals : -1;
+    let tier = 'calibrating';
+    if (avg >= 1.5) tier = 'peak';
+    else if (avg >= 0.85) tier = 'normal';
+    else if (avg >= 0) tier = 'low';
+
+    const waterNeed = kcal >= 550 || steps >= 9500 ? '3.0 L' : '2.5 L';
+    const stepAdvice =
+      steps >= 9000
+        ? `Steps are already strong (${steps.toLocaleString()}) — great baseline fat burn today.`
+        : steps > 0
+          ? `Steps at ${steps.toLocaleString()} so far — a brisk 30m outdoor nasal-breathing walk easily tops up daily fat loss.`
+          : 'Wear the watch all day to track NEAT steps & active burn automatically.';
+
+    if (tier === 'peak') {
+      return {
+        tier,
+        shortLabel: 'GREEN LIGHT',
+        pillClass: 'pill pill-emerald',
+        verdict: 'GREEN LIGHT — PUSH PRs',
+        advice: [
+          '<strong>Strength / Cindy:</strong> Recovery looks strong — push for +1–2 clean reps on Pull-Ups, Feet-Elevated Push-Ups, or aim for a new 20m Cindy PB.',
+          `<strong>Boxing &amp; Activity:</strong> Green light for 5–6 sharp heavy bag rounds. ${stepAdvice}`,
+          `<strong>Fuel &amp; Hydration:</strong> Target <strong>145 g protein + ${waterNeed} water</strong> + 5 g Creatine + D3/K2.`
+        ]
+      };
+    }
+
+    if (tier === 'normal') {
+      return {
+        tier,
+        shortLabel: 'STEADY DAY',
+        pillClass: 'pill pill-gold',
+        verdict: 'STEADY DAY — SMART VOLUME',
+        advice: [
+          '<strong>Strength:</strong> Hit your core Pull-Ups, Push-Ups &amp; Hammer Curls cleanly (leave 1–2 reps in reserve) instead of grinding ugly reps.',
+          `<strong>Boxing &amp; Activity:</strong> Keep heavy bag at crisp 70% technique pace or choose the Brisk Outdoor Walk. ${stepAdvice}`,
+          `<strong>Fuel &amp; Cravings:</strong> Sub-optimal sleep mildly bumps sweet cravings — hit <strong>145 g protein + ${waterNeed} water</strong> and lean on Whey 360 tonight.`
+        ]
+      };
+    }
+
+    if (tier === 'low') {
+      return {
+        tier,
+        shortLabel: 'RECOVERY DAY',
+        pillClass: 'pill pill-red',
+        verdict: 'RECOVERY OVERRIDE — PROTECT JOINTS',
+        advice: [
+          '<strong>Train Adjustment:</strong> Low sleep / recovery spikes elbow &amp; shoulder tendon strain — skip Cindy &amp; max-power bag rounds today. Opt for a <strong>30–40m brisk walk</strong> or light shadowboxing.',
+          '<strong>Sleep Reset:</strong> Cut Coke Zero / caffeine after <strong>2:00 PM</strong> and aim for lights out 30–45m earlier tonight so Body Battery rebounds.',
+          `<strong>Fuel Anchor:</strong> Still nail <strong>145 g protein + ${waterNeed} water + 5 g Creatine</strong> (creatine specifically blunts fatigue on low-sleep days).`
+        ]
+      };
+    }
+
+    return {
+      tier: 'calibrating',
+      shortLabel: 'CALIBRATING',
+      pillClass: 'pill pill-purple',
+      verdict: 'WATCH CONNECTED — CALIBRATING BASELINE',
+      advice: [
+        '<strong>Nightly Wear:</strong> Sleep in your Garmin tonight to unlock Sleep Score, Body Battery recharge, and start your ~3-week HRV baseline.',
+        `<strong>Today’s Activity:</strong> ${stepAdvice}`,
+        `<strong>Fuel Anchor:</strong> Stick to <strong>145 g protein + ${waterNeed} water + 5 g Creatine + D3/K2</strong>.`
+      ]
+    };
+  }
+
   const GARMIN_DEMOS = {
     peak: {
       sleep: '8h 12m',
@@ -3133,9 +3310,9 @@
       pillClass: 'pill pill-emerald',
       verdict: 'GREEN LIGHT — PUSH PRs',
       advice: [
-        '<strong>Strength / Cindy:</strong> Nervous system is fully recharged — push for +1–2 reps on Pull-Ups & Split Squats or aim for a new Cindy PB.',
-        '<strong>Boxing & Cardio:</strong> Ready for 5 intense heavy bag rounds or Saturday fight-pace treadmill intervals.',
-        '<strong>Fuel & Water:</strong> Higher active burn (680 kcal) — bump water to <strong>3.0 L</strong> and keep sweets timed right around training.'
+        '<strong>Strength / Cindy:</strong> Nervous system is fully recharged — push for +1–2 reps on Pull-Ups &amp; Push-Ups or aim for a new Cindy PB.',
+        '<strong>Boxing &amp; Cardio:</strong> Ready for 5–6 crisp heavy bag rounds or a strong Bag + Legs session.',
+        '<strong>Fuel &amp; Water:</strong> Higher active burn (680 kcal) — bump water to <strong>3.0 L</strong> and keep sweets timed right around training.'
       ]
     },
     normal: {
@@ -3152,9 +3329,9 @@
       pillClass: 'pill pill-gold',
       verdict: 'STEADY DAY — SMART OPTIONS',
       advice: [
-        '<strong>Strength:</strong> Hit your undroppable <strong>CORE</strong> lifts cleanly (Pull-Ups / RDLs), then pick moderate Option A/B on accessory slots.',
-        '<strong>Boxing & Cardio:</strong> Prioritize crisp Double-End Bag timing and swap treadmill intervals for an easy 20m Zone 2 incline walk.',
-        '<strong>Craving Guard:</strong> Sub-7h sleep mildly raises hunger hormones — lean on Whey 360 + Lidl protein pudding tonight to stay lean.'
+        '<strong>Strength:</strong> Hit your core lifts cleanly (Pull-Ups, Push-Ups, Hammer Curls), leaving 1–2 reps in the tank.',
+        '<strong>Boxing &amp; Cardio:</strong> Prioritize smooth heavy bag rhythm or swap to an easy 35m brisk outdoor walk.',
+        '<strong>Craving Guard:</strong> Sub-7h sleep mildly raises hunger hormones — lean on Whey 360 + Greek yogurt tonight to stay lean.'
       ]
     },
     low: {
@@ -3171,15 +3348,115 @@
       pillClass: 'pill pill-red',
       verdict: 'RECOVERY OVERRIDE — PROTECT JOINTS',
       advice: [
-        '<strong>Train Adjustment:</strong> Skip Cindy & heavy bag power rounds today — fatigue + low HRV spikes elbow/shoulder tendonitis risk. Swap to 25m easy Zone 2 walk + mobility.',
+        '<strong>Train Adjustment:</strong> Skip Cindy &amp; heavy bag power rounds today — fatigue + low HRV spikes elbow/shoulder tendonitis risk. Swap to a 35m brisk walk.',
         '<strong>Caffeine Cutoff:</strong> Cut Coke Zero after <strong>2:00 PM</strong> today so tonight’s deep sleep rebounds back above 80.',
-        '<strong>Fuel Anchor:</strong> Still hit <strong>145 g protein + 2.5 L water + 5g Creatine</strong> (creatine specifically helps brain/strength performance on low-sleep days!).'
+        '<strong>Fuel Anchor:</strong> Still hit <strong>145 g protein + 2.5 L water + 5g Creatine</strong> (creatine specifically helps strength &amp; focus on low-sleep days!).'
       ]
     }
   };
 
-  function renderGarminDemo(key = 'peak') {
-    const d = GARMIN_DEMOS[key] || GARMIN_DEMOS.peak;
+  function renderGarminCard(viewKey = activeGarminView) {
+    activeGarminView = viewKey;
+    const latest = getLatestGarminEntry();
+    const hasLive = !!latest;
+    const badgeEl = document.getElementById('garmin-mode-badge');
+    const metaEl = document.getElementById('garmin-sync-meta');
+    const subVerdictEl = document.getElementById('g-verdict-sub');
+
+    // Update Train tab compact strip whenever live data exists
+    const trainStrip = document.getElementById('train-garmin-strip');
+    if (hasLive) {
+      const ev = evaluateGarminReadiness(latest.data);
+      const parts = [];
+      if (latest.data.sleepSec) parts.push(`Sleep ${formatDurationSec(latest.data.sleepSec)}`);
+      const bb = latest.data.bodyBatteryNow ?? latest.data.bodyBatteryHigh;
+      if (bb != null) parts.push(`BB ${bb}/100`);
+      if (latest.data.steps != null) parts.push(`${Number(latest.data.steps).toLocaleString()} steps`);
+      document.getElementById('train-garmin-pill').textContent = `GARMIN • ${ev.shortLabel}`;
+      document.getElementById('train-garmin-pill').className = ev.pillClass;
+      document.getElementById('train-garmin-text').textContent = `${latest.date === todayISO() ? 'Today' : latest.date}: ${parts.join(' • ') || 'Connected'}`;
+      trainStrip.classList.remove('hidden');
+    } else {
+      trainStrip.classList.add('hidden');
+    }
+
+    document.querySelectorAll('[data-garmin-demo]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.garminDemo === viewKey);
+    });
+
+    if (viewKey === 'live' && hasLive) {
+      const g = latest.data;
+      const ev = evaluateGarminReadiness(g);
+      const isToday = latest.date === todayISO();
+      badgeEl.textContent = `GARMIN LIVE SYNC • ${isToday ? 'TODAY' : latest.date}`;
+      badgeEl.className = 'badge-type badge-emerald';
+
+      const syncTime = garminCache.syncedAt
+        ? new Date(garminCache.syncedAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : 'Saved locally';
+      metaEl.textContent = `Last synced: ${syncTime} • Auto-syncs 4×/day via GitHub Actions`;
+
+      // Sleep tile
+      document.getElementById('g-sleep').textContent = g.sleepSec ? formatDurationSec(g.sleepSec) : '—';
+      const sleepSubs = [];
+      if (g.sleepScore != null) sleepSubs.push(`Score ${g.sleepScore}`);
+      if (g.deepSec) sleepSubs.push(`${formatDurationSec(g.deepSec)} Deep`);
+      if (g.remSec) sleepSubs.push(`${formatDurationSec(g.remSec)} REM`);
+      document.getElementById('g-sleep-sub').textContent = sleepSubs.join(' • ') || 'Wear overnight to track';
+
+      // Body Battery tile
+      const bbMain = g.bodyBatteryNow ?? g.bodyBatteryHigh;
+      document.getElementById('g-battery').textContent = bbMain != null ? `${bbMain} / 100` : '—';
+      const bbSubs = [];
+      if (g.bodyBatteryHigh != null && g.bodyBatteryNow != null && g.bodyBatteryHigh !== g.bodyBatteryNow) {
+        bbSubs.push(`Peak ${g.bodyBatteryHigh}`);
+      }
+      if (g.bodyBatteryCharged != null) bbSubs.push(`+${g.bodyBatteryCharged} recharged`);
+      if (g.bodyBatteryLow != null) bbSubs.push(`Low ${g.bodyBatteryLow}`);
+      document.getElementById('g-battery-sub').textContent = bbSubs.join(' • ') || 'Updates throughout the day';
+
+      // HRV tile
+      document.getElementById('g-hrv').textContent = g.hrvLastNight != null ? `${g.hrvLastNight} ms` : 'Calibrating';
+      const hrvSubs = [];
+      if (g.hrvStatus) hrvSubs.push(g.hrvStatus.charAt(0) + g.hrvStatus.slice(1).toLowerCase());
+      if (g.hrvBaseLow != null && g.hrvBaseHigh != null) hrvSubs.push(`base ${g.hrvBaseLow}–${g.hrvBaseHigh}`);
+      else if (g.hrvWeeklyAvg != null) hrvSubs.push(`7d avg ${g.hrvWeeklyAvg} ms`);
+      document.getElementById('g-hrv-sub').textContent = hrvSubs.join(' • ') || 'Needs ~19 nights for baseline';
+
+      // Resting HR tile
+      document.getElementById('g-rhr').textContent = g.rhr != null ? `${g.rhr} bpm` : '—';
+      if (g.rhr != null && g.rhr7dAvg != null) {
+        const diff = g.rhr - g.rhr7dAvg;
+        document.getElementById('g-rhr-sub').textContent = `${diff > 0 ? '+' : ''}${diff} bpm vs 7d avg (${g.rhr7dAvg})`;
+      } else {
+        document.getElementById('g-rhr-sub').textContent = '7-day baseline building';
+      }
+
+      // Active Burn & Steps tile
+      document.getElementById('g-burn').textContent = g.activeKcal != null ? `${g.activeKcal} kcal` : (g.steps != null ? `${Number(g.steps).toLocaleString()} steps` : '—');
+      const burnSubs = [];
+      if (g.steps != null) burnSubs.push(`${Number(g.steps).toLocaleString()} steps`);
+      if (Array.isArray(g.activities) && g.activities.length) burnSubs.push(g.activities.slice(0, 2).join(', '));
+      else if (g.stressAvg != null) burnSubs.push(`Stress ${g.stressAvg}`);
+      document.getElementById('g-burn-sub').textContent = burnSubs.join(' • ') || 'Daily movement & workouts';
+
+      const pill = document.getElementById('g-verdict-pill');
+      pill.textContent = ev.verdict;
+      pill.className = ev.pillClass;
+      subVerdictEl.textContent = `Calculated live from your ${isToday ? "today's" : latest.date} Garmin data`;
+      document.getElementById('g-advice-list').innerHTML = ev.advice.map((line) => `<li>${line}</li>`).join('');
+      return;
+    }
+
+    // Fallback: Demo simulation view
+    const demoKey = GARMIN_DEMOS[viewKey] ? viewKey : 'peak';
+    const d = GARMIN_DEMOS[demoKey];
+    badgeEl.textContent = hasLive ? 'GARMIN SIMULATOR PREVIEW' : 'GARMIN SYNC • READY TO CONNECT (SAMPLE)';
+    badgeEl.className = 'badge-type badge-amber';
+    metaEl.textContent = hasLive
+      ? 'Viewing sample scenario — tap "Live" to jump back to your real watch data.'
+      : 'Add GARMIN_EMAIL, GARMIN_PASSWORD & SYNC_PIN in GitHub Secrets to auto-sync 4×/day, or tap + Log Morning.';
+
     document.getElementById('g-sleep').textContent = d.sleep;
     document.getElementById('g-sleep-sub').textContent = d.sleepSub;
     document.getElementById('g-battery').textContent = d.battery;
@@ -3194,15 +3471,137 @@
     const pill = document.getElementById('g-verdict-pill');
     pill.textContent = d.verdict;
     pill.className = d.pillClass;
-
+    subVerdictEl.textContent = 'Sample preview — auto-updates from your real watch once synced';
     document.getElementById('g-advice-list').innerHTML = d.advice.map((line) => `<li>${line}</li>`).join('');
-    document.querySelectorAll('[data-garmin-demo]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.garminDemo === key);
-    });
+  }
+
+  async function fetchGarminCloud(silent = false) {
+    const pin = getSyncPin();
+    if (!canUseCloudSync() || !pin) {
+      if (!silent) showToast('Enter your Sync PIN first (top right button)');
+      return false;
+    }
+    try {
+      const res = await fetch(GARMIN_ENDPOINT, {
+        method: 'GET',
+        headers: { 'X-Sync-Pin': pin },
+        cache: 'no-store'
+      });
+      if (!res.ok) {
+        if (!silent) showToast('Garmin sync endpoint unavailable (check Sync PIN)');
+        return false;
+      }
+      const data = await res.json();
+      if (data && data.exists && data.days && Object.keys(data.days).length > 0) {
+        garminCache = {
+          syncedAt: Number(data.syncedAt) || Date.now(),
+          days: { ...(garminCache.days || {}), ...data.days }
+        };
+        saveGarminCache();
+        activeGarminView = 'live';
+        renderGarminCard('live');
+        renderHistoryExplorer();
+        if (!silent) showToast(`Synced ${Object.keys(data.days).length} day(s) of Garmin data!`);
+        return true;
+      }
+      if (!silent) showToast('No Garmin data in cloud yet — run GitHub Action or tap + Log Morning');
+      return false;
+    } catch {
+      if (!silent) showToast('Offline — showing cached Garmin data');
+      return false;
+    }
+  }
+
+  async function pushGarminDay(dateStr, entry) {
+    garminCache.days = garminCache.days || {};
+    garminCache.days[dateStr] = { ...(garminCache.days[dateStr] || {}), ...entry };
+    garminCache.syncedAt = Date.now();
+    saveGarminCache();
+    activeGarminView = 'live';
+    renderGarminCard('live');
+    renderHistoryExplorer();
+
+    const pin = getSyncPin();
+    if (canUseCloudSync() && pin) {
+      try {
+        await fetch(GARMIN_ENDPOINT, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'X-Sync-Pin': pin },
+          body: JSON.stringify({ syncedAt: garminCache.syncedAt, days: { [dateStr]: garminCache.days[dateStr] } })
+        });
+      } catch {
+        // cached locally
+      }
+    }
   }
 
   document.querySelectorAll('[data-garmin-demo]').forEach((btn) => {
-    btn.addEventListener('click', () => renderGarminDemo(btn.dataset.garminDemo));
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.garminDemo;
+      if (target === 'live' && !getLatestGarminEntry()) {
+        showToast('No live Garmin data yet — run GitHub Sync or tap + Log Morning');
+        return;
+      }
+      renderGarminCard(target);
+    });
+  });
+
+  document.getElementById('garmin-refresh-btn').addEventListener('click', () => {
+    fetchGarminCloud(false);
+  });
+
+  document.getElementById('garmin-manual-toggle').addEventListener('click', () => {
+    const form = document.getElementById('garmin-manual-form');
+    const isNowOpen = !form.classList.toggle('hidden');
+    if (isNowOpen) {
+      const dt = todayISO();
+      document.getElementById('gm-date').value = dt;
+      const cur = (garminCache.days && garminCache.days[dt]) || {};
+      document.getElementById('gm-sleep-hrs').value = cur.sleepSec ? (cur.sleepSec / 3600).toFixed(1) : '';
+      document.getElementById('gm-sleep-score').value = cur.sleepScore ?? '';
+      document.getElementById('gm-bb').value = cur.bodyBatteryHigh ?? cur.bodyBatteryNow ?? '';
+      document.getElementById('gm-hrv').value = cur.hrvLastNight ?? '';
+      document.getElementById('gm-rhr').value = cur.rhr ?? '';
+      document.getElementById('gm-steps').value = cur.steps ?? '';
+      document.getElementById('gm-kcal').value = cur.activeKcal ?? '';
+    }
+  });
+
+  document.getElementById('garmin-manual-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dt = document.getElementById('gm-date').value || todayISO();
+    const entry = { source: 'manual' };
+    const sleepHrs = Number(document.getElementById('gm-sleep-hrs').value);
+    const sleepScore = document.getElementById('gm-sleep-score').value;
+    const bb = document.getElementById('gm-bb').value;
+    const hrv = document.getElementById('gm-hrv').value;
+    const rhr = document.getElementById('gm-rhr').value;
+    const steps = document.getElementById('gm-steps').value;
+    const kcal = document.getElementById('gm-kcal').value;
+
+    if (sleepHrs > 0) entry.sleepSec = Math.round(sleepHrs * 3600);
+    if (sleepScore !== '') entry.sleepScore = Number(sleepScore);
+    if (bb !== '') {
+      entry.bodyBatteryHigh = Number(bb);
+      entry.bodyBatteryNow = Number(bb);
+    }
+    if (hrv !== '') entry.hrvLastNight = Number(hrv);
+    if (rhr !== '') entry.rhr = Number(rhr);
+    if (steps !== '') entry.steps = Number(steps);
+    if (kcal !== '') entry.activeKcal = Number(kcal);
+
+    if (Object.keys(entry).length <= 1) {
+      showToast('Enter at least one Garmin metric first');
+      return;
+    }
+    await pushGarminDay(dt, entry);
+    document.getElementById('garmin-manual-form').classList.add('hidden');
+    showToast(`Saved Garmin morning stats (${dt})!`);
+  });
+
+  document.getElementById('train-garmin-open').addEventListener('click', () => {
+    switchTab('progress');
+    document.getElementById('garmin-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // ==================== CLOUD SYNC MODAL ====================
@@ -3233,6 +3632,7 @@
     }
     setSyncPin(pin);
     const ok = await pullFromCloud(false, false);
+    fetchGarminCloud(true);
     if (ok) closeSyncModal();
   });
 
@@ -3240,6 +3640,7 @@
     const pin = document.getElementById('sync-pin-input').value.trim();
     if (pin) setSyncPin(pin);
     const ok = await pullFromCloud(false, true);
+    fetchGarminCloud(true);
     if (ok) closeSyncModal();
   });
 
@@ -3261,6 +3662,7 @@
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && canUseCloudSync() && getSyncPin()) {
       pullFromCloud(true, false);
+      fetchGarminCloud(true);
     }
   });
 
@@ -3284,10 +3686,11 @@
 
   // ==================== INIT ====================
   syncCoachSettingsFromInputs();
-  renderGarminDemo('peak');
+  renderGarminCard(activeGarminView);
   renderAll();
   if (canUseCloudSync() && getSyncPin()) {
     pullFromCloud(true, false);
+    fetchGarminCloud(true);
   } else {
     setSyncBadge('', canUseCloudSync() ? 'Setup Sync' : 'Sync: Local');
   }
